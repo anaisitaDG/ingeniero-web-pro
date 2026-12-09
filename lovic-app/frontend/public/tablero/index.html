@@ -420,7 +420,17 @@ Coach fitness · Bogotá y online · App Lovic
 
 </div>
 </main>
-<div id="gate" hidden style="position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px"><div class="card" style="max-width:420px;text-align:center"><div class="brand" style="font:800 22px Archivo,sans-serif">Lovic <span style="color:var(--coral)">·</span> Marketing</div><p id="gatemsg" style="margin-top:10px">Entra con tu cuenta de Lovic para ver el tablero.</p><a class="btn2" href="/login" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:14px">Entrar</a><p class="small">Después de entrar, vuelve a <b>app.lovicgym.com/tablero</b></p></div></div>
+<div id="gate" hidden style="position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto"><form id="gform" class="card" style="max-width:420px;width:100%;text-align:center" novalidate>
+<div style="font:800 22px Archivo,sans-serif">Lovic <span style="color:var(--coral)">·</span> Marketing</div>
+<p id="gatemsg" style="margin-top:10px">Entra con tu cuenta de Lovic.</p>
+<div style="display:grid;gap:10px;margin-top:14px;text-align:left">
+<label style="font-size:14px;font-weight:600">Correo<input class="inp" id="gmail" type="email" autocomplete="email" required></label>
+<label style="font-size:14px;font-weight:600">Contraseña<input class="inp" id="gpass" type="password" autocomplete="current-password"></label>
+</div>
+<button class="btn2" type="submit" style="margin-top:14px;width:100%">Entrar</button>
+<button type="button" id="gmagic" style="margin-top:10px;background:none;border:0;color:var(--coral);font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px">No tengo contraseña: mándame un enlace</button>
+<p id="gerr" class="small" role="alert" style="color:var(--coral)"></p>
+</form></div>
 <script>
 window.LV=(()=>{
   const tok=()=>{try{return localStorage.getItem('lovic_token')}catch(e){return null}};
@@ -436,6 +446,13 @@ window.LV=(()=>{
   const put=async(ns,k,v)=>{say('Guardando…');try{await api('/state/'+ns+'/'+encodeURIComponent(k),{method:'PUT',body:JSON.stringify({value:v})});if(state){state[ns]=state[ns]||{};state[ns][k]=v}say('✓ Guardado')}catch(e){if(e.message!=='auth')say('No se pudo guardar. Revisa tu internet.')}};
   setInterval(()=>{if(document.visibilityState==='visible'&&!document.querySelector('input:focus'))load()},30000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-last>5000)load()});
+  const form=document.getElementById('gform');
+  if(form){form.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('gerr');err.textContent='';const email=document.getElementById('gmail').value.trim(),password=document.getElementById('gpass').value;if(!email||!password){err.textContent='Escribe tu correo y tu contraseña.';return}
+    try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.token){err.textContent=d.error||'No se pudo entrar.';return}
+      try{localStorage.setItem('lovic_token',d.token)}catch(x){}document.getElementById('gate').hidden=true;load()}catch(x){err.textContent='Sin conexión. Intenta de nuevo.'}});
+    document.getElementById('gmagic').addEventListener('click',async()=>{const err=document.getElementById('gerr');const email=document.getElementById('gmail').value.trim();if(!email){err.textContent='Escribe tu correo primero.';return}
+      try{await fetch('/api/auth/magic-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});err.style.color='var(--teal)';err.textContent='Listo: revisa tu correo, abre el enlace y después vuelve a app.lovicgym.com/tablero/'}catch(x){err.textContent='Sin conexión.'}});}
+  try{const t=new URLSearchParams(location.search).get('token');if(t){localStorage.setItem('lovic_token',t);history.replaceState({},'',location.pathname)}}catch(e){}
   return {load,put,on:f=>{subs.push(f);if(state)f(state,me)},get state(){return state},get me(){return me},tok};
 })();
 </script>
