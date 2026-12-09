@@ -1220,7 +1220,7 @@ const CAL=[
 ].map(([d,k,t,rid,vo])=>({id:'p'+d.replace(/-/g,'')+k+t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'').slice(0,10),d,k,t,rid,vo:!!vo,hour:18}));
 // Pasos de cada publicación: id, qué, quién, cuándo (días respecto a la publicación), cómo
 const STEPS={
- r:[['grab','Grabar las tomas','L',-4,'Con la lista de tomas de la Guía'],
+ r:[['grab','Grabar las tomas en el gym','LA',-4,'Anaís graba a Lorena con la lista de tomas de la Guía'],
     ['vo','Grabar la voz en off','L',-2,'Nota de voz en un lugar callado. El texto está en Guía → la tarjeta del video → "Lorena dice"'],
     ['send','Mandarle a anaísIA los videos y la nota de voz','A',-2,'Por el chat de anaísIA'],
     ['edit','Editar el video','IA',-1,'Cortes, voz, subtítulos y gancho'],
@@ -1273,7 +1273,7 @@ const taskDone=(id,d)=>{const v=S.tareas[id+'_'+PK.d(d)];return !!(v&&v.v)};
 const periodDone=t=>{const v=S.tareas[t.id+'_'+PK[t.f](NOW())];return v&&v.v?v:null};
 function todayItems(who){
   const now=NOW(),td=ymd(now),yd=ymd(addD(now,-1)),tm=ymd(addD(now,1));const out=[];
-  const mine=[];CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w,off,why])=>{if(w!==who&&!(who==='A'&&w==='IA'))return;const due=stepDue(p,off);if(day0(due)>day0(now))return;if(stepDone(p,sid))return;if(sid==='nums'&&!stepDone(p,'pub'))return;if(['pub','share','resp'].includes(sid)&&day0(due)<day0(addD(now,-3)))return;
+  const mine=[];CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w,off,why])=>{if(w!==who&&w!=='LA'&&!(who==='A'&&w==='IA'))return;const due=stepDue(p,off);if(day0(due)>day0(now))return;if(stepDone(p,sid))return;if(sid==='nums'&&!stepDone(p,'pub'))return;if(['pub','share','resp'].includes(sid)&&day0(due)<day0(addD(now,-3)))return;
     const late=day0(due)<day0(now);mine.push({key:'step',pid:p.id,sid,due,t:(w==='IA'?'anaísIA entrega: ':'')+t,s:`${KN[p.k]} «${p.t}» · sale ${dueTxt(P(p.d))}`,chip:late?['Atrasado','ch-co']:[w==='IA'?'anaísIA':'Hoy',w==='IA'?'ch-ia':'ch-am'],go:'contenido',done:false})}));
   mine.sort((x,y)=>x.due-y.due);
   if(who==='L'){
@@ -1290,7 +1290,7 @@ function todayItems(who){
     const sc=swCount(td);if(sc)out.push({key:'hist',t:'Historias de Lorena hoy',s:`Van ${sc.n} de ${sc.t} · toca para verlas`,done:sc.n>=sc.t,chip:[sc.n+'/'+sc.t,sc.n>=sc.t?'ch-ok':'ch-am'],go:'historias',auto:1});
     out.push({key:'task',id:'d6',t:'Mirar el tablero 5 minutos',s:'¿Lorena va al día? ¿Qué falta?',done:taskDone('d6',now)});
   }
-  CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w])=>{if(w!==who&&!(who==='A'&&w==='IA'))return;const v=S.tareas[stepKey(p,sid)];if(v&&v.v&&v.at&&ymd(new Date(v.at))===td)out.push({key:'step',pid:p.id,sid,t:(w==='IA'?'anaísIA entrega: ':'')+t,s:`${KN[p.k]} «${p.t}»`,done:true,go:'contenido'})}));
+  CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w])=>{if(w!==who&&w!=='LA'&&!(who==='A'&&w==='IA'))return;const v=S.tareas[stepKey(p,sid)];if(v&&v.v&&v.at&&ymd(new Date(v.at))===td)out.push({key:'step',pid:p.id,sid,t:(w==='IA'?'anaísIA entrega: ':'')+t,s:`${KN[p.k]} «${p.t}»`,done:true,go:'contenido'})}));
   return out;
 }
 const nextPost=()=>{const now=NOW();return CAL.filter(p=>p.k!=='h'&&postSt(p)!=='pub').map(p=>Object.assign({},p,{at:new Date(P(p.d).getTime()+p.hour*3600e3)})).filter(p=>p.at>addD(now,-1)).sort((a,b)=>a.at-b.at)[0]};
@@ -1401,7 +1401,7 @@ function renderCont(){
   ${['r','c','h'].map(k=>`<section class="c kpi"><span class="lab">${KN[k]}</span><b>${pubN(k)}<small> / ${cnt(k).length}</small></b><span class="sub">publicados en diciembre</span></section>`).join('')}
   ${Object.keys(byW).sort().map(k=>{const m=wdate(k),a=m<day0(NOW())?day0(NOW()):m;return `<div class="sechead"><h2>${k===wkey(NOW())?'Esta semana':'Semana'} · ${a.getDate()} al ${addD(m,6).getDate()} ${MN[addD(m,6).getMonth()]}</h2></div>`+byW[k].map(p=>{const st=postSt(p);const s=S.posts[p.id]||{};const d=P(p.d);return `<section class="c post ${p.d===td?'today':''} ${focusPost===p.id?'focus':''}" id="post-${p.id}"><div class="ph2"><span class="dd"><b>${d.getDate()}</b>${DW[d.getDay()]}</span><div style="flex:1"><span class="chip ${p.k==='r'?'ch-co':p.k==='c'?'ch-ok':'ch-ia'}">${KN[p.k]}</span><div class="t">${E(p.t)}</div></div></div>
    ${(()=>{const ss=stepsOf(p);const dn=ss.filter(x=>stepDone(p,x[0])).length;const nx2=ss.find(x=>!stepDone(p,x[0])&&!(x[0]==='nums'&&!stepDone(p,'pub')));const soon=(P(p.d)-day0(NOW()))/864e5<=3;return `<details class="pdet" ${soon||focusPost===p.id?'open':''}><summary><span class="pbar" style="margin:0"><i style="width:${dn/ss.length*100}%"></i></span><span>${dn} de ${ss.length} pasos${nx2?` · Sigue: <b>${E(nx2[1])}</b> (${E(WHO[nx2[2]])})`:' · ✓ Todo listo'}</span></summary>`})()}
-   <ol class="psteps">${stepsOf(p).map(([sid,t,w,off,why])=>{const d=stepDone(p,sid);const due=stepDue(p,off);const late=!d&&day0(due)<day0(NOW())&&!(sid==='nums'&&!stepDone(p,'pub'));return `<li class="${d?'y':''}"><label><input type="checkbox" data-step="${p.id}|${sid}" ${d?'checked':''}><span><b>${E(t)}</b><small>${E(why)}${d&&d.by?' · ✓ '+E(d.by):''}</small></span></label><span class="chip ${w==='L'?'ch-co':w==='A'?'ch-am':'ch-ia'}">${E(WHO[w])}</span><span class="due ${late?'late':''}">${d?'':late?'Atrasado':dueTxt(due)}</span></li>`}).join('')}</ol></details>
+   <ol class="psteps">${stepsOf(p).map(([sid,t,w,off,why])=>{const d=stepDone(p,sid);const due=stepDue(p,off);const late=!d&&day0(due)<day0(NOW())&&!(sid==='nums'&&!stepDone(p,'pub'));return `<li class="${d?'y':''}"><label><input type="checkbox" data-step="${p.id}|${sid}" ${d?'checked':''}><span><b>${E(t)}</b><small>${E(why)}${d&&d.by?' · ✓ '+E(d.by):''}</small></span></label><span class="chip ${w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'}">${E(WHO[w])}</span><span class="due ${late?'late':''}">${d?'':late?'Atrasado':dueTxt(due)}</span></li>`}).join('')}</ol></details>
    ${st==='pub'&&p.k!=='h'?`<div class="res">${RES.map(([f,l])=>`<label>${l}<input class="inp" type="number" min="0" inputmode="numeric" data-pf="${p.id}" data-f="${f}" value="${s[f]??''}"></label>`).join('')}<label class="cb"><input type="checkbox" data-pf="${p.id}" data-f="collab" ${s.collab?'checked':''}>Fue collab</label></div>`:''}
    ${s.by?`<p class="sub" style="margin-top:8px">Último cambio: ${E(s.by)}</p>`:''}</section>`}).join('')}).join('')}`;
   if(focusPost){const f=document.getElementById('post-'+focusPost);if(f)setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'center'}),60);focusPost=null}
