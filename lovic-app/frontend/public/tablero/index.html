@@ -103,6 +103,7 @@ p{margin:0}
 
 
 
+
 /* ===== Lovic Marketing · diseño 2 (sigue el modo del celular) ===== */
 [hidden]{display:none!important}
 :root{color-scheme:light dark;
@@ -292,7 +293,11 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
 .pdet[open] summary:after{content:'Ocultar pasos ▴'}
 
 @media(max-width:560px){.tabs button{padding:8px 10px;font-size:13.5px}}
-.how{font-size:13px}.how summary{cursor:pointer;color:var(--co);font-weight:700;min-height:32px;display:flex;align-items:center}.how ol{margin:4px 0 0;padding-left:18px;display:grid;gap:3px;color:var(--tx)}
+
+.when2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px;color:var(--mu)}
+.when2 label{display:flex;gap:6px;align-items:center}
+.when2 .inp{min-height:38px;padding:6px 10px;font-size:14px;width:auto}
+.btn3{margin-top:10px;font:600 13px Inter,sans-serif;border:1px solid var(--bd);background:var(--bg2);color:var(--tx);border-radius:999px;padding:8px 14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1198,51 +1203,12 @@ const TASKS=[
  {id:'m5',f:'m',who:'L',t:'Fotos de avance de clientes fundadores (con permiso)',why:'La prueba real que vende'}
 ];
 const FREQ={w:{t:'Esta semana',s:d=>{const a=monday(d),b=addD(a,6);return a.getDate()+' al '+b.getDate()+' '+MN[b.getMonth()]}},q:{t:'Esta quincena',s:d=>(d.getDate()<=15?'1 al 15':'16 al '+new Date(d.getFullYear(),d.getMonth()+1,0).getDate())+' '+MN[d.getMonth()]},m:{t:'Este mes',s:d=>cap(MNL[d.getMonth()])}};
-const CAL=[
- ['2026-12-10','r','El error del hip thrust','vhipthrustsepublica',1],
- ['2026-12-11','c','Foto 1: la que ven. Lo que no ven…'],
- ['2026-12-12','r','Sentadilla búlgara: ¿pie cerca o lejos?','vsentadillablgarase',1],
- ['2026-12-14','r','Peso muerto rumano','vpesomuertorumanose',1],['2026-12-14','h','Historias de venta: el problema'],
- ['2026-12-15','c','Lo que desearía haber sabido al empezar a entrenar glúteo'],
- ['2026-12-16','r','Lo que no ves del posing','vloquenovesdelposin'],['2026-12-16','h','Historias: un día con Lorena'],
- ['2026-12-17','c','Cupos fundadores'],['2026-12-17','h','Historias: anuncio de cupos fundadores'],
- ['2026-12-18','r','Pre-entreno en 3 minutos','vmipreentrenoen3min'],
- ['2026-12-19','c','¿El cardio en ayunas quema más grasa?'],
- ['2026-12-20','r','POV: la foto del plato','vpovtucoachtepidela'],['2026-12-20','h','Historias: la app'],
- ['2026-12-21','r','Abducción en máquina','vabduccinenmquinase',1],['2026-12-21','h','Historias: Navidad sin culpa'],
- ['2026-12-22','c','Arranque VIP'],
- ['2026-12-23','r','Navidad sin dejar la natilla','vcmocomeunaatletaen'],
- ['2026-12-24','h','Nochebuena: solo cercanía'],
- ['2026-12-26','r','Respuesta a una pregunta','vrespuestaaunapregu'],
- ['2026-12-27','c','Tu plan para enero'],
- ['2026-12-28','h','Historias: preventa de enero'],
- ['2026-12-29','r','Mismas calorías, dos desayunos','vmismascalorasdosde'],
- ['2026-12-30','c','Así fue mi competencia (si llegan las fotos)']
-].map(([d,k,t,rid,vo])=>({id:'p'+d.replace(/-/g,'')+k+t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'').slice(0,10),d,k,t,rid,vo:!!vo,hour:18}));
-// Pasos de cada publicación: id, qué, quién, cuándo (días respecto a la publicación), cómo
-const STEPS={
- r:[['grab','Grabar las tomas en el gym','LA',-4,'Anaís graba a Lorena con la lista de tomas de la Guía'],
-    ['vo','Grabar la voz en off','L',-2,'Nota de voz en un lugar callado. El texto está en Guía → la tarjeta del video → "Lorena dice"'],
-    ['send','Mandarle a anaísIA los videos y la nota de voz','A',-2,'Por el chat de anaísIA'],
-    ['edit','Editar el video','IA',-1,'Cortes, voz, subtítulos y gancho'],
-    ['cap','Caption y portada','IA',-1,'Texto listo para copiar'],
-    ['ok','Revisar y aprobar','A',-1,'Si algo no gusta, se le pide el cambio a anaísIA'],
-    ['prog','Programarlo en Instagram para las 6 pm','L',-1,'Instagram → + → Reel → Opciones avanzadas → Programar'],
-    ['pub','Confirmar que salió publicado','L',0,'A las 6 pm'],
-    ['share','Compartirlo en historias','L',0,'Avión de papel → Agregar a tu historia'],
-    ['resp','Responder comentarios en la primera hora','L',0,'Instagram premia la respuesta rápida'],
-    ['nums','Anotar sus números','L',7,'Contenido → esta publicación → resultados']],
- c:[['design','Diseñar las láminas','IA',-2,'Listas para subir'],
-    ['cap','Caption','IA',-1,'Texto listo para copiar'],
-    ['ok','Revisar y aprobar','A',-1,'Si algo no gusta, se le pide el cambio a anaísIA'],
-    ['prog','Programarlo en Instagram para las 6 pm','L',-1,'Instagram → + → Publicación → Opciones avanzadas → Programar'],
-    ['pub','Confirmar que salió publicado','L',0,'A las 6 pm'],
-    ['share','Compartirlo en historias','L',0,'Avión de papel → Agregar a tu historia'],
-    ['resp','Responder comentarios en la primera hora','L',0,'Instagram premia la respuesta rápida'],
-    ['nums','Anotar sus números','L',7,'Contenido → esta publicación → resultados']],
- h:[['txt','Textos y diseño de las historias','IA',-1,'Están en Guía → Historias de venta'],
-    ['pub','Subirlas en orden','L',0,'De a una durante el día']]
-};
+let PLAN=null,CAL=[],STEPS={r:[],c:[],h:[]};
+const tm=x=>{const [h,m]=String(x||'18:00').split(':').map(Number);return {h:h||0,m:m||0}};
+const hhmm=p=>{const h=p.hour,m=p.min;return (h%12||12)+(m?':'+pad(m):'')+(h<12?' am':' pm')};
+const lab=(p,x)=>String(x).replace('{hora}',hhmm(p));
+function rebuild(){if(!PLAN)return;STEPS=PLAN.steps;CAL=PLAN.posts.map(p=>{const o=S.posts[p.id]||{};const t=o.hora||p.time||'18:00';const x=tm(t);return Object.assign({},p,{d:o.fecha||p.d,time:t,hour:x.h,min:x.m,moved:!!(o.fecha||o.hora)})}).sort((a,b)=>(a.d+a.time).localeCompare(b.d+b.time))}
+fetch('/tablero/plan.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{PLAN=j;renderAll()}).catch(()=>{const e=document.getElementById('savestat');if(e)e.textContent='No se pudo cargar el plan'});
 const stepsOf=p=>STEPS[p.k].filter(x=>x[0]!=='vo'||p.vo);
 const stepKey=(p,sid)=>'st_'+p.id+'_'+sid;
 const stepDue=(p,off)=>addD(P(p.d),off);
@@ -1250,6 +1216,7 @@ function stepDone(p,sid){const v=S.tareas[stepKey(p,sid)];if(v&&v.v!==undefined)
   if(sid==='grab'&&p.rid){const tk=[...document.querySelectorAll('input[id^="'+p.rid+'-"]')];if(tk.length&&tk.every(x=>x.checked))return {v:1,by:'la Guía',auto:1}}
   return null}
 const dueTxt=d=>{const t=day0(NOW()),n=Math.round((day0(d)-t)/864e5);if(n===0)return 'hoy';if(n===1)return 'mañana';if(n===-1)return 'ayer';if(n<0)return 'desde el '+DW[d.getDay()]+' '+d.getDate();return DW[d.getDay()]+' '+d.getDate()};
+
 
 const KN={r:'Reel',c:'Carrusel',h:'Historias'};
 const STS={r:[['pend','Por grabar'],['grab','Grabado'],['edit','Editado'],['pub','Publicado']],c:[['pend','Por diseñar'],['dis','Diseñado'],['pub','Publicado']],h:[['pend','Pendiente'],['pub','Subidas']]};
@@ -1275,7 +1242,7 @@ const periodDone=t=>{const v=S.tareas[t.id+'_'+PK[t.f](NOW())];return v&&v.v?v:n
 function todayItems(who){
   const now=NOW(),td=ymd(now),yd=ymd(addD(now,-1)),tm=ymd(addD(now,1));const out=[];
   const mine=[];CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w,off,why])=>{if(w!==who&&w!=='LA'&&!(who==='A'&&w==='IA'))return;const due=stepDue(p,off);if(day0(due)>day0(now))return;if(stepDone(p,sid))return;if(sid==='nums'&&!stepDone(p,'pub'))return;if(['pub','share','resp'].includes(sid)&&day0(due)<day0(addD(now,-3)))return;
-    const late=day0(due)<day0(now);mine.push({key:'step',pid:p.id,sid,due,t:(w==='IA'?'anaísIA entrega: ':'')+t,s:`${KN[p.k]} «${p.t}» · sale ${dueTxt(P(p.d))}`,chip:late?['Atrasado','ch-co']:[w==='IA'?'anaísIA':'Hoy',w==='IA'?'ch-ia':'ch-am'],go:'contenido',done:false})}));
+    const late=day0(due)<day0(now);mine.push({key:'step',pid:p.id,sid,due,t:(w==='IA'?'anaísIA entrega: ':'')+lab(p,t),s:`${KN[p.k]} «${p.t}» · sale ${dueTxt(P(p.d))} a las ${hhmm(p)}`,chip:late?['Atrasado','ch-co']:[w==='IA'?'anaísIA':'Hoy',w==='IA'?'ch-ia':'ch-am'],go:'contenido',done:false})}));
   mine.sort((x,y)=>x.due-y.due);
   if(who==='L'){
     const sc=swCount(td);
@@ -1291,10 +1258,10 @@ function todayItems(who){
     const sc=swCount(td);if(sc)out.push({key:'hist',t:'Historias de Lorena hoy',s:`Van ${sc.n} de ${sc.t} · toca para verlas`,done:sc.n>=sc.t,chip:[sc.n+'/'+sc.t,sc.n>=sc.t?'ch-ok':'ch-am'],go:'historias',auto:1});
     out.push({key:'task',id:'d6',t:'Mirar el tablero 5 minutos',s:'¿Lorena va al día? ¿Qué falta?',done:taskDone('d6',now)});
   }
-  CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w])=>{if(w!==who&&w!=='LA'&&!(who==='A'&&w==='IA'))return;const v=S.tareas[stepKey(p,sid)];if(v&&v.v&&v.at&&ymd(new Date(v.at))===td)out.push({key:'step',pid:p.id,sid,t:(w==='IA'?'anaísIA entrega: ':'')+t,s:`${KN[p.k]} «${p.t}»`,done:true,go:'contenido'})}));
+  CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w])=>{if(w!==who&&w!=='LA'&&!(who==='A'&&w==='IA'))return;const v=S.tareas[stepKey(p,sid)];if(v&&v.v&&v.at&&ymd(new Date(v.at))===td)out.push({key:'step',pid:p.id,sid,t:(w==='IA'?'anaísIA entrega: ':'')+lab(p,t),s:`${KN[p.k]} «${p.t}»`,done:true,go:'contenido'})}));
   return out;
 }
-const nextPost=()=>{const now=NOW();return CAL.filter(p=>p.k!=='h'&&postSt(p)!=='pub').map(p=>Object.assign({},p,{at:new Date(P(p.d).getTime()+p.hour*3600e3)})).filter(p=>p.at>addD(now,-1)).sort((a,b)=>a.at-b.at)[0]};
+const nextPost=()=>{const now=NOW();return CAL.filter(p=>p.k!=='h'&&postSt(p)!=='pub').map(p=>Object.assign({},p,{at:new Date(P(p.d).getTime()+p.hour*3600e3+p.min*60e3)})).filter(p=>p.at>addD(now,-1)).sort((a,b)=>a.at-b.at)[0]};
 const weeks=()=>Object.entries(S.sem).filter(([k,v])=>/^w\d{8}$/.test(k)&&v&&typeof v==='object').map(([k,v])=>Object.assign({k,mon:wdate(k)},v)).sort((a,b)=>a.mon-b.mon);
 const frac=d=>clamp((d-G.start)/(G.end-G.start));
 const F0=()=>num(S.cfg.f0)??G.f0;
@@ -1339,6 +1306,7 @@ function renderHoy(){
   el.innerHTML=`
   <div class="hello"><div><span class="lab">${cap(DWL[now.getDay()])} ${now.getDate()} de ${MNL[now.getMonth()]} · día ${dayN} de 90</span><h1>Hola, ${E(yoName()||'')} 👋</h1></div>
    <div class="seg2" role="group" aria-label="Ver lo de">${['L','A'].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">Lo de ${WHO[k]}</button>`).join('')}</div></div>
+  <section class="c" id="pushcard" hidden></section>
   <section class="c"><div class="today">
    <div class="ring">${ring(p,220,16,p>=1?'var(--ok)':'var(--co)')}<div class="in"><b>${Math.round(p*100)}%</b><small>${n} de ${items.length} listas</small><em>${p>=1?'¡DÍA CERRADO!':'HOY'}</em></div></div>
    <div><div class="lab" style="margin-bottom:6px">Lo que toca hoy${view==='A'?' · Anaís':' · Lorena'}</div><p class="sub">${p>=1?'Todo listo por hoy 🎉':'Te '+(items.length-n===1?'falta 1 cosa':'faltan '+(items.length-n)+' cosas')+' para cerrar el día'}</p><div class="list">
@@ -1346,7 +1314,7 @@ function renderHoy(){
    </div></div></div></section>
   ${nx?`<section class="c next"><span class="lab">Lo que sigue</span><h2>${KN[nx.k]}: ${E(nx.t)}</h2><p>${whenTxt(nx.at)}</p>
    <div class="cd" id="cd"></div>
-   ${(()=>{const st=stepsOf(nx).filter(x=>!['resp','nums','share'].includes(x[0]));const nxt=st.find(x=>!stepDone(nx,x[0]));return (nxt?`<div class="nxs"><span>Siguiente paso</span><b>${E(nxt[1])}</b><em>Le toca a ${E(WHO[nxt[2]])} · ${day0(stepDue(nx,nxt[3]))<day0(NOW())?'atrasado':'para '+dueTxt(stepDue(nx,nxt[3]))}</em></div>`:'')+`<ol class="nsteps">${st.map(x=>{const d=stepDone(nx,x[0]);return `<li class="${d?'y':''} ${nxt&&nxt[0]===x[0]?'cur':''}"><i>${d?'✓':''}</i><span>${E(x[1])}</span><em>${E(WHO[x[2]])}</em></li>`}).join('')}</ol>`})()}
+   ${(()=>{const st=stepsOf(nx).filter(x=>!['resp','nums','share'].includes(x[0]));const nxt=st.find(x=>!stepDone(nx,x[0]));return (nxt?`<div class="nxs"><span>Siguiente paso</span><b>${E(lab(nx,nxt[1]))}</b><em>Le toca a ${E(WHO[nxt[2]])} · ${day0(stepDue(nx,nxt[3]))<day0(NOW())?'atrasado':'para '+dueTxt(stepDue(nx,nxt[3]))}</em></div>`:'')+`<ol class="nsteps">${st.map(x=>{const d=stepDone(nx,x[0]);return `<li class="${d?'y':''} ${nxt&&nxt[0]===x[0]?'cur':''}"><i>${d?'✓':''}</i><span>${E(lab(nx,x[1]))}</span><em>${E(WHO[x[2]])}</em></li>`}).join('')}</ol>`})()}
    <button type="button" class="nbtn" data-go="contenido">Ver en Contenido ›</button></section>`:`<section class="c next"><span class="lab">Lo que sigue</span><h2>No hay publicaciones pendientes</h2><p>anaísIA carga las de enero antes del 28 de diciembre.</p></section>`}
   <section class="c board"><span class="lab">Esta semana en números</span><div class="flap">
    ${hT?flap('Historias',hN,hT,hN>=hT?'LISTO':'VAN',hN>=hT?'ok':'am'):''}
@@ -1358,7 +1326,7 @@ function renderHoy(){
   ${motorsHTML()}
   <section class="c ia"><span class="lab">anaísIA esta semana</span><ul>${ia.filter(t=>t.f==='w').map(t=>{const d=periodDone(t);return `<li class="${d?'':'n'}"><i>${d?'✓':'·'}</i>${E(t.t)}</li>`}).join('')}</ul><p class="sub" style="margin-top:10px">Anaís lo marca cuando anaísIA lo entrega.</p></section>
   <section class="c chart"><span class="lab">Seguidores frente a la meta de 2.000</span>${followersChart(weeks())}</section>`;
-  tick();
+  tick();renderPush();
 }
 function whenTxt(at){const now=NOW(),d0=day0(now),dd=Math.round((day0(at)-d0)/864e5);const h=at.getHours(),hh=(h%12||12)+(at.getMinutes()?':'+pad(at.getMinutes()):'')+(h<12?' am':' pm');if(dd===0)return 'Sale hoy a las '+hh;if(dd===1)return 'Sale mañana, '+DWL[at.getDay()]+', a las '+hh;if(dd<0)return 'Estaba para el '+DWL[at.getDay()]+' '+at.getDate()+' · ¡atrasado!';return 'Sale el '+DWL[at.getDay()]+' '+at.getDate()+' a las '+hh}
 function tick(){const el=$('#cd');if(!el)return;const nx=nextPost();if(!nx){el.innerHTML='';return}let s=Math.floor((nx.at-NOW())/1000);if(s<=0){el.innerHTML='<div class="late"><b>¡Ya es hora!</b><span>Publica y márcalo en Contenido</span></div>';return}const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const mi=Math.floor(s/60);s%=60;el.innerHTML=(d?`<div><b>${d}</b><span>${d===1?'día':'días'}</span></div>`:'')+`<div><b>${pad(h)}</b><span>horas</span></div><div><b>${pad(mi)}</b><span>min</span></div><div><b>${pad(s)}</b><span>seg</span></div>`}
@@ -1401,8 +1369,9 @@ function renderCont(){
   <div class="helpbox" id="h-cont" hidden>Cada publicación tiene sus pasos, con quién lo hace y para cuándo. Marca cada paso cuando quede listo: el que esté atrasado sale en rojo y también aparece en la pestaña Hoy de quien le toca. Cuando esté <b>Publicado</b>, anota sus números a los 7 días: en Instagram abre la publicación → <b>Ver estadísticas</b>. Con eso el tablero sabe qué funcionó mejor.</div>
   ${['r','c','h'].map(k=>`<section class="c kpi"><span class="lab">${KN[k]}</span><b>${pubN(k)}<small> / ${cnt(k).length}</small></b><span class="sub">publicados en diciembre</span></section>`).join('')}
   ${Object.keys(byW).sort().map(k=>{const m=wdate(k),a=m<day0(NOW())?day0(NOW()):m;return `<div class="sechead"><h2>${k===wkey(NOW())?'Esta semana':'Semana'} · ${a.getDate()} al ${addD(m,6).getDate()} ${MN[addD(m,6).getMonth()]}</h2></div>`+byW[k].map(p=>{const st=postSt(p);const s=S.posts[p.id]||{};const d=P(p.d);return `<section class="c post ${p.d===td?'today':''} ${focusPost===p.id?'focus':''}" id="post-${p.id}"><div class="ph2"><span class="dd"><b>${d.getDate()}</b>${DW[d.getDay()]}</span><div style="flex:1"><span class="chip ${p.k==='r'?'ch-co':p.k==='c'?'ch-ok':'ch-ia'}">${KN[p.k]}</span><div class="t">${E(p.t)}</div></div></div>
+   ${p.k!=='h'?`<div class="when2"><label>Sale el <input class="inp" type="date" data-pd="${p.id}" value="${p.d}"></label><label>a las <input class="inp" type="time" data-pt="${p.id}" value="${p.time}"></label>${p.moved?'<span class="chip ch-am">Cambiado</span>':''}</div>`:''}
    ${(()=>{const ss=stepsOf(p);const dn=ss.filter(x=>stepDone(p,x[0])).length;const nx2=ss.find(x=>!stepDone(p,x[0])&&!(x[0]==='nums'&&!stepDone(p,'pub')));const soon=(P(p.d)-day0(NOW()))/864e5<=3;return `<details class="pdet" ${soon||focusPost===p.id?'open':''}><summary><span class="pbar" style="margin:0"><i style="width:${dn/ss.length*100}%"></i></span><span>${dn} de ${ss.length} pasos${nx2?` · Sigue: <b>${E(nx2[1])}</b> (${E(WHO[nx2[2]])})`:' · ✓ Todo listo'}</span></summary>`})()}
-   <ol class="psteps">${stepsOf(p).map(([sid,t,w,off,why])=>{const d=stepDone(p,sid);const due=stepDue(p,off);const late=!d&&day0(due)<day0(NOW())&&!(sid==='nums'&&!stepDone(p,'pub'));return `<li class="${d?'y':''}"><label><input type="checkbox" data-step="${p.id}|${sid}" ${d?'checked':''}><span><b>${E(t)}</b><small>${E(why)}${d&&d.by?' · ✓ '+E(d.by):''}</small></span></label><span class="chip ${w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'}">${E(WHO[w])}</span><span class="due ${late?'late':''}">${d?'':late?'Atrasado':dueTxt(due)}</span></li>`}).join('')}</ol></details>
+   <ol class="psteps">${stepsOf(p).map(([sid,t,w,off,why])=>{const d=stepDone(p,sid);const due=stepDue(p,off);const late=!d&&day0(due)<day0(NOW())&&!(sid==='nums'&&!stepDone(p,'pub'));return `<li class="${d?'y':''}"><label><input type="checkbox" data-step="${p.id}|${sid}" ${d?'checked':''}><span><b>${E(lab(p,t))}</b><small>${E(lab(p,why))}${d&&d.by?' · ✓ '+E(d.by):''}</small></span></label><span class="chip ${w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'}">${E(WHO[w])}</span><span class="due ${late?'late':''}">${d?'':late?'Atrasado':dueTxt(due)}</span></li>`}).join('')}</ol></details>
    ${st==='pub'&&p.k!=='h'?`<div class="res">${RES.map(([f,l])=>`<label>${l}<input class="inp" type="number" min="0" inputmode="numeric" data-pf="${p.id}" data-f="${f}" value="${s[f]??''}"></label>`).join('')}<label class="cb"><input type="checkbox" data-pf="${p.id}" data-f="collab" ${s.collab?'checked':''}>Fue collab</label></div>`:''}
    ${s.by?`<p class="sub" style="margin-top:8px">Último cambio: ${E(s.by)}</p>`:''}</section>`}).join('')}).join('')}`;
   if(focusPost){const f=document.getElementById('post-'+focusPost);if(f)setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'center'}),60);focusPost=null}
@@ -1440,7 +1409,7 @@ function renderNum(force){
 const TABS=['hoy','contenido','historias','numeros','tareas','guia'];
 function tab(id,opt){if(!TABS.includes(id))id='hoy';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='tab-'+id);try{localStorage.setItem('lovic-tab',id)}catch(e){}
   if(opt&&opt.day){const sd=swDay(opt.day);const t=sd?document.getElementById('swday'+sd.di):null;setTimeout(()=>{if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}else if(opt&&opt.anchor){setTimeout(()=>{const t=document.getElementById(opt.anchor);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}else window.scrollTo(0,0)}
-function renderAll(){renderHoy();renderTareas();renderCont();renderNum(false)}
+function renderAll(){rebuild();renderHoy();renderTareas();renderCont();renderNum(false)}
 
 /* ===== eventos ===== */
 let curItems=[];
@@ -1467,6 +1436,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.dataset.pd||t.dataset.pt){const id=t.dataset.pd||t.dataset.pt;const f=t.dataset.pd?'fecha':'hora';if(t.value)save('posts',id,Object.assign({},S.posts[id]||{},{[f]:t.value,by:yoName(),at:Date.now()}));return}
   if(t.dataset.step){const [pid,sid]=t.dataset.step.split('|');const p=CAL.find(x=>x.id===pid);save('tareas',stepKey(p,sid),t.checked?{v:1,by:yoName(),at:Date.now()}:{v:0,by:yoName(),at:Date.now()});return}
   if(t.dataset.task){save('tareas',t.dataset.task,t.checked?{v:1,by:yoName(),at:Date.now()}:{v:0,by:yoName()});return}
   if(t.dataset.pf){const id=t.dataset.pf;const x=t.type==='checkbox'?t.checked:num(t.value);save('posts',id,Object.assign({},S.posts[id]||{},{[t.dataset.f]:x,by:yoName(),at:Date.now()}));return}
@@ -1475,6 +1445,22 @@ document.addEventListener('change',e=>{
   if(t.type==='checkbox'&&t.closest('#tab-historias,#tab-guia'))setTimeout(()=>{renderHoy();renderCont()},30);
 });
 document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('.inp'))setTimeout(()=>{if(!document.activeElement||document.activeElement.tagName!=='INPUT')renderAll()},300)});
+
+
+/* ===== recordatorios (push) ===== */
+let pushOn=null;
+const b64=x=>{const p='='.repeat((4-x.length%4)%4);const r=atob((x+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+async function pushCheck(){try{if(!('serviceWorker' in navigator)||!('PushManager' in window)){pushOn='no';return}const reg=await navigator.serviceWorker.getRegistration('/');const sub=reg&&await reg.pushManager.getSubscription();pushOn=sub?'si':'off'}catch(e){pushOn='off'}renderPush()}
+function renderPush(){const b=$('#pushcard');if(!b)return;const ios=/iphone|ipad/i.test(navigator.userAgent),standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(pushOn==='si'){b.innerHTML=`<span class="lab">🔔 Recordatorios activos en este celular</span><p class="sub" style="margin-top:4px">Te avisan según la hora de cada publicación e historia.</p><button class="btn3" type="button" id="pushtest">Mandarme una prueba</button>`;b.hidden=false;return}
+  if(pushOn==='no'&&ios&&!standalone){b.innerHTML=`<span class="lab">🔔 Recordatorios</span><p style="margin-top:6px">En iPhone primero instala el tablero: toca <b>Compartir</b> → <b>Agregar a pantalla de inicio</b>. Ábrelo desde ese ícono y aquí te sale el botón para activarlos.</p>`;b.hidden=false;return}
+  if(pushOn==='no'){b.innerHTML=`<span class="lab">🔔 Recordatorios</span><p class="sub" style="margin-top:4px">Este navegador no permite notificaciones. Prueba con Chrome o instalándolo en la pantalla de inicio.</p>`;b.hidden=false;return}
+  b.innerHTML=`<span class="lab">🔔 Recordatorios</span><p style="margin-top:6px">Activa los avisos en este celular: te recuerdan lo que toca, a la hora de cada publicación e historia.</p><button class="btn2" type="button" id="pushon" style="margin-top:10px">Activar recordatorios</button><p class="sub" id="pushmsg"></p>`;b.hidden=false}
+async function pushEnable(){const m=$('#pushmsg');try{const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;const perm=await Notification.requestPermission();if(perm!=='granted'){if(m)m.textContent='No diste el permiso. Actívalo en los ajustes del navegador para este sitio.';return}
+  const {publicKey}=await fetch('/api/push/vapid-public-key').then(r=>r.json());const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(publicKey)});
+  const r=await fetch('/api/push/subscribe',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+LV.tok()},body:JSON.stringify({subscription:sub})});if(!r.ok)throw new Error('http');pushOn='si';renderPush()}catch(e){if(m)m.textContent='No se pudo activar. Intenta de nuevo.'}}
+document.addEventListener('click',async e=>{if(e.target.id==='pushon')pushEnable();if(e.target.id==='pushtest'){e.target.textContent='Enviando…';try{const r=await fetch('/api/push/test',{method:'POST',headers:{Authorization:'Bearer '+LV.tok()}});e.target.textContent=r.ok?'✓ Enviada: revisa tu celular':'No se pudo enviar'}catch(x){e.target.textContent='No se pudo enviar'}}});
+pushCheck();
 
 LV.load();
 let start='hoy';try{start=localStorage.getItem('lovic-tab')||'hoy'}catch(e){}

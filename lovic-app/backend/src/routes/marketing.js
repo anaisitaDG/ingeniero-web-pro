@@ -21,6 +21,9 @@ const ready = db.query(`
 `).then(async () => {
   // Primera vez: trae lo que ya se había marcado en el tablero anterior (videos grabados en Medellín)
   const [[{ n }]] = await db.query('SELECT COUNT(*) AS n FROM mkt_state');
+  // Las cuentas de marketing no son clientas: así no les llegan los recordatorios de Vic (agua, comidas, pesaje)
+  const emails = (process.env.MARKETING_EMAILS || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+  if (emails.length) await db.query(`UPDATE users SET role = 'marketing' WHERE role = 'client' AND LOWER(email) IN (?)`, [emails]);
   if (n > 0) return;
   const seed = require('../data/marketing-seed.json');
   for (const [ns, obj] of Object.entries(seed)) {

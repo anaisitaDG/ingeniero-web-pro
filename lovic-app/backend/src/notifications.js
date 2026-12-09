@@ -21,8 +21,14 @@ async function sendToUser(userId, payload) {
   }
 }
 
+function marketingEmails() {
+  const l = (process.env.MARKETING_EMAILS || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+  return l.length ? l : ['-'];
+}
+
 async function sendToAll(payload) {
-  const [subs] = await db.query('SELECT user_id, subscription FROM push_subscriptions');
+  // Solo clientas: Lorena (entrenadora) y el equipo de marketing no reciben los mensajes de Vic
+  const [subs] = await db.query(`SELECT ps.user_id, ps.subscription FROM push_subscriptions ps JOIN users u ON u.id = ps.user_id AND u.role = 'client' WHERE LOWER(u.email) NOT IN (?)`, [marketingEmails()]);
   for (const row of subs) {
     try {
       await webpush.sendNotification(JSON.parse(row.subscription), JSON.stringify(payload));
@@ -92,9 +98,10 @@ function startCronJobs() {
     const [rows] = await db.query(
       `SELECT ps.user_id, ps.subscription
        FROM push_subscriptions ps
+       JOIN users u ON u.id = ps.user_id AND u.role = 'client'
        LEFT JOIN daily_tracking dt ON dt.user_id = ps.user_id AND DATE(dt.tracked_date) = ?
-       WHERE COALESCE(dt.water_glasses, 0) < 3`,
-      [today]
+       WHERE COALESCE(dt.water_glasses, 0) < 3 AND LOWER(u.email) NOT IN (?)`,
+      [today, marketingEmails()]
     );
     const msg = pick(WATER_MSGS);
     for (const row of rows) {

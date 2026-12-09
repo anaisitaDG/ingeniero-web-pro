@@ -379,6 +379,7 @@ const db = require('./database/db');
 
 // Push notifications cron
 require('./notifications').startCronJobs();
+require('./marketingPush').startMarketingPush();
 
 // Security
 app.use(helmet());

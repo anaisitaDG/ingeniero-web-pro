@@ -1,0 +1,539 @@
+{
+ "version": "2026-12-09",
+ "posts": [
+  {
+   "id": "p20261210relerrordel",
+   "d": "2026-12-10",
+   "time": "18:00",
+   "k": "r",
+   "t": "El error del hip thrust",
+   "rid": "vhipthrustsepublica",
+   "vo": true
+  },
+  {
+   "id": "p20261211cfoto1laque",
+   "d": "2026-12-11",
+   "time": "18:00",
+   "k": "c",
+   "t": "Foto 1: la que ven. Lo que no ven…",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261212rsentadilla",
+   "d": "2026-12-12",
+   "time": "18:00",
+   "k": "r",
+   "t": "Sentadilla búlgara: ¿pie cerca o lejos?",
+   "rid": "vsentadillablgarase",
+   "vo": true
+  },
+  {
+   "id": "p20261214rpesomuerto",
+   "d": "2026-12-14",
+   "time": "18:00",
+   "k": "r",
+   "t": "Peso muerto rumano",
+   "rid": "vpesomuertorumanose",
+   "vo": true
+  },
+  {
+   "id": "p20261214hhistoriasd",
+   "d": "2026-12-14",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias de venta: el problema",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261215cloquedesea",
+   "d": "2026-12-15",
+   "time": "18:00",
+   "k": "c",
+   "t": "Lo que desearía haber sabido al empezar a entrenar glúteo",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261216rloquenoves",
+   "d": "2026-12-16",
+   "time": "18:00",
+   "k": "r",
+   "t": "Lo que no ves del posing",
+   "rid": "vloquenovesdelposin",
+   "vo": false
+  },
+  {
+   "id": "p20261216hhistoriasu",
+   "d": "2026-12-16",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: un día con Lorena",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261217ccuposfunda",
+   "d": "2026-12-17",
+   "time": "18:00",
+   "k": "c",
+   "t": "Cupos fundadores",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261217hhistoriasa",
+   "d": "2026-12-17",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: anuncio de cupos fundadores",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261218rpreentreno",
+   "d": "2026-12-18",
+   "time": "18:00",
+   "k": "r",
+   "t": "Pre-entreno en 3 minutos",
+   "rid": "vmipreentrenoen3min",
+   "vo": false
+  },
+  {
+   "id": "p20261219celcardioen",
+   "d": "2026-12-19",
+   "time": "18:00",
+   "k": "c",
+   "t": "¿El cardio en ayunas quema más grasa?",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261220rpovlafotod",
+   "d": "2026-12-20",
+   "time": "18:00",
+   "k": "r",
+   "t": "POV: la foto del plato",
+   "rid": "vpovtucoachtepidela",
+   "vo": false
+  },
+  {
+   "id": "p20261220hhistoriasl",
+   "d": "2026-12-20",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: la app",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261221rabduccione",
+   "d": "2026-12-21",
+   "time": "18:00",
+   "k": "r",
+   "t": "Abducción en máquina",
+   "rid": "vabduccinenmquinase",
+   "vo": true
+  },
+  {
+   "id": "p20261221hhistoriasn",
+   "d": "2026-12-21",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Navidad sin culpa",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261222carranquevi",
+   "d": "2026-12-22",
+   "time": "18:00",
+   "k": "c",
+   "t": "Arranque VIP",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261223rnavidadsin",
+   "d": "2026-12-23",
+   "time": "18:00",
+   "k": "r",
+   "t": "Navidad sin dejar la natilla",
+   "rid": "vcmocomeunaatletaen",
+   "vo": false
+  },
+  {
+   "id": "p20261224hnochebuena",
+   "d": "2026-12-24",
+   "time": "18:00",
+   "k": "h",
+   "t": "Nochebuena: solo cercanía",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261226rrespuestaa",
+   "d": "2026-12-26",
+   "time": "18:00",
+   "k": "r",
+   "t": "Respuesta a una pregunta",
+   "rid": "vrespuestaaunapregu",
+   "vo": false
+  },
+  {
+   "id": "p20261227ctuplanpara",
+   "d": "2026-12-27",
+   "time": "18:00",
+   "k": "c",
+   "t": "Tu plan para enero",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261228hhistoriasp",
+   "d": "2026-12-28",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: preventa de enero",
+   "rid": null,
+   "vo": false
+  },
+  {
+   "id": "p20261229rmismascalo",
+   "d": "2026-12-29",
+   "time": "18:00",
+   "k": "r",
+   "t": "Mismas calorías, dos desayunos",
+   "rid": "vmismascalorasdosde",
+   "vo": false
+  },
+  {
+   "id": "p20261230casifuemico",
+   "d": "2026-12-30",
+   "time": "18:00",
+   "k": "c",
+   "t": "Así fue mi competencia (si llegan las fotos)",
+   "rid": null,
+   "vo": false
+  }
+ ],
+ "steps": {
+  "r": [
+   [
+    "grab",
+    "Grabar las tomas en el gym",
+    "LA",
+    -4,
+    "Anaís graba a Lorena con la lista de tomas de la Guía"
+   ],
+   [
+    "vo",
+    "Grabar la voz en off",
+    "L",
+    -2,
+    "Nota de voz en un lugar callado. El texto está en Guía → la tarjeta del video → \"Lorena dice\""
+   ],
+   [
+    "send",
+    "Mandarle a anaísIA los videos y la nota de voz",
+    "A",
+    -2,
+    "Por el chat de anaísIA"
+   ],
+   [
+    "edit",
+    "Editar el video",
+    "IA",
+    -1,
+    "Cortes, voz, subtítulos y gancho"
+   ],
+   [
+    "cap",
+    "Caption y portada",
+    "IA",
+    -1,
+    "Texto listo para copiar"
+   ],
+   [
+    "ok",
+    "Revisar y aprobar",
+    "A",
+    -1,
+    "Si algo no gusta, se le pide el cambio a anaísIA"
+   ],
+   [
+    "prog",
+    "Programarlo en Instagram para las {hora}",
+    "L",
+    -1,
+    "Instagram → + → Reel → Opciones avanzadas → Programar"
+   ],
+   [
+    "pub",
+    "Confirmar que salió publicado",
+    "L",
+    0,
+    "A las {hora}"
+   ],
+   [
+    "share",
+    "Compartirlo en historias",
+    "L",
+    0,
+    "Avión de papel → Agregar a tu historia"
+   ],
+   [
+    "resp",
+    "Responder comentarios en la primera hora",
+    "L",
+    0,
+    "Instagram premia la respuesta rápida"
+   ],
+   [
+    "nums",
+    "Anotar sus números",
+    "L",
+    7,
+    "Contenido → esta publicación → resultados"
+   ]
+  ],
+  "c": [
+   [
+    "design",
+    "Diseñar las láminas",
+    "IA",
+    -2,
+    "Listas para subir"
+   ],
+   [
+    "cap",
+    "Caption",
+    "IA",
+    -1,
+    "Texto listo para copiar"
+   ],
+   [
+    "ok",
+    "Revisar y aprobar",
+    "A",
+    -1,
+    "Si algo no gusta, se le pide el cambio a anaísIA"
+   ],
+   [
+    "prog",
+    "Programarlo en Instagram para las {hora}",
+    "L",
+    -1,
+    "Instagram → + → Publicación → Opciones avanzadas → Programar"
+   ],
+   [
+    "pub",
+    "Confirmar que salió publicado",
+    "L",
+    0,
+    "A las {hora}"
+   ],
+   [
+    "share",
+    "Compartirlo en historias",
+    "L",
+    0,
+    "Avión de papel → Agregar a tu historia"
+   ],
+   [
+    "resp",
+    "Responder comentarios en la primera hora",
+    "L",
+    0,
+    "Instagram premia la respuesta rápida"
+   ],
+   [
+    "nums",
+    "Anotar sus números",
+    "L",
+    7,
+    "Contenido → esta publicación → resultados"
+   ]
+  ],
+  "h": [
+   [
+    "txt",
+    "Textos y diseño de las historias",
+    "IA",
+    -1,
+    "Están en Guía → Historias de venta"
+   ],
+   [
+    "pub",
+    "Subirlas en orden",
+    "L",
+    0,
+    "De a una durante el día"
+   ]
+  ]
+ },
+ "stories": [
+  {
+   "date": "2026-12-09",
+   "di": 0,
+   "title": "Retomamos: preséntate · de 2 pm en adelante",
+   "items": [
+    {
+     "n": 1,
+     "time": "14:00",
+     "label": "Video: Lorena hablando a cámara, 10 s, en un lugar callado",
+     "poll": false
+    },
+    {
+     "n": 2,
+     "time": "15:30",
+     "label": "Encuesta: ¿Qué te cuesta más?",
+     "poll": true
+    },
+    {
+     "n": 3,
+     "time": "17:00",
+     "label": "Campeona Overall Fit Model 2025 🏆 Hoy soy coach en Bogotá y online",
+     "poll": false
+    },
+    {
+     "n": 4,
+     "time": "18:30",
+     "label": "Se viene el primer video: el error del hip thrust 🍑",
+     "poll": false
+    },
+    {
+     "n": 5,
+     "time": "20:00",
+     "label": "Caja de preguntas: ¿Qué ejercicio no sabes si estás haciendo bien? 👇",
+     "poll": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "di": 1,
+   "title": "Preguntas + sale el hip thrust",
+   "items": [
+    {
+     "n": 1,
+     "time": "09:00",
+     "label": "Buenos días ☀️ Hoy respondo sus preguntas 👇",
+     "poll": false
+    },
+    {
+     "n": 2,
+     "time": "12:30",
+     "label": "Video: Lorena respondiendo a cámara, 15 s",
+     "poll": false
+    },
+    {
+     "n": 3,
+     "time": "12:30",
+     "label": "Video: Lorena respondiendo, 15 s",
+     "poll": false
+    },
+    {
+     "n": 4,
+     "time": "16:00",
+     "label": "Hoy a las 6 sale 🍑",
+     "poll": false
+    },
+    {
+     "n": 5,
+     "time": "18:00",
+     "label": "Compartir la publicación de hoy: Ya salió 🍑 ¿Lo estabas haciendo así?",
+     "poll": false
+    },
+    {
+     "n": 6,
+     "time": "20:00",
+     "label": "Si quieres que lo hagamos juntas, escríbeme 💬",
+     "poll": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "di": 2,
+   "title": "Sale el carrusel \"Foto 1\"",
+   "items": [
+    {
+     "n": 1,
+     "time": "09:00",
+     "label": "Encuesta: ¿Qué quieres ver más por aquí?",
+     "poll": true
+    },
+    {
+     "n": 2,
+     "time": "12:30",
+     "label": "Compartir la publicación de hoy: Lo que no ven detrás de una foto 👀",
+     "poll": false
+    },
+    {
+     "n": 3,
+     "time": "16:00",
+     "label": "Encuesta: ¿Te muestro cómo fue mi prep por dentro?",
+     "poll": true
+    },
+    {
+     "n": 4,
+     "time": "20:00",
+     "label": "Entreno de hoy ✔️",
+     "poll": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "di": 3,
+   "title": "Sale la búlgara",
+   "items": [
+    {
+     "n": 1,
+     "time": "09:00",
+     "label": "Sábado de pierna 🦵",
+     "poll": false
+    },
+    {
+     "n": 2,
+     "time": "12:30",
+     "label": "Encuesta: En la búlgara, ¿pie cerca o pie lejos?",
+     "poll": true
+    },
+    {
+     "n": 3,
+     "time": "16:00",
+     "label": "Compartir la publicación de hoy: La respuesta está aquí 👇",
+     "poll": false
+    },
+    {
+     "n": 4,
+     "time": "20:00",
+     "label": "El 60% dijo ___ 👀 Mira el video para ver si acertaste",
+     "poll": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "di": 4,
+   "title": "Descanso",
+   "items": [
+    {
+     "n": 1,
+     "time": "12:30",
+     "label": "Domingo de descanso y meal prep 🍱",
+     "poll": false
+    },
+    {
+     "n": 2,
+     "time": "20:00",
+     "label": "Encuesta: ¿Qué te enseño esta semana?",
+     "poll": true
+    }
+   ]
+  }
+ ]
+}
