@@ -33,7 +33,7 @@ SELECT ns, k, v, updated_by, updated_at FROM mkt_state ORDER BY updated_at DESC;
 - `frontend/public/tablero/plan.json` es el plan: publicaciones (fecha, hora, tipo), pasos de cada tipo (quién y cuántos días antes o después) e historias de cada día con su hora. Lo leen la página y el servidor.
 - La fecha y la hora de una publicación se pueden cambiar desde el tablero (Contenido). Esos cambios quedan en `mkt_state` (ns `posts`, campos `fecha` y `hora`) y mandan sobre el plan.
 - `backend/src/marketingPush.js` revisa cada 5 minutos qué toca avisar y lo manda una sola vez (tabla `mkt_push_log`):
-  - Resumen de la mañana (7:30) y cierre del día (8:30 pm), solo si hay pendientes. Se cambian con `cfg.digest` y `cfg.close`.
+  - Resumen de la mañana (7:30) y cierre del día (9:15 pm), solo si hay pendientes. Se cambian con `cfg.digest` y `cfg.close`.
   - Cada historia a su hora, si no se ha subido.
   - Cada publicación: 3 horas antes, si no está programada; 15 minutos después, si no se ha confirmado; 1 hora después, para responder comentarios.
   - Pasos de preparación que vencen hoy: 3 horas antes de la hora de su publicación, agrupados por persona.

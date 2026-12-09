@@ -453,35 +453,35 @@
   {
    "date": "2026-12-09",
    "di": 0,
-   "title": "Retomamos: preséntate · de 2 pm en adelante",
+   "title": "Retomamos: preséntate · desde las 4:30 pm",
    "items": [
     {
      "n": 1,
-     "time": "14:00",
+     "time": "16:30",
      "label": "Video: Lorena hablando a cámara, 10 s, en un lugar callado",
      "poll": false
     },
     {
      "n": 2,
-     "time": "15:30",
+     "time": "17:30",
      "label": "Encuesta: ¿Qué te cuesta más?",
      "poll": true
     },
     {
      "n": 3,
-     "time": "17:00",
+     "time": "18:30",
      "label": "Campeona Overall Fit Model 2025 🏆 Hoy soy coach en Bogotá y online",
      "poll": false
     },
     {
      "n": 4,
-     "time": "18:30",
+     "time": "19:30",
      "label": "Se viene el primer video: el error del hip thrust 🍑",
      "poll": false
     },
     {
      "n": 5,
-     "time": "20:00",
+     "time": "20:30",
      "label": "Caja de preguntas: ¿Qué ejercicio no sabes si estás haciendo bien? 👇",
      "poll": false
     }

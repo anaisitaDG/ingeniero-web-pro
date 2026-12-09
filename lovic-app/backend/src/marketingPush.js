@@ -12,7 +12,7 @@ const PLAN_PATH = path.join(__dirname, '../../frontend/public/tablero/plan.json'
 const URL = '/tablero/index.html';
 const WINDOW_MIN = 40;          // si el servidor estuvo caído, avisos de hasta 40 min atrás todavía salen
 const DIGEST = '07:30';         // resumen de la mañana (por defecto; se cambia en cfg.digest)
-const CLOSE  = '20:30';         // cierre del día (por defecto; se cambia en cfg.close)
+const CLOSE  = '21:15';         // cierre del día (por defecto; se cambia en cfg.close)
 
 const KN = { r: 'reel', c: 'carrusel', h: 'historias de venta' };
 const pad = n => String(n).padStart(2, '0');
@@ -73,6 +73,7 @@ function pendingFor(who, plan, S, P, today) {
     const n = story.items.filter((_, i) => S.checks[`sw${story.di}-${i}`]).length;
     if (n < story.items.length) out.push(`${story.items.length - n} historias por subir`);
   }
+  if (who === 'L' && !Object.keys(S.sem).some(k => /^w\d{8}$/.test(k))) out.push('Cargar tus números (punto de partida)');
   for (const p of P.posts) for (const [sid, t, w, off] of P.steps(p)) {
     const mine = w === who || w === 'LA' || (who === 'A' && w === 'IA');
     if (!mine || P.done(p, sid)) continue;
