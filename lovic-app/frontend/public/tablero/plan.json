@@ -8,7 +8,29 @@
    "k": "r",
    "t": "El error del hip thrust",
    "rid": "vhipthrustsepublica",
-   "vo": true
+   "vo": true,
+   "vo_script": [
+    {
+     "when": "Gancho · sobre la toma A, en los primeros 2 segundos",
+     "say": "Este es el error que hace que tu hip thrust no te crezca el glúteo."
+    },
+    {
+     "when": "Toma A · la mal hecha",
+     "say": "Si arriba miras al techo y arqueas la espalda, la carga se va a la lumbar."
+    },
+    {
+     "when": "Toma B · la bien hecha",
+     "say": "Barbilla al pecho, costillas abajo, y aprieta arriba sin arquear."
+    },
+    {
+     "when": "Toma C · las espinillas",
+     "say": "Y fíjate que arriba tus espinillas queden rectas."
+    },
+    {
+     "when": "Toma D · el cierre",
+     "say": "Guárdalo para tu próximo día de glúteo."
+    }
+   ]
   },
   {
    "id": "p20261211cfoto1laque",
@@ -26,7 +48,25 @@
    "k": "r",
    "t": "Sentadilla búlgara: ¿pie cerca o lejos?",
    "rid": "vsentadillablgarase",
-   "vo": true
+   "vo": true,
+   "vo_script": [
+    {
+     "when": "Gancho · sobre la toma A",
+     "say": "¿La búlgara te llega al cuádriceps y no al glúteo? Mira tu pie."
+    },
+    {
+     "when": "Toma A · pie cerca",
+     "say": "Con el pie cerca y el torso recto, trabajas más cuádriceps."
+    },
+    {
+     "when": "Toma B · pie lejos",
+     "say": "Si alejas el pie e inclinas un poco el torso, lo sientes más en el glúteo."
+    },
+    {
+     "when": "Toma C · el cierre",
+     "say": "Ninguna está mal: depende de lo que quieras trabajar. ¿Tú cuál haces?"
+    }
+   ]
   },
   {
    "id": "p20261214rpesomuerto",
@@ -35,7 +75,25 @@
    "k": "r",
    "t": "Peso muerto rumano",
    "rid": "vpesomuertorumanose",
-   "vo": true
+   "vo": true,
+   "vo_script": [
+    {
+     "when": "Gancho · sobre la toma A",
+     "say": "Si el peso muerto rumano lo sientes en la espalda, lo estás haciendo mal."
+    },
+    {
+     "when": "Toma A · la mal hecha",
+     "say": "Si bajas doblando la espalda, la carga se va a la lumbar."
+    },
+    {
+     "when": "Toma B · la bien hecha",
+     "say": "Lleva la cadera atrás, como si cerraras una puerta con la cola."
+    },
+    {
+     "when": "Toma C · el cierre",
+     "say": "Y baja hasta sentir el estiramiento atrás, no hasta el piso. Guárdalo."
+    }
+   ]
   },
   {
    "id": "p20261214hhistoriasd",
@@ -134,7 +192,25 @@
    "k": "r",
    "t": "Abducción en máquina",
    "rid": "vabduccinenmquinase",
-   "vo": true
+   "vo": true,
+   "vo_script": [
+    {
+     "when": "Gancho · sobre la toma A",
+     "say": "Haz la abducción así y la vas a sentir distinto."
+    },
+    {
+     "when": "Toma A · espalda pegada",
+     "say": "Normalmente la hacemos con la espalda pegada al espaldar."
+    },
+    {
+     "when": "Toma B · torso inclinado",
+     "say": "Inclinada hacia adelante, muchas la sentimos más en la parte alta del glúteo."
+    },
+    {
+     "when": "Toma C · el cierre",
+     "say": "Prueba las dos y dime cuál sientes más."
+    }
+   ]
   },
   {
    "id": "p20261221hhistoriasn",
@@ -232,7 +308,7 @@
     "Grabar la voz en off",
     "L",
     -2,
-    "Nota de voz en un lugar callado. El texto está en Guía → la tarjeta del video → \"Lorena dice\""
+    "Lorena lee el guion de abajo en una nota de voz. Lugar callado, 15 a 20 segundos"
    ],
    [
     "send",

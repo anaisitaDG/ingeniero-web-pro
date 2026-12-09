@@ -104,6 +104,10 @@ p{margin:0}
 
 
 
+
+
+
+
 /* ===== Lovic Marketing · diseño 2 (sigue el modo del celular) ===== */
 [hidden]{display:none!important}
 :root{color-scheme:light dark;
@@ -274,23 +278,23 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
 .nsteps li.cur{opacity:1;font-weight:700}.nsteps li.cur i{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
 .nsteps em{font-style:normal;font-size:11px;opacity:.85}
 .psteps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0}
-.psteps li{display:grid;grid-template-columns:minmax(0,1fr) auto 78px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--bd)}
+.psteps>li{display:grid;grid-template-columns:minmax(0,1fr) auto 78px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--bd)}
 .psteps label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .psteps input{width:22px;height:22px;accent-color:var(--ok);flex:none;margin-top:1px}
 .psteps b{font-weight:600;font-size:14px;display:block}
 .psteps small{display:block;color:var(--mu);font-size:12px}
-.psteps li.y b{color:var(--mu);text-decoration:line-through}
+.psteps>li.y>label b{color:var(--mu);text-decoration:line-through}
 .due{font-size:12px;color:var(--mu);text-align:right}
 .due.late{color:var(--co);font-weight:700}
 .owner{font-size:13px;color:var(--mu);margin:6px 0 0}
 .owner b{color:var(--tx)}
-@media(max-width:560px){.psteps li{grid-template-columns:minmax(0,1fr) auto;}.psteps .due{grid-column:2;grid-row:2;}}
+@media(max-width:560px){.psteps>li{grid-template-columns:minmax(0,1fr) auto;}.psteps>li>.due{grid-column:2;grid-row:2;}.vo{margin-left:0}}
 .pdet{margin-top:12px}
-.pdet summary{cursor:pointer;list-style:none;display:grid;gap:6px;font-size:13px;color:var(--mu)}
-.pdet summary::-webkit-details-marker{display:none}
-.pdet summary b{color:var(--tx)}
-.pdet summary:after{content:'Ver pasos ▾';font:600 12px Inter;color:var(--co)}
-.pdet[open] summary:after{content:'Ocultar pasos ▴'}
+.pdet>summary{cursor:pointer;list-style:none;display:grid;gap:6px;font-size:13px;color:var(--mu)}
+.pdet>summary::-webkit-details-marker{display:none}
+.pdet>summary b{color:var(--tx)}
+.pdet>summary:after{content:'Ver pasos ▾';font:600 12px Inter;color:var(--co)}
+.pdet[open]>summary:after{content:'Ocultar pasos ▴'}
 
 @media(max-width:560px){.tabs button{padding:8px 10px;font-size:13.5px}}
 
@@ -298,6 +302,23 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
 .when2 label{display:flex;gap:6px;align-items:center}
 .when2 .inp{min-height:38px;padding:6px 10px;font-size:14px;width:auto}
 .btn3{margin-top:10px;font:600 13px Inter,sans-serif;border:1px solid var(--bd);background:var(--bg2);color:var(--tx);border-radius:999px;padding:8px 14px;cursor:pointer}
+
+.vo{margin:6px 0 4px 32px;grid-column:1/-1;background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:10px 12px}
+.vo summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--co)}
+.vo summary b{color:var(--tx)}
+.votips{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:13px;color:var(--mu)}
+.voscript{margin:12px 0 0;padding-left:20px;display:grid;gap:10px}
+.voscript span{display:block;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.voscript b{display:block;font:600 17px/1.35 Archivo,sans-serif;margin-top:2px}
+.psteps>li{grid-template-columns:minmax(0,1fr) auto 78px}
+.psteps>li>.vo{grid-column:1/-1}
+.votips li{display:block}
+.voscript li{display:block}
+.vo>summary{list-style:none}.vo>summary::-webkit-details-marker{display:none}
+.votips b{display:inline;font:inherit;font-weight:700;color:var(--tx)}
+#tab-guia,#tab-historias{overflow-x:hidden}
+#tab-guia .wrap,#tab-guia article,#tab-guia .take,#tab-guia details{min-width:0;max-width:100%}
+.stories{max-width:100%}
 </style>
 </head>
 <body>
@@ -332,23 +353,20 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
 </section>
 </div>
 <div class="panel" id="tab-guia" role="tabpanel" hidden>
-<section class="band" style="padding-bottom:0"><div class="wrap"><h2>Guía y guiones</h2><p class="intro">Cómo editar, los guiones de cada video, los carruseles lámina por lámina, las historias de venta y los textos para copiar.</p><p class="prog" id="progtxt">0 pasos listos</p><div class="bar" style="background:var(--soft)"><i id="progbar" style="background:var(--coral)"></i></div></div></section>
+<section class="band" style="padding-bottom:0"><div class="wrap"><h2>Guía y guiones</h2><p class="intro">Cómo editar, los guiones de cada video, los carruseles lámina por lámina, las historias de venta y los textos para copiar.</p><span id="progtxt" hidden></span><i id="progbar" hidden></i></div></section>
 
 
 <section class="band sec" id="noche">
   <div class="wrap">
-    <span class="when">Sirve para todos los videos del gym</span>
-    <h2>Editar con voz en off, paso a paso</h2>
-    <p class="intro">Los videos del gym tienen ruido, así que la voz se graba aparte. En CapCut, unos 30 minutos por video. O se los mandan a anaísIA y ella los edita.</p>
+    <span class="when">Lo graba Lorena · lo edita anaísIA</span>
+    <h2>Cómo grabar la voz en off</h2>
+    <p class="intro">Los videos del gym tienen ruido, así que la voz se graba aparte. El texto exacto de cada video está en <b>Contenido → el video → paso "Grabar la voz en off" → Qué decir</b>.</p>
     <ul class="steps">
-      <li><label for="e1"><input type="checkbox" id="e1"><span>Abrir la tarjeta del video (sección "Videos") y leer lo que dice <b>"Lorena dice"</b> en cada toma: eso es el guion de la voz</span></label></li>
-      <li><label for="e2"><input type="checkbox" id="e2"><span>Lorena graba la voz en una nota de voz: lugar callado, celular a un palmo de la boca, sin afán. Si se equivoca, repite la frase y sigue</span></label></li>
-      <li><label for="e3"><input type="checkbox" id="e3"><span>En CapCut: poner las mejores tomas en orden y bajar el volumen de cada video a 0</span></label></li>
-      <li><label for="e4"><input type="checkbox" id="e4"><span>Agregar la nota de voz (Audio → Extraído o Voz en off) y cortar los errores</span></label></li>
-      <li><label for="e5"><input type="checkbox" id="e5"><span>Acomodar las tomas para que coincidan con lo que dice. Que dure entre 20 y 30 segundos</span></label></li>
-      <li><label for="e6"><input type="checkbox" id="e6"><span>Texto grande arriba desde el segundo 0 con el gancho de la tarjeta. ❌ en la mal hecha y ✅ en la bien hecha</span></label></li>
-      <li><label for="e7"><input type="checkbox" id="e7"><span>Subtítulos automáticos (Texto → Subtítulos automáticos) y revisarlos</span></label></li>
-      <li><label for="e8"><input type="checkbox" id="e8"><span>Publicar entre 6 y 8 pm con el caption de la tarjeta. Música de Instagram bien bajita, debajo de la voz</span></label></li>
+      <li><span><b>📍 Lugar callado.</b> Un cuarto con cortinas, el clóset o el carro. Nada de ventilador ni música.</span></li>
+      <li><span><b>📱 Nota de voz del celular</b>, a un palmo de la boca. Sin audífonos.</span></li>
+      <li><span><b>🗣️ Despacio y con energía</b>, como si se lo explicaras a una clienta. Deja 2 segundos de silencio entre frase y frase.</span></li>
+      <li><span><b>🔁 Si te equivocas,</b> repite la frase completa y sigue. No vuelvas a empezar: anaísIA corta los errores.</span></li>
+      <li><span><b>📤 Mándasela a Anaís</b> junto con los videos. anaísIA hace la edición: cortes, voz, subtítulos y gancho.</span></li>
     </ul>
     <p class="small">Caption del hip thrust (jueves 10):</p>
     <div class="copy">
@@ -1181,17 +1199,9 @@ const clamp=x=>Math.max(0,Math.min(1,x));
 const G={start:P('2026-12-09'),end:P('2027-03-08'),f0:807,f1:2000,saves:30,conv:10,convFrom:P('2026-12-17'),virales:3,collabs:2};
 const WHO={L:'Lorena',A:'Anaís',LA:'Las dos',IA:'anaísIA'};
 const TASKS=[
- {id:'w1',f:'w',who:'L',t:'Publicar los reels de la semana',why:'Pestaña Contenido'},
- {id:'w2',f:'w',who:'L',t:'Publicar los carruseles de la semana',why:'Pestaña Contenido'},
- {id:'w3',f:'w',who:'L',t:'Secuencias de venta en historias (lunes y jueves)',why:'Guía → Historias de venta'},
  {id:'w7',f:'w',who:'L',t:'Domingo: cargar los números de la semana',why:'Pestaña Números. O mandarle los pantallazos a Anaís'},
- {id:'w8',f:'w',who:'L',t:'Domingo: anotar resultados de cada publicación',why:'Pestaña Contenido → Publicado'},
- {id:'w11',f:'w',who:'A',t:'Mandar a anaísIA los videos grabados y las notas de voz',why:'Para que los edite'},
- {id:'w6',f:'w',who:'LA',t:'Grabar con la lista de tomas',why:'Cada 15 días alcanza'},
  {id:'w9',f:'w',who:'LA',t:'Lunes: mirar el tablero y ajustar la semana',why:'¿Qué funcionó? ¿Qué se repite?'},
  {id:'w10',f:'w',who:'IA',t:'Informe, plan e historias de la semana',why:'Lunes'},
- {id:'w4',f:'w',who:'IA',t:'Editar los videos de la próxima semana',why:'Voz en off, subtítulos y gancho'},
- {id:'w5',f:'w',who:'IA',t:'Diseñar los carruseles de la próxima semana',why:'Láminas listas para subir'},
  {id:'q1',f:'q',who:'IA',t:'Analizar lo que mejor funcionó y ajustar el plan',why:'Números → Lo que mejor funcionó'},
  {id:'q2',f:'q',who:'A',t:'Actualizar destacadas (Preguntas, Recetas, Planes)',why:'Con las mejores historias'},
  {id:'q3',f:'q',who:'L',t:'Seguimiento por WhatsApp a quien preguntó y no compró',why:'Un mensaje corto, sin presionar'},
@@ -1242,7 +1252,7 @@ const periodDone=t=>{const v=S.tareas[t.id+'_'+PK[t.f](NOW())];return v&&v.v?v:n
 function todayItems(who){
   const now=NOW(),td=ymd(now),yd=ymd(addD(now,-1)),tm=ymd(addD(now,1));const out=[];
   const mine=[];CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w,off,why])=>{if(w!==who&&w!=='LA'&&!(who==='A'&&w==='IA'))return;const due=stepDue(p,off);if(day0(due)>day0(now))return;if(stepDone(p,sid))return;if(sid==='nums'&&!stepDone(p,'pub'))return;if(['pub','share','resp'].includes(sid)&&day0(due)<day0(addD(now,-3)))return;
-    const late=day0(due)<day0(now);mine.push({key:'step',pid:p.id,sid,due,t:(w==='IA'?'anaísIA entrega: ':'')+lab(p,t),s:`${KN[p.k]} «${p.t}» · sale ${dueTxt(P(p.d))} a las ${hhmm(p)}`,chip:late?['Atrasado','ch-co']:[w==='IA'?'anaísIA':'Hoy',w==='IA'?'ch-ia':'ch-am'],go:'contenido',done:false})}));
+    const late=day0(due)<day0(now);mine.push({key:'step',pid:p.id,sid,due,t:(w==='IA'?'anaísIA entrega: ':'')+lab(p,t),s:(sid==='vo'?'Toca para ver qué decir · ':'')+`${KN[p.k]} «${p.t}» · sale ${dueTxt(P(p.d))} a las ${hhmm(p)}`,chip:[WHO[w]+(late?' · atrasado':''),late?'ch-co':w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'],go:'contenido',done:false,vo:sid==='vo',ia:w==='IA'})}));
   mine.sort((x,y)=>x.due-y.due);
   if(who==='L'){
     const sc=swCount(td);
@@ -1256,9 +1266,8 @@ function todayItems(who){
   }else{
     out.push(...mine);
     const sc=swCount(td);if(sc)out.push({key:'hist',t:'Historias de Lorena hoy',s:`Van ${sc.n} de ${sc.t} · toca para verlas`,done:sc.n>=sc.t,chip:[sc.n+'/'+sc.t,sc.n>=sc.t?'ch-ok':'ch-am'],go:'historias',auto:1});
-    out.push({key:'task',id:'d6',t:'Mirar el tablero 5 minutos',s:'¿Lorena va al día? ¿Qué falta?',done:taskDone('d6',now)});
   }
-  CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w])=>{if(w!==who&&w!=='LA'&&!(who==='A'&&w==='IA'))return;const v=S.tareas[stepKey(p,sid)];if(v&&v.v&&v.at&&ymd(new Date(v.at))===td)out.push({key:'step',pid:p.id,sid,t:(w==='IA'?'anaísIA entrega: ':'')+lab(p,t),s:`${KN[p.k]} «${p.t}»`,done:true,go:'contenido'})}));
+  CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w])=>{if(w!==who&&w!=='LA'&&!(who==='A'&&w==='IA'))return;const v=S.tareas[stepKey(p,sid)];if(v&&v.v&&v.at&&ymd(new Date(v.at))===td)out.push({key:'step',pid:p.id,sid,t:(w==='IA'?'anaísIA entrega: ':'')+lab(p,t),s:`${KN[p.k]} «${p.t}»`,done:true,go:'contenido',ia:w==='IA'})}));
   return out;
 }
 const nextPost=()=>{const now=NOW();return CAL.filter(p=>p.k!=='h'&&postSt(p)!=='pub').map(p=>Object.assign({},p,{at:new Date(P(p.d).getTime()+p.hour*3600e3+p.min*60e3)})).filter(p=>p.at>addD(now,-1)).sort((a,b)=>a.at-b.at)[0]};
@@ -1290,7 +1299,7 @@ function followersChart(ws){
 /* ===== HOY ===== */
 function renderHoy(){
   const el=$('#v-hoy');if(!el||!view)return;
-  const now=NOW(),items=todayItems(view),n=items.filter(i=>i.done).length,p=items.length?n/items.length:1;
+  const now=NOW(),all=todayItems(view),items=all.filter(i=>!i.ia),iaItems=all.map((x,i)=>Object.assign({},x,{ix:i})).filter(i=>i.ia),n=items.filter(i=>i.done).length,p=items.length?n/items.length:1;
   const dayN=Math.max(1,Math.min(90,Math.floor((day0(now)-G.start)/864e5)+1));
   const nx=nextPost();
   // semana (7 días desde hoy)
@@ -1310,7 +1319,8 @@ function renderHoy(){
   <section class="c"><div class="today">
    <div class="ring">${ring(p,220,16,p>=1?'var(--ok)':'var(--co)')}<div class="in"><b>${Math.round(p*100)}%</b><small>${n} de ${items.length} listas</small><em>${p>=1?'¡DÍA CERRADO!':'HOY'}</em></div></div>
    <div><div class="lab" style="margin-bottom:6px">Lo que toca hoy${view==='A'?' · Anaís':' · Lorena'}</div><p class="sub">${p>=1?'Todo listo por hoy 🎉':'Te '+(items.length-n===1?'falta 1 cosa':'faltan '+(items.length-n)+' cosas')+' para cerrar el día'}</p><div class="list">
-   ${items.map((it,i)=>`<div class="it ${it.done?'done':''}"><button type="button" class="ck" ${it.auto?'disabled title="Se marca solo"':''} data-toggle="${i}" aria-label="${it.done?'Desmarcar':'Marcar'}: ${E(it.t)}" aria-pressed="${it.done}">✓</button><button type="button" class="tx" data-open="${i}"><span class="t">${E(it.t)}<small>${E(it.s)}</small></span>${it.chip?`<span class="chip ${it.chip[1]}">${E(it.chip[0])}</span>`:''}${it.go?'<span class="arr">›</span>':''}</button></div>`).join('')}
+   ${all.map((x,i)=>Object.assign({},x,{ix:i})).filter(x=>!x.ia).map((it)=>`<div class="it ${it.done?'done':''}"><button type="button" class="ck" ${it.auto?'disabled title="Se marca solo"':''} data-toggle="${it.ix}" aria-label="${it.done?'Desmarcar':'Marcar'}: ${E(it.t)}" aria-pressed="${it.done}">✓</button><button type="button" class="tx" data-open="${it.ix}"><span class="t">${E(it.t)}<small>${E(it.s)}</small></span>${it.chip?`<span class="chip ${it.chip[1]}">${E(it.chip[0])}</span>`:''}${it.go?'<span class="arr">›</span>':''}</button></div>`).join('')}
+   ${iaItems.length?`<div class="lab" style="margin:14px 0 2px">Lo que debe entregar anaísIA</div><p class="sub">Márcalo cuando te lo entregue. No cuenta en tu %.</p>${iaItems.map((it)=>`<div class="it ${it.done?'done':''}"><button type="button" class="ck" ${it.auto?'disabled title="Se marca solo"':''} data-toggle="${it.ix}" aria-label="${it.done?'Desmarcar':'Marcar'}: ${E(it.t)}" aria-pressed="${it.done}">✓</button><button type="button" class="tx" data-open="${it.ix}"><span class="t">${E(it.t)}<small>${E(it.s)}</small></span>${it.chip?`<span class="chip ${it.chip[1]}">${E(it.chip[0])}</span>`:''}${it.go?'<span class="arr">›</span>':''}</button></div>`).join('')}`:''}
    </div></div></div></section>
   ${nx?`<section class="c next"><span class="lab">Lo que sigue</span><h2>${KN[nx.k]}: ${E(nx.t)}</h2><p>${whenTxt(nx.at)}</p>
    <div class="cd" id="cd"></div>
@@ -1371,12 +1381,17 @@ function renderCont(){
   ${Object.keys(byW).sort().map(k=>{const m=wdate(k),a=m<day0(NOW())?day0(NOW()):m;return `<div class="sechead"><h2>${k===wkey(NOW())?'Esta semana':'Semana'} · ${a.getDate()} al ${addD(m,6).getDate()} ${MN[addD(m,6).getMonth()]}</h2></div>`+byW[k].map(p=>{const st=postSt(p);const s=S.posts[p.id]||{};const d=P(p.d);return `<section class="c post ${p.d===td?'today':''} ${focusPost===p.id?'focus':''}" id="post-${p.id}"><div class="ph2"><span class="dd"><b>${d.getDate()}</b>${DW[d.getDay()]}</span><div style="flex:1"><span class="chip ${p.k==='r'?'ch-co':p.k==='c'?'ch-ok':'ch-ia'}">${KN[p.k]}</span><div class="t">${E(p.t)}</div></div></div>
    ${p.k!=='h'?`<div class="when2"><label>Sale el <input class="inp" type="date" data-pd="${p.id}" value="${p.d}"></label><label>a las <input class="inp" type="time" data-pt="${p.id}" value="${p.time}"></label>${p.moved?'<span class="chip ch-am">Cambiado</span>':''}</div>`:''}
    ${(()=>{const ss=stepsOf(p);const dn=ss.filter(x=>stepDone(p,x[0])).length;const nx2=ss.find(x=>!stepDone(p,x[0])&&!(x[0]==='nums'&&!stepDone(p,'pub')));const soon=(P(p.d)-day0(NOW()))/864e5<=3;return `<details class="pdet" ${soon||focusPost===p.id?'open':''}><summary><span class="pbar" style="margin:0"><i style="width:${dn/ss.length*100}%"></i></span><span>${dn} de ${ss.length} pasos${nx2?` · Sigue: <b>${E(nx2[1])}</b> (${E(WHO[nx2[2]])})`:' · ✓ Todo listo'}</span></summary>`})()}
-   <ol class="psteps">${stepsOf(p).map(([sid,t,w,off,why])=>{const d=stepDone(p,sid);const due=stepDue(p,off);const late=!d&&day0(due)<day0(NOW())&&!(sid==='nums'&&!stepDone(p,'pub'));return `<li class="${d?'y':''}"><label><input type="checkbox" data-step="${p.id}|${sid}" ${d?'checked':''}><span><b>${E(lab(p,t))}</b><small>${E(lab(p,why))}${d&&d.by?' · ✓ '+E(d.by):''}</small></span></label><span class="chip ${w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'}">${E(WHO[w])}</span><span class="due ${late?'late':''}">${d?'':late?'Atrasado':dueTxt(due)}</span></li>`}).join('')}</ol></details>
+   <ol class="psteps">${stepsOf(p).map(([sid,t,w,off,why])=>{const d=stepDone(p,sid);const due=stepDue(p,off);const late=!d&&day0(due)<day0(NOW())&&!(sid==='nums'&&!stepDone(p,'pub'));return `<li class="${d?'y':''}"><label><input type="checkbox" data-step="${p.id}|${sid}" ${d?'checked':''}><span><b>${E(lab(p,t))}</b><small>${E(lab(p,why))}${d&&d.by?' · ✓ '+E(d.by):''}</small></span></label><span class="chip ${w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'}">${E(WHO[w])}</span><span class="due ${late?'late':''}">${d?'':late?'Atrasado':dueTxt(due)}</span>${sid==='vo'&&p.vo_script?voBox(p):''}</li>`}).join('')}</ol></details>
    ${st==='pub'&&p.k!=='h'?`<div class="res">${RES.map(([f,l])=>`<label>${l}<input class="inp" type="number" min="0" inputmode="numeric" data-pf="${p.id}" data-f="${f}" value="${s[f]??''}"></label>`).join('')}<label class="cb"><input type="checkbox" data-pf="${p.id}" data-f="collab" ${s.collab?'checked':''}>Fue collab</label></div>`:''}
    ${s.by?`<p class="sub" style="margin-top:8px">Último cambio: ${E(s.by)}</p>`:''}</section>`}).join('')}).join('')}`;
   if(focusPost){const f=document.getElementById('post-'+focusPost);if(f)setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'center'}),60);focusPost=null}
 }
 
+function voBox(p){const txt=p.vo_script.map(x=>x.say).join('\n\n');return `<details class="vo" ${openVo===p.id?'open':''}><summary>🎙️ Qué decir en la voz en off · lo graba <b>Lorena</b></summary>
+ <ul class="votips"><li>📍 En un lugar callado: un cuarto con cortinas, el clóset o el carro sirven</li><li>📱 Nota de voz del celular, a un palmo de la boca</li><li>🗣️ Lee cada frase despacio y deja <b>2 segundos de silencio</b> entre una y otra</li><li>🔁 Si te equivocas, repite la frase completa y sigue: anaísIA corta los errores</li><li>📤 Al terminar, mándasela a Anaís</li></ul>
+ <ol class="voscript">${p.vo_script.map(x=>`<li><span>${E(x.when)}</span><b>“${E(x.say)}”</b></li>`).join('')}</ol>
+ <button type="button" class="btn3" data-copytxt="${E(txt)}">Copiar el guion</button></details>`}
+let openVo=null;
 /* ===== NÚMEROS ===== */
 let formWeek=null;
 function weekOpts(){const out=[];let d=P('2026-12-07');const last=monday(NOW());while(d<=last){out.push(d);d=addD(d,7)}return out.reverse()}
@@ -1417,6 +1432,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]');if(t){tab(t.dataset.tab);return}
   const v=e.target.closest('[data-view]');if(v){view=v.dataset.view;renderHoy();return}
   const f=e.target.closest('[data-filt]');if(f){filt=f.dataset.filt;renderTareas();return}
+  const cp=e.target.closest('[data-copytxt]');if(cp){try{navigator.clipboard.writeText(cp.dataset.copytxt);cp.textContent='✓ Copiado'}catch(x){}return}
   const h=e.target.closest('[data-help]');if(h){const b=document.getElementById('h-'+h.dataset.help);if(b)b.hidden=!b.hidden;return}
   const gd=e.target.closest('[data-goday]');if(gd){const sd=swDay(gd.dataset.goday);if(sd)tab('historias',{day:gd.dataset.goday});else{const ps=postsOn(gd.dataset.goday);if(ps.length){focusPost=ps[0].id;renderCont();tab('contenido',{anchor:'post-'+ps[0].id})}}return}
   const g=e.target.closest('[data-go]');if(g){tab(g.dataset.go);return}
@@ -1426,7 +1442,7 @@ document.addEventListener('click',e=>{
     else if(it.key==='week')tab('numeros',{anchor:'cargar'});return}
   const op=e.target.closest('[data-open]');if(op){const it=todayItems(view)[+op.dataset.open];if(!it)return;
     if(it.go==='historias')tab('historias',{day:ymd(NOW())});
-    else if(it.go==='contenido'){focusPost=it.pid;renderCont();tab('contenido',{anchor:'post-'+it.pid})}
+    else if(it.go==='contenido'){focusPost=it.pid;if(it.vo)openVo=it.pid;renderCont();tab('contenido',{anchor:'post-'+it.pid})}
     else if(it.go==='numeros')tab('numeros',{anchor:'cargar'});
     else if(it.go==='ventas'){tab('guia',{anchor:'ventas'})}
     else if(it.key==='task')save('tareas',it.id+'_'+PK.d(NOW()),it.done?{v:0,by:yoName()}:{v:1,by:yoName(),at:Date.now()});return}
@@ -1455,11 +1471,11 @@ function renderPush(){const b=$('#pushcard');if(!b)return;const ios=/iphone|ipad
   if(pushOn==='si'){b.innerHTML=`<span class="lab">🔔 Recordatorios activos en este celular</span><p class="sub" style="margin-top:4px">Te avisan según la hora de cada publicación e historia.</p><button class="btn3" type="button" id="pushtest">Mandarme una prueba</button>`;b.hidden=false;return}
   if(pushOn==='no'&&ios&&!standalone){b.innerHTML=`<span class="lab">🔔 Recordatorios</span><p style="margin-top:6px">En iPhone primero instala el tablero: toca <b>Compartir</b> → <b>Agregar a pantalla de inicio</b>. Ábrelo desde ese ícono y aquí te sale el botón para activarlos.</p>`;b.hidden=false;return}
   if(pushOn==='no'){b.innerHTML=`<span class="lab">🔔 Recordatorios</span><p class="sub" style="margin-top:4px">Este navegador no permite notificaciones. Prueba con Chrome o instalándolo en la pantalla de inicio.</p>`;b.hidden=false;return}
-  b.innerHTML=`<span class="lab">🔔 Recordatorios</span><p style="margin-top:6px">Activa los avisos en este celular: te recuerdan lo que toca, a la hora de cada publicación e historia.</p><button class="btn2" type="button" id="pushon" style="margin-top:10px">Activar recordatorios</button><p class="sub" id="pushmsg"></p>`;b.hidden=false}
+  let later=0;try{later=+localStorage.getItem('lovic-push-later')||0}catch(e){}if(Date.now()<later){b.hidden=true;return}b.innerHTML=`<span class="lab">🔔 Recordatorios</span><p style="margin-top:6px">Activa los avisos en este celular: te recuerdan lo que toca, a la hora de cada publicación e historia.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn2" type="button" id="pushon">Activar recordatorios</button><button class="btn3" type="button" id="pushlater" style="margin-top:0">Ahora no</button></div><p class="sub" id="pushmsg"></p>`;b.hidden=false}
 async function pushEnable(){const m=$('#pushmsg');try{const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;const perm=await Notification.requestPermission();if(perm!=='granted'){if(m)m.textContent='No diste el permiso. Actívalo en los ajustes del navegador para este sitio.';return}
   const {publicKey}=await fetch('/api/push/vapid-public-key').then(r=>r.json());const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(publicKey)});
   const r=await fetch('/api/push/subscribe',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+LV.tok()},body:JSON.stringify({subscription:sub})});if(!r.ok)throw new Error('http');pushOn='si';renderPush()}catch(e){if(m)m.textContent='No se pudo activar. Intenta de nuevo.'}}
-document.addEventListener('click',async e=>{if(e.target.id==='pushon')pushEnable();if(e.target.id==='pushtest'){e.target.textContent='Enviando…';try{const r=await fetch('/api/push/test',{method:'POST',headers:{Authorization:'Bearer '+LV.tok()}});e.target.textContent=r.ok?'✓ Enviada: revisa tu celular':'No se pudo enviar'}catch(x){e.target.textContent='No se pudo enviar'}}});
+document.addEventListener('click',async e=>{if(e.target.id==='pushlater'){try{localStorage.setItem('lovic-push-later',String(Date.now()+3*864e5))}catch(x){}renderPush();return}if(e.target.id==='pushon')pushEnable();if(e.target.id==='pushtest'){e.target.textContent='Enviando…';try{const r=await fetch('/api/push/test',{method:'POST',headers:{Authorization:'Bearer '+LV.tok()}});e.target.textContent=r.ok?'✓ Enviada: revisa tu celular':'No se pudo enviar'}catch(x){e.target.textContent='No se pudo enviar'}}});
 pushCheck();
 
 LV.load();
