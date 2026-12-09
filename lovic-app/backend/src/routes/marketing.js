@@ -1,0 +1,73 @@
+// Tablero de marketing de Lovic (/tablero/).
+// Guarda checks, tareas, números semanales, resultados de publicaciones y configuración
+// como pares clave-valor por espacio (ns). Acceso: entrenadoras (role=trainer) y los
+// correos listados en MARKETING_EMAILS (separados por coma) en el .env.
+const router = require('express').Router();
+const db = require('../database/db');
+const { requireAuth } = require('../middleware/auth');
+
+const NS = ['checks', 'tareas', 'sem', 'posts', 'cfg'];
+const KEY_RE = /^[A-Za-z0-9_\-]{1,120}$/;
+
+const ready = db.query(`
+  CREATE TABLE IF NOT EXISTS mkt_state (
+    ns         VARCHAR(16)  NOT NULL,
+    k          VARCHAR(120) NOT NULL,
+    v          MEDIUMTEXT,
+    updated_by VARCHAR(200) DEFAULT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (ns, k)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+`).then(async () => {
+  // Primera vez: trae lo que ya se había marcado en el tablero anterior (videos grabados en Medellín)
+  const [[{ n }]] = await db.query('SELECT COUNT(*) AS n FROM mkt_state');
+  if (n > 0) return;
+  const seed = require('../data/marketing-seed.json');
+  for (const [ns, obj] of Object.entries(seed)) {
+    for (const [k, v] of Object.entries(obj)) {
+      await db.query('INSERT IGNORE INTO mkt_state (ns, k, v, updated_by) VALUES (?, ?, ?, ?)', [ns, k, JSON.stringify(v), 'importado']);
+    }
+  }
+  console.log('[marketing] tablero inicializado con los datos anteriores');
+}).catch(e => console.error('[marketing] no se pudo preparar mkt_state:', e.message));
+
+function allowed(user) {
+  if (!user) return false;
+  if (user.role === 'trainer') return true;
+  const list = (process.env.MARKETING_EMAILS || '')
+    .split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  return list.includes(String(user.email || '').toLowerCase());
+}
+
+router.use(requireAuth, (req, res, next) =>
+  allowed(req.user) ? next() : res.status(403).json({ error: 'Sin acceso al tablero' }));
+
+// Todo el estado del tablero
+router.get('/state', async (req, res) => {
+  await ready;
+  const [rows] = await db.query('SELECT ns, k, v FROM mkt_state');
+  const state = Object.fromEntries(NS.map(n => [n, {}]));
+  for (const r of rows) {
+    if (!state[r.ns]) continue;
+    try { state[r.ns][r.k] = JSON.parse(r.v); } catch { /* fila dañada: se ignora */ }
+  }
+  res.set('Cache-Control', 'no-store');
+  res.json({ me: { name: req.user.name, email: req.user.email, role: req.user.role }, state });
+});
+
+// Guardar un valor
+router.put('/state/:ns/:k', async (req, res) => {
+  const { ns, k } = req.params;
+  if (!NS.includes(ns) || !KEY_RE.test(k)) return res.status(400).json({ error: 'Clave inválida' });
+  const v = JSON.stringify(req.body ? (req.body.value ?? null) : null);
+  if (v.length > 20000) return res.status(413).json({ error: 'Valor demasiado grande' });
+  await ready;
+  await db.query(
+    `INSERT INTO mkt_state (ns, k, v, updated_by) VALUES (?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE v = VALUES(v), updated_by = VALUES(updated_by)`,
+    [ns, k, v, req.user.name || req.user.email]
+  );
+  res.json({ ok: true });
+});
+
+module.exports = router;

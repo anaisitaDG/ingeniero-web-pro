@@ -892,6 +892,7 @@ app.use('/progress-photos', require('./routes/progressPhotos'));
 app.use('/workout',         require('./routes/workout'));
 app.use('/meal-plan',       require('./routes/mealPlan'));
 app.use('/push',            require('./routes/push').router);
+app.use('/marketing',       require('./routes/marketing'));
 
 // Health — verifica también que la base de datos responda, para que un monitor
 // externo (UptimeRobot) detecte caídas reales, no solo que el proceso esté vivo.
