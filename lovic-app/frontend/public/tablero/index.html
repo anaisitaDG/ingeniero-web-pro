@@ -499,7 +499,7 @@ window.LV=(()=>{
     try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.token){err.textContent=d.error||'No se pudo entrar.';return}
       try{localStorage.setItem('lovic_token',d.token)}catch(x){}document.getElementById('gate').hidden=true;load()}catch(x){err.textContent='Sin conexión. Intenta de nuevo.'}});
     document.getElementById('gmagic').addEventListener('click',async()=>{const err=document.getElementById('gerr');const email=document.getElementById('gmail').value.trim();if(!email){err.textContent='Escribe tu correo primero.';return}
-      try{await fetch('/api/auth/magic-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});err.style.color='var(--teal)';err.textContent='Listo: revisa tu correo, abre el enlace y después vuelve a app.lovicgym.com/tablero/'}catch(x){err.textContent='Sin conexión.'}});}
+      try{await fetch('/api/auth/magic-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});err.style.color='var(--teal)';err.textContent='Listo: revisa tu correo, abre el enlace y después vuelve a app.lovicgym.com/tablero/index.html'}catch(x){err.textContent='Sin conexión.'}});}
   try{const t=new URLSearchParams(location.search).get('token');if(t){localStorage.setItem('lovic_token',t);history.replaceState({},'',location.pathname)}}catch(e){}
   return {load,put,on:f=>{subs.push(f);if(state)f(state,me)},get state(){return state},get me(){return me},tok};
 })();

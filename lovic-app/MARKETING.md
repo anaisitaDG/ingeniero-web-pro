@@ -1,4 +1,4 @@
-# Tablero de marketing (app.lovicgym.com/tablero/)
+# Tablero de marketing (app.lovicgym.com/tablero/index.html)
 
 Tablero de Instagram de Lovic: objetivo y semáforo, tareas (diarias, semanales, quincenales, mensuales), contenido del mes con resultados, historias visuales y la guía con guiones.
 

@@ -55,7 +55,7 @@ export default function TrainerLayout() {
             <NavLink to="/trainer/library" style={navLinkStyle}>📚 Ejercicios</NavLink>
             <NavLink to="/trainer/meal-library" style={navLinkStyle}>🍽️ Comidas</NavLink>
             <NavLink to="/trainer/billing" style={navLinkStyle}>💰 Ingresos</NavLink>
-            <a href="/tablero/" style={navLinkStyle({ isActive: false })}>📊 Marketing</a>
+            <a href="/tablero/index.html" style={navLinkStyle({ isActive: false })}>📊 Marketing</a>
           </nav>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
