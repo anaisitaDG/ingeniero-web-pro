@@ -1,4 +1,4 @@
-const CACHE = 'lovic-v83';
+const CACHE = 'lovic-v84';
 
 // Toda la API vive bajo /api (nginx la enruta al backend). Nunca se cachea ni se intercepta.
 const API_PATHS = ['/api', '/uploads'];
@@ -48,6 +48,7 @@ self.addEventListener('fetch', e => {
   if (url.pathname.startsWith('/uploads/')) return;   // fotos subidas: siempre de red, nunca caché
   if (e.request.mode === 'navigate') return;
   if (url.pathname === '/sw.js') return;
+  if (url.pathname.startsWith('/tablero/')) return;   // tablero de marketing: siempre de red, nunca caché
   if (url.pathname.startsWith('/static/js/') || url.pathname.startsWith('/static/css/')) return;
 
   // Cache-first for fonts and images only

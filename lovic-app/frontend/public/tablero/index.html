@@ -1218,7 +1218,7 @@ const tm=x=>{const [h,m]=String(x||'18:00').split(':').map(Number);return {h:h||
 const hhmm=p=>{const h=p.hour,m=p.min;return (h%12||12)+(m?':'+pad(m):'')+(h<12?' am':' pm')};
 const lab=(p,x)=>String(x).replace('{hora}',hhmm(p));
 function rebuild(){if(!PLAN)return;STEPS=PLAN.steps;CAL=PLAN.posts.map(p=>{const o=S.posts[p.id]||{};const t=o.hora||p.time||'18:00';const x=tm(t);return Object.assign({},p,{d:o.fecha||p.d,time:t,hour:x.h,min:x.m,moved:!!(o.fecha||o.hora)})}).sort((a,b)=>(a.d+a.time).localeCompare(b.d+b.time))}
-fetch('/tablero/plan.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{PLAN=j;renderAll()}).catch(()=>{const e=document.getElementById('savestat');if(e)e.textContent='No se pudo cargar el plan'});
+fetch('/tablero/plan.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{PLAN=j;renderAll()}).catch(()=>{const e=document.getElementById('savestat');if(e)e.textContent='No se pudo cargar el plan'});
 const stepsOf=p=>STEPS[p.k].filter(x=>x[0]!=='vo'||p.vo);
 const stepKey=(p,sid)=>'st_'+p.id+'_'+sid;
 const stepDue=(p,off)=>addD(P(p.d),off);
