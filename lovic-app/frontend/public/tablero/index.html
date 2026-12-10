@@ -113,6 +113,8 @@ p{margin:0}
 
 
 
+
+
 /* ===== Lovic Marketing · diseño 2 (sigue el modo del celular) ===== */
 [hidden]{display:none!important}
 :root{color-scheme:light dark;
@@ -381,6 +383,15 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
 .ig b{font-size:14.5px}
 .ig ol{margin:4px 0 0;padding-left:18px;display:grid;gap:2px}
 .igd summary{cursor:pointer;color:var(--co);font-weight:700;font-size:13px;margin-top:4px}
+
+.ringwrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ring2{position:absolute;inset:0}
+.ring2 svg{width:100%;height:100%;filter:none}
+.ring .in small{max-width:120px}
+.rleg{display:grid;gap:5px;font-size:12px;color:var(--mu);max-width:240px}
+.rleg span{display:block;line-height:1.45}
+.rleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rleg b{color:var(--tx);font-weight:600}
 </style>
 </head>
 <body>
@@ -1315,7 +1326,7 @@ const taskDone=(id,d)=>{const v=S.tareas[id+'_'+PK.d(d)];return !!(v&&v.v)};
 const periodDone=t=>{const v=S.tareas[t.id+'_'+PK[t.f](NOW())];return v&&v.v?v:null};
 function todayItems(who){
   const now=NOW(),td=ymd(now),yd=ymd(addD(now,-1)),tm=ymd(addD(now,1));const out=[];
-  const mine=[];CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w,off,why])=>{if(w!==who&&w!=='LA'&&!(who==='A'&&w==='IA'))return;const due=stepDue(p,off);if(day0(due)>day0(now))return;if(stepDone(p,sid))return;if(sid==='nums'&&!stepDone(p,'pub'))return;if(['pub','share','resp'].includes(sid)&&day0(due)<day0(addD(now,-3)))return;
+  const mine=[];CAL.forEach(p=>stepsOf(p).forEach(([sid,t,w,off,why])=>{if(w!==who&&w!=='LA'&&!(who==='A'&&w==='IA'))return;const due=stepDue(p,off);if(day0(due)>day0(now))return;if(stepDone(p,sid))return;if(sid==='nums'&&!stepDone(p,'pub'))return;if(['share','resp'].includes(sid)&&!stepDone(p,'pub'))return;if(['pub','share','resp'].includes(sid)&&day0(due)<day0(addD(now,-3)))return;
     const late=day0(due)<day0(now);mine.push({key:'step',pid:p.id,sid,due,t:(w==='IA'?'anaísIA entrega: ':'')+lab(p,t),s:(sid==='vo'?'Toca para ver qué decir · ':'')+`${KN[p.k]} «${p.t}» · sale ${dueTxt(P(p.d))} a las ${hhmm(p)}`,chip:[WHO[w]+(late?' · atrasado':''),late?'ch-co':w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'],go:'contenido',done:false,vo:sid==='vo',ia:w==='IA'})}));
   mine.sort((x,y)=>x.due-y.due);
   if(who==='L'){
@@ -1349,6 +1360,7 @@ function status(r){if(r==null)return['ch-mu','Sin datos','var(--mu)'];if(r>=1)re
 
 /* ===== dibujos ===== */
 const ring=(p,size,stroke,col)=>{const r=(size-stroke)/2,C=2*Math.PI*r;return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--bd)" stroke-width="${stroke}"/>${p>0?`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${C*Math.min(p,1)} ${C}" transform="rotate(-90 ${size/2} ${size/2})"/>`:''}</svg>`};
+const ring2=g=>{const size=220,stroke=8,r=78,C=2*Math.PI*r;const a=g.prev/g.t,b=g.today/g.t;return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="110" cy="110" r="${r}" fill="none" stroke="var(--bd)" stroke-width="${stroke}"/>${a>0?`<circle cx="110" cy="110" r="${r}" fill="none" stroke="var(--ok)" stroke-opacity=".45" stroke-width="${stroke}" stroke-dasharray="${C*a} ${C}" transform="rotate(-90 110 110)"/>`:''}${b>0?`<circle cx="110" cy="110" r="${r}" fill="none" stroke="var(--ok)" stroke-width="${stroke}" stroke-dasharray="${C*b} ${C}" transform="rotate(${-90+360*a} 110 110)"/>`:''}</svg>`};
 const spark=(a,col)=>{if(a.length<2)return '';const mx=Math.max(...a),mn=Math.min(...a),W=100,H=28;const pts=a.map((v,i)=>[i*W/(a.length-1),H-3-(H-6)*((v-mn)/((mx-mn)||1))]);return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`};
 function followersChart(ws){
   const W=700,H=210,L=44,B=24,T=12;const pts=ws.filter(w=>num(w.seg)!=null).map(w=>({x:addD(w.mon,6),y:num(w.seg)}));
@@ -1369,6 +1381,7 @@ function renderHoy(){
   const now=NOW(),all=todayItems(view),items=all.filter(i=>!i.ia),iaItems=all.map((x,i)=>Object.assign({},x,{ix:i})).filter(i=>i.ia),n=items.filter(i=>i.done).length,p=items.length?n/items.length:1;
   const dayN=Math.max(1,Math.min(90,Math.floor((day0(now)-G.start)/864e5)+1));
   const nx=nextPost();
+  const prog=nx?(()=>{const st=stepsOf(nx).filter(x=>!['resp','nums','share'].includes(x[0]));let prev=0,today=0;const txt=[];st.forEach(x=>{const d=stepDone(nx,x[0]);if(!d)return;const at=d.at?new Date(d.at):null;if(at&&ymd(at)===ymd(now))today++;else{prev++;txt.push(d.auto&&d.by?x[1].toLowerCase()+' · '+d.by.replace('grabado en ',''):x[1].toLowerCase())}});return {p:nx,t:st.length,prev,today,prevTxt:txt.slice(0,2).join(', ')}})():null;
   // semana (7 días desde hoy)
   const strip=[...Array(7)].map((_,i)=>{const d=addD(day0(now),i),ds=ymd(d);const sc=swCount(ds);const ps=postsOn(ds).filter(x=>x.k!=='h');let tot=(sc?sc.t:0)+ps.length,ok=(sc?sc.n:0)+ps.filter(x=>postSt(x)==='pub').length;const pp=tot?ok/tot:0;return `<button type="button" class="wd ${i===0?'on':''}" data-goday="${ds}"><b>${cap(DW[d.getDay()])}</b><strong>${d.getDate()}</strong>${ring(pp,38,5,pp>=1?'var(--ok)':'var(--co)')}${ps.map(x=>`<i class="${x.k==='r'?'tr':'tc'}">${x.k==='r'?'Reel':'Carr.'}</i>`).join('')}</button>`}).join('');
   // números de la semana en curso
@@ -1385,7 +1398,8 @@ function renderHoy(){
   ${frenoCard()}
   <section class="c" id="pushcard" hidden></section>
   <section class="c"><div class="today">
-   <div class="ring">${ring(p,220,16,p>=1?'var(--ok)':'var(--co)')}<div class="in"><b>${Math.round(p*100)}%</b><small>${n} de ${items.length} listas</small><em>${p>=1?'¡DÍA CERRADO!':'HOY'}</em></div></div>
+   <div class="ringwrap"><div class="ring">${ring(p,220,16,p>=1?'var(--ok)':'var(--co)')}${prog?`<div class="ring2">${ring2(prog)}</div>`:''}<div class="in"><b>${Math.round(p*100)}%</b><small>${n} de ${items.length} de hoy</small><em>${p>=1?'¡DÍA CERRADO!':'HOY'}</em></div></div>
+   ${prog?`<div class="rleg"><span><i style="background:var(--co)"></i>Hoy: lo que toca y se hizo hoy</span><span><i style="background:var(--ok)"></i>${E(KN[prog.p.k])} «${E(prog.p.t)}»: ${prog.prev+prog.today} de ${prog.t} pasos${prog.prev?` · <b>${prog.prev} ya venían hechos de días anteriores</b>${prog.prevTxt?' ('+E(prog.prevTxt)+')':''}`:''}${prog.today?` · ${prog.today} hecho hoy`:''}</span></div>`:''}</div>
    <div><div class="lab" style="margin-bottom:6px">Lo que toca hoy${view==='A'?' · Anaís':' · Lorena'}</div><p class="sub">${p>=1?'Todo listo por hoy 🎉':'Te '+(items.length-n===1?'falta 1 cosa':'faltan '+(items.length-n)+' cosas')+' para cerrar el día'}</p><div class="list">
    ${all.map((x,i)=>Object.assign({},x,{ix:i})).filter(x=>!x.ia).map((it)=>`<div class="it ${it.done?'done':''}"><button type="button" class="ck" ${it.auto?'disabled title="Se marca solo"':''} data-toggle="${it.ix}" aria-label="${it.done?'Desmarcar':'Marcar'}: ${E(it.t)}" aria-pressed="${it.done}">✓</button><button type="button" class="tx" data-open="${it.ix}"><span class="t">${E(it.t)}<small>${E(it.s)}</small></span>${it.chip?`<span class="chip ${it.chip[1]}">${E(it.chip[0])}</span>`:''}${it.go?'<span class="arr">›</span>':''}</button></div>`).join('')}
    ${iaItems.length?`<div class="lab" style="margin:14px 0 2px">Lo que debe entregar anaísIA</div><p class="sub">Márcalo cuando te lo entregue. No cuenta en tu %.</p>${iaItems.map((it)=>`<div class="it ${it.done?'done':''}"><button type="button" class="ck" ${it.auto?'disabled title="Se marca solo"':''} data-toggle="${it.ix}" aria-label="${it.done?'Desmarcar':'Marcar'}: ${E(it.t)}" aria-pressed="${it.done}">✓</button><button type="button" class="tx" data-open="${it.ix}"><span class="t">${E(it.t)}<small>${E(it.s)}</small></span>${it.chip?`<span class="chip ${it.chip[1]}">${E(it.chip[0])}</span>`:''}${it.go?'<span class="arr">›</span>':''}</button></div>`).join('')}`:''}
