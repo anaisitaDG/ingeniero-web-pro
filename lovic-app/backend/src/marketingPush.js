@@ -76,6 +76,13 @@ function pendingFor(who, plan, S, P, today) {
     if (n < story.items.length) out.push(`${story.items.length - n} historias por subir`);
   }
   if (who === 'L' && !Object.keys(S.sem).some(k => /^w\d{8}$/.test(k))) out.push('Cargar tus números (punto de partida)');
+  if (who === 'L') {
+    const leads = Object.entries(S.tareas).filter(([k, v]) => /^lead_/.test(k) && v && v.n && !v.del && !['cliente', 'perdido'].includes(v.st));
+    for (const [, l] of leads) {
+      if ((l.st || 'nuevo') === 'nuevo') out.push(`responderle a ${l.n}`);
+      else if (l.next && l.next <= today) out.push(`seguimiento a ${l.n}`);
+    }
+  }
   for (const p of P.posts) for (const [sid, t, w, off] of P.steps(p)) {
     const mine = w === who || w === 'LA' || (who === 'A' && w === 'IA');
     if (!mine || P.done(p, sid)) continue;
