@@ -110,6 +110,7 @@ p{margin:0}
 
 
 
+
 /* ===== Lovic Marketing · diseño 2 (sigue el modo del celular) ===== */
 [hidden]{display:none!important}
 :root{color-scheme:light dark;
@@ -239,7 +240,7 @@ body{background:radial-gradient(1200px 600px at 15% -10%,light-dark(#ffe9e4,#2a1
 .trow input:checked~.t{color:var(--mu);text-decoration:line-through}
 /* contenido */
 .post{grid-column:span 12;padding:14px 16px}
-.post.today{border-color:var(--co)}
+.post.is-today{border-color:var(--co)}
 .post.focus{box-shadow:0 0 0 3px var(--co)}
 .ph2{display:flex;gap:14px;align-items:center}
 .dd{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:var(--bg2);border:1px solid var(--bd);font-size:11px;color:var(--mu);flex:none}
@@ -1271,7 +1272,9 @@ fetch('/tablero/plan.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).t
 const stepsOf=p=>STEPS[p.k].filter(x=>x[0]!=='vo'||p.vo);
 const stepKey=(p,sid)=>'st_'+p.id+'_'+sid;
 const stepDue=(p,off)=>addD(P(p.d),off);
-function stepDone(p,sid){const v=S.tareas[stepKey(p,sid)];if(v&&v.v!==undefined)return v.v?v:null;
+function stepDone(p,sid){const v=S.tareas[stepKey(p,sid)];if(v&&v.v)return v;
+  if(v&&v.v!==undefined&&!(sid==='grab'&&p.rid))return null;
+  if(sid==='grab'&&p.filmed)return {v:1,by:'grabado en '+p.filmed,auto:1};
   if(sid==='grab'&&p.rid){const tk=[...document.querySelectorAll('input[id^="'+p.rid+'-"]')];if(tk.length&&tk.every(x=>x.checked))return {v:1,by:'la Guía',auto:1}}
   return null}
 const dueTxt=d=>{const t=day0(NOW()),n=Math.round((day0(d)-t)/864e5);if(n===0)return 'hoy';if(n===1)return 'mañana';if(n===-1)return 'ayer';if(n<0)return 'desde el '+DW[d.getDay()]+' '+d.getDate();return DW[d.getDay()]+' '+d.getDate()};
@@ -1512,7 +1515,7 @@ function renderCont(){
   <div class="helpbox" id="h-cont" hidden>Cada publicación tiene sus pasos, con quién lo hace y para cuándo. Marca cada paso cuando quede listo: el que esté atrasado sale en rojo y también aparece en la pestaña Hoy de quien le toca. Cuando esté <b>Publicado</b>, anota sus números a los 7 días: en Instagram abre la publicación → <b>Ver estadísticas</b>. Con eso el tablero sabe qué funcionó mejor.</div>
   ${ideasHTML()}
   ${['r','c','h'].map(k=>`<section class="c kpi"><span class="lab">${KN[k]}</span><b>${pubN(k)}<small> / ${cnt(k).length}</small></b><span class="sub">publicados en diciembre</span></section>`).join('')}
-  ${Object.keys(byW).sort().map(k=>{const m=wdate(k),a=m<day0(NOW())?day0(NOW()):m;return `<div class="sechead"><h2>${k===wkey(NOW())?'Esta semana':'Semana'} · ${a.getDate()} al ${addD(m,6).getDate()} ${MN[addD(m,6).getMonth()]}</h2></div>`+byW[k].map(p=>{const st=postSt(p);const s=S.posts[p.id]||{};const d=P(p.d);return `<section class="c post ${p.d===td?'today':''} ${focusPost===p.id?'focus':''}" id="post-${p.id}"><div class="ph2"><span class="dd"><b>${d.getDate()}</b>${DW[d.getDay()]}</span><div style="flex:1"><span class="chip ${p.k==='r'?'ch-co':p.k==='c'?'ch-ok':'ch-ia'}">${KN[p.k]}</span><div class="t">${E(p.t)}</div></div></div>
+  ${Object.keys(byW).sort().map(k=>{const m=wdate(k),a=m<day0(NOW())?day0(NOW()):m;return `<div class="sechead"><h2>${k===wkey(NOW())?'Esta semana':'Semana'} · ${a.getDate()} al ${addD(m,6).getDate()} ${MN[addD(m,6).getMonth()]}</h2></div>`+byW[k].map(p=>{const st=postSt(p);const s=S.posts[p.id]||{};const d=P(p.d);return `<section class="c post ${p.d===td?'is-today':''} ${focusPost===p.id?'focus':''}" id="post-${p.id}"><div class="ph2"><span class="dd"><b>${d.getDate()}</b>${DW[d.getDay()]}</span><div style="flex:1"><span class="chip ${p.k==='r'?'ch-co':p.k==='c'?'ch-ok':'ch-ia'}">${KN[p.k]}</span><div class="t">${E(p.t)}</div></div></div>
    ${p.k!=='h'?`<div class="when2"><label>Sale el <input class="inp" type="date" data-pd="${p.id}" value="${p.d}"></label><label>a las <input class="inp" type="time" data-pt="${p.id}" value="${p.time}"></label>${p.moved?'<span class="chip ch-am">Cambiado</span>':''}</div>`:''}
    ${(()=>{const ss=stepsOf(p);const dn=ss.filter(x=>stepDone(p,x[0])).length;const nx2=ss.find(x=>!stepDone(p,x[0])&&!(x[0]==='nums'&&!stepDone(p,'pub')));const soon=(P(p.d)-day0(NOW()))/864e5<=3;return `<details class="pdet" ${soon||focusPost===p.id?'open':''}><summary><span class="pbar" style="margin:0"><i style="width:${dn/ss.length*100}%"></i></span><span>${dn} de ${ss.length} pasos${nx2?` · Sigue: <b>${E(nx2[1])}</b> (${E(WHO[nx2[2]])})`:' · ✓ Todo listo'}</span></summary>`})()}
    <ol class="psteps">${stepsOf(p).map(([sid,t,w,off,why])=>{const d=stepDone(p,sid);const due=stepDue(p,off);const late=!d&&day0(due)<day0(NOW())&&!(sid==='nums'&&!stepDone(p,'pub'));return `<li class="${d?'y':''}"><label><input type="checkbox" data-step="${p.id}|${sid}" ${d?'checked':''}><span><b>${E(lab(p,t))}</b><small>${E(lab(p,why))}${d&&d.by?' · ✓ '+E(d.by):''}</small></span></label><span class="chip ${w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'}">${E(WHO[w])}</span><span class="due ${late?'late':''}">${d?'':late?'Atrasado':dueTxt(due)}</span>${sid==='vo'&&p.vo_script?voBox(p):''}</li>`}).join('')}</ol></details>

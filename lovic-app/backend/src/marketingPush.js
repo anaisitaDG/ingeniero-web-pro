@@ -54,7 +54,9 @@ function build(plan, S) {
   });
   const done = (p, sid) => {
     const v = S.tareas[`st_${p.id}_${sid}`];
-    if (v && v.v !== undefined) return !!v.v;
+    if (v && v.v) return true;
+    if (v && v.v !== undefined && sid !== 'grab') return false;
+    if (sid === 'grab' && p.filmed) return true;
     if (sid === 'grab' && p.rid) {
       const keys = Object.keys(S.checks).filter(k => k.startsWith(p.rid + '-'));
       return keys.length > 0 && keys.every(k => S.checks[k]);
