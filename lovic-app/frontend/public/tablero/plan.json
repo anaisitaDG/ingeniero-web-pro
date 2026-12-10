@@ -490,42 +490,30 @@
   {
    "date": "2026-12-10",
    "di": 1,
-   "title": "Preguntas + sale el hip thrust",
+   "title": "Lo que quedó de ayer + clase presencial",
    "items": [
     {
      "n": 1,
-     "time": "09:00",
-     "label": "Buenos días ☀️ Hoy respondo sus preguntas 👇",
+     "time": "11:00",
+     "label": "Video: Lorena se presenta en 10 segundos",
      "poll": false
     },
     {
      "n": 2,
-     "time": "12:30",
-     "label": "Video: Lorena respondiendo a cámara, 15 s",
-     "poll": false
+     "time": "13:00",
+     "label": "Encuesta: ¿Qué te cuesta más?",
+     "poll": true
     },
     {
      "n": 3,
-     "time": "12:30",
-     "label": "Video: Lorena respondiendo, 15 s",
+     "time": "16:00",
+     "label": "Hoy toca clase presencial 💪",
      "poll": false
     },
     {
      "n": 4,
-     "time": "16:00",
-     "label": "Hoy a las 6 sale 🍑",
-     "poll": false
-    },
-    {
-     "n": 5,
-     "time": "18:00",
-     "label": "Compartir la publicación de hoy: Ya salió 🍑 ¿Lo estabas haciendo así?",
-     "poll": false
-    },
-    {
-     "n": 6,
      "time": "20:00",
-     "label": "Si quieres que lo hagamos juntas, escríbeme 💬",
+     "label": "Caja de preguntas: ¿Qué ejercicio no sabes si estás haciendo bien? 👇",
      "poll": false
     }
    ]

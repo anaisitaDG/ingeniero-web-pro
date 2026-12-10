@@ -108,6 +108,7 @@ p{margin:0}
 
 
 
+
 /* ===== Lovic Marketing · diseño 2 (sigue el modo del celular) ===== */
 [hidden]{display:none!important}
 :root{color-scheme:light dark;
@@ -319,6 +320,47 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
 #tab-guia,#tab-historias{overflow-x:hidden}
 #tab-guia .wrap,#tab-guia article,#tab-guia .take,#tab-guia details{min-width:0;max-width:100%}
 .stories{max-width:100%}
+
+.freno{border-color:var(--am)}.freno.ok{border-color:var(--bd)}
+.rsn{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rsn button,.evb button{font:600 13.5px Inter,sans-serif;border:1px solid var(--bd);background:var(--bg2);color:var(--tx);border-radius:14px;padding:9px 12px;cursor:pointer;min-height:42px;text-align:left}
+.evb{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.evb button{display:flex;gap:8px;align-items:center}
+.evb button span{font-size:20px}
+.evb button i{font-style:normal;margin-left:auto;font:700 11px var(--mono);color:var(--am)}
+.evb button.on{border-color:var(--ok)}
+.evb button[aria-pressed=true]{border-color:var(--co);background:var(--co2)}
+.evp{margin-top:14px;border-top:1px solid var(--bd);padding-top:14px}
+.evp h3{font:800 18px Archivo,sans-serif}
+.perm{background:var(--am2);color:var(--am);border-radius:12px;padding:8px 10px;font-size:13px;margin-top:8px}
+.evs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.evs li{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:10px 12px}
+.evs label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.evs input{width:22px;height:22px;accent-color:var(--ok);flex:none;margin-top:2px}
+.evs em{display:block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-style:normal}
+.evs b{display:block;font-weight:600}
+.evs .q{display:block;font-size:14px;margin-top:3px}
+.evs small{display:block;color:var(--mu);font-size:12px;margin-top:4px}
+.evs li.y b{text-decoration:line-through;color:var(--mu)}
+.comp{grid-column:span 12}
+.cmp{display:grid;grid-template-columns:70px minmax(0,1fr) 46px 64px;gap:10px;align-items:center;margin-top:12px;font-size:14px}
+.cmp .pbar{margin:0;height:10px}
+.cmp b{text-align:right;font:800 16px Archivo,sans-serif}
+.cmp em{font-style:normal;font-size:12px;color:var(--mu)}
+.streak{display:flex;gap:10px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
+.streak b{font:800 22px Archivo,sans-serif}
+.streak span{font-size:14px;color:var(--mu)}
+.htab{width:100%;border-collapse:collapse;font-size:14px}
+.htab th{text-align:left;font-size:12px;color:var(--mu);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--bd)}
+.htab td{padding:8px;border-bottom:1px solid var(--bd)}
+.htab .n{text-align:right}
+.rlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.rlist li{display:flex;justify-content:space-between;font-size:14px}
+.idea{grid-column:span 12;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px}
+.idea>div:nth-child(2){flex:1;min-width:180px}
+.idea b{display:block}.idea small{color:var(--mu);font-size:12px}
+.idea .ib{display:flex;gap:6px}.idea .btn3{margin-top:0}
+@media(max-width:900px){.comp{grid-column:span 12}}
 </style>
 </head>
 <body>
@@ -538,7 +580,7 @@ const cams={
 const svgCam=k=>{const c=cams[k];const r=c.a*Math.PI/180;const cx=110,cy=95;const dist=k==='cerca'?40:70;const px=cx+Math.sin(r)*dist,py=cy+Math.cos(r)*dist;
  return `<svg viewBox="0 0 220 190" role="img" aria-label="Dónde poner el celular: ${c.t}"><rect x="8" y="8" width="204" height="174" rx="14" fill="none" stroke="var(--line)" stroke-width="2"/><text x="110" y="28" text-anchor="middle" font-size="12" fill="var(--mut)">visto desde arriba</text><ellipse cx="${cx}" cy="${cy}" rx="26" ry="16" fill="var(--coral)"/><circle cx="${cx}" cy="${cy}" r="10" fill="#2a0f0a"/><text x="${cx}" y="${cy-24}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">Lorena</text><line x1="${px}" y1="${py}" x2="${cx+(px-cx)*0.45}" y2="${cy+(py-cy)*0.45}" stroke="var(--teal)" stroke-width="2" stroke-dasharray="4 4"/><rect x="${px-9}" y="${py-14}" width="18" height="28" rx="4" fill="var(--teal)"/><text x="${px}" y="${py+28}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--teal)">celular</text></svg><p>${c.t}</p>`};
 
-const SW=[["Mié 9", "Retomamos: preséntate · desde las 4:30 pm", [{"h": "4:30 pm", "bg": "linear-gradient(170deg,#c99b86,#6d4a3e)", "e": "🤳", "f": "Video: Lorena hablando a cámara, 10 s, en un lugar callado", "t": "", "top": null, "stk": ["none"], "c": "Lorena se presenta en 10 segundos. Dice: \"Hola, soy Lorena. Estuve unos días grabando todo lo que les voy a enseñar este mes. Arrancamos.\" Mirando a la cámara, con buena luz de frente.", "how": ["Instagram → + → Historia → Video", "Celular vertical, a la altura de los ojos, brazo estirado", "Mantén presionado el botón para grabar los 10 segundos", "Si se equivoca, vuelve a grabar. Máximo 3 intentos", "Sticker → \"Subtítulos\" para que se lea sin sonido", "Publicar en \"Tu historia\""]}, {"h": "5:30 pm", "bg": "linear-gradient(160deg,#ff6b57,#c7457a)", "e": "", "f": "Solo fondo de color (Aa → fondo)", "t": "", "stk": ["poll", "¿Qué te cuesta más?", "Entrenar 🏋️‍♀️", "Comer bien 🍽️"], "c": "Encuesta para saber qué le cuesta más a la gente. Esta noche, Lorena le escribe por DM a quienes votaron.", "how": ["Instagram → + → Historia → arriba a la izquierda \"Aa\" (Crear)", "Toca el círculo de colores hasta que quede un fondo coral o rosado", "Sticker → \"Encuesta\"", "Pregunta: ¿Qué te cuesta más?", "Opción 1: Entrenar 🏋️‍♀️ · Opción 2: Comer bien 🍽️", "Publicar"]}, {"h": "6:30 pm", "bg": "linear-gradient(180deg,#1b1340,#6b2f7a 60%,#ffb36b)", "e": "🏆", "f": "Foto: Lorena en la tarima de la competencia", "t": "Campeona Overall Fit Model 2025 🏆|Hoy soy coach en Bogotá y online", "pos": "top", "stk": ["none"], "c": "Para quien no la conoce: quién es y qué hace ahora.", "how": ["Instagram → + → Historia → desliza hacia arriba y elige la foto de la tarima", "\"Aa\" → escribe: Campeona Overall Fit Model 2025 🏆", "Toca la \"A\" con fondo hasta que el texto quede en caja negra", "Enter y escribe: Hoy soy coach en Bogotá y online", "Ponlo arriba, sin tapar la cara", "Publicar"]}, {"h": "7:30 pm", "bg": "linear-gradient(170deg,#3a3f47,#15181c)", "e": "🏋️‍♀️", "f": "Foto: Lorena en el gym de Medellín (de las que tomaron)", "t": "Se viene el primer video:|el error del hip thrust 🍑", "pos": "bot", "stk": ["none"], "c": "Crea expectativa para el reel. No dice el día, por si hay que moverlo.", "how": ["Instagram → + → Historia → elige una foto de las del gym de Medellín", "\"Aa\" → escribe: Se viene el primer video:", "Enter → el error del hip thrust 🍑", "Texto en caja negra, abajo", "Publicar"]}, {"h": "8:30 pm", "bg": "linear-gradient(170deg,#c99b86,#6d4a3e)", "e": "🤳", "f": "Selfie de Lorena, cara cerca", "t": "", "stk": ["q", "¿Qué ejercicio no sabes si estás haciendo bien? 👇"], "c": "Caja de preguntas concreta. Las respuestas sirven para las historias de mañana. Si no llega ninguna, mañana responde las que más le hacen sus clientes.", "how": ["Instagram → + → Historia → cámara frontal → foto selfie, cara cerca", "Sticker → \"Preguntas\"", "Borra el texto que trae y escribe: ¿Qué ejercicio no sabes si estás haciendo bien? 👇", "Pon el sticker en la mitad de abajo", "Publicar"]}]], ["Jue 10", "Preguntas + sale el hip thrust", [{"h": "Mañana", "bg": "linear-gradient(170deg,#f3d9b1,#c98b4f)", "e": "🥣", "f": "Foto: el desayuno de Lorena", "t": "Buenos días ☀️|Hoy respondo sus preguntas 👇", "pos": "top", "stk": ["none"], "c": "Arranque del día, simple."}, {"h": "Mediodía", "bg": "linear-gradient(170deg,#c99b86,#6d4a3e)", "e": "🗣️", "f": "Video: Lorena respondiendo a cámara, 15 s", "t": "", "stk": ["ans", "Si llegaron preguntas: la pregunta. Si no: Lo que más me preguntan mis clientes"], "c": "Si nadie preguntó, Lorena responde una pregunta real que le hacen sus clientes en el gym o por WhatsApp. Sin inventar que alguien la mandó."}, {"h": "Mediodía", "bg": "linear-gradient(170deg,#c99b86,#6d4a3e)", "e": "🗣️", "f": "Video: Lorena respondiendo, 15 s", "t": "", "stk": ["ans", "Otra pregunta (de la caja o de sus clientes)"], "c": "Respuesta 2. Igual que la anterior."}, {"h": "Tarde", "bg": "linear-gradient(170deg,#3a3f47,#15181c)", "e": "🍑", "f": "Clip de 3 s del hip thrust, sin audio", "t": "Hoy a las 6 sale 🍑", "pos": "mid", "stk": ["none"], "c": "Recordatorio corto del reel."}, {"h": "6 a 8 pm", "bg": "linear-gradient(170deg,#2a1f1d,#5b2a4e)", "e": "", "f": "Compartir el reel apenas se publica", "t": "Ya salió 🍑|¿Lo estabas haciendo así?", "pos": "top", "stk": ["reel"], "c": "En el reel: avión de papel → Agregar a tu historia."}, {"h": "Noche", "bg": "linear-gradient(160deg,#ff6b57,#c7457a)", "e": "", "f": "Fondo de color", "t": "Si quieres que lo hagamos juntas,|escríbeme 💬", "pos": "top", "stk": ["link", "🔗 ESCRÍBEME"], "c": "Sticker de link al WhatsApp."}]], ["Vie 11", "Sale el carrusel \"Foto 1\"", [{"h": "Mañana", "bg": "linear-gradient(170deg,#f3d9b1,#c98b4f)", "e": "🍳", "f": "Foto: desayuno o pre-entreno", "t": "", "stk": ["poll", "¿Qué quieres ver más por aquí?", "Rutinas 🏋️‍♀️", "Comidas 🍽️"], "c": "El resultado dice qué contenido hacer más."}, {"h": "Mediodía", "bg": "linear-gradient(170deg,#2a1f1d,#5b2a4e)", "e": "", "f": "Compartir el carrusel apenas se publica", "t": "Lo que no ven detrás|de una foto 👀", "pos": "top", "stk": ["reel"], "c": "Comparte el post del carrusel."}, {"h": "Tarde", "bg": "linear-gradient(180deg,#1b1340,#6b2f7a 60%,#ffb36b)", "e": "📸", "f": "Foto: Lorena en tarima o en prep", "t": "", "stk": ["poll", "¿Te muestro cómo fue mi prep por dentro?", "Sí, quiero 🙌", "Paso"], "c": "Si gana el sí, es el contenido de la próxima semana."}, {"h": "Noche", "bg": "linear-gradient(170deg,#3a3f47,#15181c)", "e": "🏋️‍♀️", "f": "Video: entreno de hoy en Bogotá, 5 s", "t": "Entreno de hoy ✔️", "pos": "bot", "stk": ["none"], "c": "Muestra que entrena todos los días."}]], ["Sáb 12", "Sale la búlgara", [{"h": "Mañana", "bg": "linear-gradient(170deg,#3a3f47,#15181c)", "e": "🦵", "f": "Video: Lorena calentando en el gym", "t": "Sábado de pierna 🦵", "pos": "top", "stk": ["none"], "c": "Corto, 5 segundos."}, {"h": "Mediodía", "bg": "linear-gradient(170deg,#3a3f47,#15181c)", "e": "🏋️‍♀️", "f": "Foto: Lorena en posición de búlgara", "t": "", "stk": ["poll", "En la búlgara, ¿pie cerca o pie lejos?", "Cerca", "Lejos"], "c": "Pregunta antes del reel. La respuesta está en el video."}, {"h": "Tarde", "bg": "linear-gradient(170deg,#2a1f1d,#5b2a4e)", "e": "", "f": "Compartir el reel de la búlgara", "t": "La respuesta está aquí 👇", "pos": "top", "stk": ["reel"], "c": "Apenas se publique."}, {"h": "Noche", "bg": "linear-gradient(160deg,#ff6b57,#c7457a)", "e": "", "f": "Pantallazo del resultado de la encuesta", "t": "El 60% dijo ___ 👀|Mira el video para ver si acertaste", "pos": "top", "stk": ["none"], "c": "Pongan el % real de la encuesta."}]], ["Dom 13", "Descanso", [{"h": "Mediodía", "bg": "linear-gradient(170deg,#f3d9b1,#c98b4f)", "e": "🥗", "f": "Foto: comida preparada para la semana", "t": "Domingo de descanso|y meal prep 🍱", "pos": "top", "stk": ["none"], "c": "Algo real del día, sin producción."}, {"h": "Noche", "bg": "linear-gradient(170deg,#c99b86,#6d4a3e)", "e": "🤳", "f": "Selfie relajada", "t": "", "stk": ["poll", "¿Qué te enseño esta semana?", "Glúteo 🍑", "Abdomen 🔥"], "c": "Encuesta en vez de preguntas: el domingo casi nadie escribe, pero sí toca."}]]];
+const SW=[["Mié 9", "Retomamos: preséntate · desde las 4:30 pm", [{"h": "4:30 pm", "bg": "linear-gradient(170deg,#c99b86,#6d4a3e)", "e": "🤳", "f": "Video: Lorena hablando a cámara, 10 s, en un lugar callado", "t": "", "top": null, "stk": ["none"], "c": "Lorena se presenta en 10 segundos. Dice: \"Hola, soy Lorena. Estuve unos días grabando todo lo que les voy a enseñar este mes. Arrancamos.\" Mirando a la cámara, con buena luz de frente.", "how": ["Instagram → + → Historia → Video", "Celular vertical, a la altura de los ojos, brazo estirado", "Mantén presionado el botón para grabar los 10 segundos", "Si se equivoca, vuelve a grabar. Máximo 3 intentos", "Sticker → \"Subtítulos\" para que se lea sin sonido", "Publicar en \"Tu historia\""]}, {"h": "5:30 pm", "bg": "linear-gradient(160deg,#ff6b57,#c7457a)", "e": "", "f": "Solo fondo de color (Aa → fondo)", "t": "", "stk": ["poll", "¿Qué te cuesta más?", "Entrenar 🏋️‍♀️", "Comer bien 🍽️"], "c": "Encuesta para saber qué le cuesta más a la gente. Esta noche, Lorena le escribe por DM a quienes votaron.", "how": ["Instagram → + → Historia → arriba a la izquierda \"Aa\" (Crear)", "Toca el círculo de colores hasta que quede un fondo coral o rosado", "Sticker → \"Encuesta\"", "Pregunta: ¿Qué te cuesta más?", "Opción 1: Entrenar 🏋️‍♀️ · Opción 2: Comer bien 🍽️", "Publicar"]}, {"h": "6:30 pm", "bg": "linear-gradient(180deg,#1b1340,#6b2f7a 60%,#ffb36b)", "e": "🏆", "f": "Foto: Lorena en la tarima de la competencia", "t": "Campeona Overall Fit Model 2025 🏆|Hoy soy coach en Bogotá y online", "pos": "top", "stk": ["none"], "c": "Para quien no la conoce: quién es y qué hace ahora.", "how": ["Instagram → + → Historia → desliza hacia arriba y elige la foto de la tarima", "\"Aa\" → escribe: Campeona Overall Fit Model 2025 🏆", "Toca la \"A\" con fondo hasta que el texto quede en caja negra", "Enter y escribe: Hoy soy coach en Bogotá y online", "Ponlo arriba, sin tapar la cara", "Publicar"]}, {"h": "7:30 pm", "bg": "linear-gradient(170deg,#3a3f47,#15181c)", "e": "🏋️‍♀️", "f": "Foto: Lorena en el gym de Medellín (de las que tomaron)", "t": "Se viene el primer video:|el error del hip thrust 🍑", "pos": "bot", "stk": ["none"], "c": "Crea expectativa para el reel. No dice el día, por si hay que moverlo.", "how": ["Instagram → + → Historia → elige una foto de las del gym de Medellín", "\"Aa\" → escribe: Se viene el primer video:", "Enter → el error del hip thrust 🍑", "Texto en caja negra, abajo", "Publicar"]}, {"h": "8:30 pm", "bg": "linear-gradient(170deg,#c99b86,#6d4a3e)", "e": "🤳", "f": "Selfie de Lorena, cara cerca", "t": "", "stk": ["q", "¿Qué ejercicio no sabes si estás haciendo bien? 👇"], "c": "Caja de preguntas concreta. Las respuestas sirven para las historias de mañana. Si no llega ninguna, mañana responde las que más le hacen sus clientes.", "how": ["Instagram → + → Historia → cámara frontal → foto selfie, cara cerca", "Sticker → \"Preguntas\"", "Borra el texto que trae y escribe: ¿Qué ejercicio no sabes si estás haciendo bien? 👇", "Pon el sticker en la mitad de abajo", "Publicar"]}]], ["Jue 10", "Lo que quedó de ayer + clase presencial", [{"h": "11:00 am", "bg": "linear-gradient(170deg,#c99b86,#6d4a3e)", "e": "🤳", "f": "Video: Lorena hablando a cámara, 10 s, en un lugar callado", "t": "", "top": null, "stk": ["none"], "c": "La que quedó pendiente de ayer. Lorena se presenta en 10 segundos: \"Hola, soy Lorena. Estuve unos días grabando todo lo que les voy a enseñar este mes. Arrancamos.\"", "how": ["Instagram → + → Historia → Video", "Celular vertical, a la altura de los ojos, brazo estirado", "Mantén presionado el botón para grabar los 10 segundos", "Si se equivoca, vuelve a grabar. Máximo 3 intentos", "Sticker → \"Subtítulos\" para que se lea sin sonido", "Publicar en \"Tu historia\""]}, {"h": "1:00 pm", "bg": "linear-gradient(160deg,#ff6b57,#c7457a)", "e": "", "f": "Solo fondo de color (Aa → fondo)", "t": "", "stk": ["poll", "¿Qué te cuesta más?", "Entrenar 🏋️‍♀️", "Comer bien 🍽️"], "c": "La encuesta de ayer. Esta noche, Lorena le escribe por DM a quienes votaron.", "how": ["Instagram → + → Historia → arriba a la izquierda \"Aa\" (Crear)", "Toca el círculo de colores hasta que quede un fondo coral o rosado", "Sticker → \"Encuesta\"", "Pregunta: ¿Qué te cuesta más?", "Opción 1: Entrenar 🏋️‍♀️ · Opción 2: Comer bien 🍽️", "Publicar"]}, {"bg": "linear-gradient(170deg,#3a3f47,#15181c)", "e": "🏋️‍♀️", "f": "Foto o video de 5 s de Lorena en la sesión presencial (con permiso de la clienta, o mostrando solo a Lorena)", "t": "Hoy toca clase presencial 💪", "pos": "top", "stk": ["none"], "h": "En la sesión", "c": "Muestra que entrena gente de verdad. Si además usan \"¿Qué pasó hoy?\", ahí salen más ideas.", "how": ["Historia → foto o video de la sesión", "Si sale la clienta y no dio permiso: sticker encima de la cara", "\"Aa\" → Hoy toca clase presencial 💪 → caja negra arriba", "Publicar"]}, {"h": "8:00 pm", "bg": "linear-gradient(170deg,#c99b86,#6d4a3e)", "e": "🤳", "f": "Selfie de Lorena, cara cerca", "t": "", "stk": ["q", "¿Qué ejercicio no sabes si estás haciendo bien? 👇"], "c": "La caja de preguntas de ayer. Las respuestas sirven para las historias de mañana.", "how": ["Instagram → + → Historia → cámara frontal → foto selfie, cara cerca", "Sticker → \"Preguntas\"", "Borra el texto que trae y escribe: ¿Qué ejercicio no sabes si estás haciendo bien? 👇", "Pon el sticker en la mitad de abajo", "Publicar"]}]], ["Vie 11", "Sale el carrusel \"Foto 1\"", [{"h": "Mañana", "bg": "linear-gradient(170deg,#f3d9b1,#c98b4f)", "e": "🍳", "f": "Foto: desayuno o pre-entreno", "t": "", "stk": ["poll", "¿Qué quieres ver más por aquí?", "Rutinas 🏋️‍♀️", "Comidas 🍽️"], "c": "El resultado dice qué contenido hacer más."}, {"h": "Mediodía", "bg": "linear-gradient(170deg,#2a1f1d,#5b2a4e)", "e": "", "f": "Compartir el carrusel apenas se publica", "t": "Lo que no ven detrás|de una foto 👀", "pos": "top", "stk": ["reel"], "c": "Comparte el post del carrusel."}, {"h": "Tarde", "bg": "linear-gradient(180deg,#1b1340,#6b2f7a 60%,#ffb36b)", "e": "📸", "f": "Foto: Lorena en tarima o en prep", "t": "", "stk": ["poll", "¿Te muestro cómo fue mi prep por dentro?", "Sí, quiero 🙌", "Paso"], "c": "Si gana el sí, es el contenido de la próxima semana."}, {"h": "Noche", "bg": "linear-gradient(170deg,#3a3f47,#15181c)", "e": "🏋️‍♀️", "f": "Video: entreno de hoy en Bogotá, 5 s", "t": "Entreno de hoy ✔️", "pos": "bot", "stk": ["none"], "c": "Muestra que entrena todos los días."}]], ["Sáb 12", "Sale la búlgara", [{"h": "Mañana", "bg": "linear-gradient(170deg,#3a3f47,#15181c)", "e": "🦵", "f": "Video: Lorena calentando en el gym", "t": "Sábado de pierna 🦵", "pos": "top", "stk": ["none"], "c": "Corto, 5 segundos."}, {"h": "Mediodía", "bg": "linear-gradient(170deg,#3a3f47,#15181c)", "e": "🏋️‍♀️", "f": "Foto: Lorena en posición de búlgara", "t": "", "stk": ["poll", "En la búlgara, ¿pie cerca o pie lejos?", "Cerca", "Lejos"], "c": "Pregunta antes del reel. La respuesta está en el video."}, {"h": "Tarde", "bg": "linear-gradient(170deg,#2a1f1d,#5b2a4e)", "e": "", "f": "Compartir el reel de la búlgara", "t": "La respuesta está aquí 👇", "pos": "top", "stk": ["reel"], "c": "Apenas se publique."}, {"h": "Noche", "bg": "linear-gradient(160deg,#ff6b57,#c7457a)", "e": "", "f": "Pantallazo del resultado de la encuesta", "t": "El 60% dijo ___ 👀|Mira el video para ver si acertaste", "pos": "top", "stk": ["none"], "c": "Pongan el % real de la encuesta."}]], ["Dom 13", "Descanso", [{"h": "Mediodía", "bg": "linear-gradient(170deg,#f3d9b1,#c98b4f)", "e": "🥗", "f": "Foto: comida preparada para la semana", "t": "Domingo de descanso|y meal prep 🍱", "pos": "top", "stk": ["none"], "c": "Algo real del día, sin producción."}, {"h": "Noche", "bg": "linear-gradient(170deg,#c99b86,#6d4a3e)", "e": "🤳", "f": "Selfie relajada", "t": "", "stk": ["poll", "¿Qué te enseño esta semana?", "Glúteo 🍑", "Abdomen 🔥"], "c": "Encuesta en vez de preguntas: el domingo casi nadie escribe, pero sí toca."}]]];
 const R=[
  {
   "g": "👕 OUTFIT 1"
@@ -1258,6 +1300,8 @@ function todayItems(who){
     const sc=swCount(td);
     if(sc)out.push({key:'hist',t:'Subir las historias de hoy',s:`Van ${sc.n} de ${sc.t} · toca para verlas`,done:sc.n>=sc.t,chip:[sc.n+'/'+sc.t,sc.n>=sc.t?'ch-ok':'ch-am'],go:'historias',auto:1});
     else out.push({key:'task',id:'d1',t:'Subir 4 historias de tu día',s:'Entreno, comida, clientes o algo personal',done:taskDone('d1',now)});
+    const yd0=swDay(td)?null:swDay(yd);if(yd0){const miss=yd0.items.map((x,i)=>({x,i})).filter(({x,i})=>(x.stk&&['poll','q'].includes(x.stk[0])||(yd0.di===0&&i===0))&&!swChecked(yd0.di,i));const tot=yd0.items.filter((x,i)=>x.stk&&['poll','q'].includes(x.stk[0])||(yd0.di===0&&i===0)).length;if(tot&&(miss.length||S.tareas['resc_'+dkey(now)]))out.push({key:'hist',t:'Rescatar las historias clave de ayer',s:`${tot-miss.length} de ${tot} · la presentación y la encuesta no se pierden`,done:!miss.length,chip:['Lorena','ch-co'],go:'historias',day:yd,auto:1})}
+    evActive(day0(now)).forEach(k=>{const e=EVT[k],n=evN(day0(now),k);out.push({key:'ev',ev:k,t:'Historias de: '+e.t,s:`Van ${n} de ${e.stories.length} · toca para verlas`,done:n>=e.stories.length,chip:[n+'/'+e.stories.length,n>=e.stories.length?'ch-ok':'ch-am'],auto:1,go:'ev'})});
     out.push(...mine);
     const pollRecent=[td,yd].some(date=>{const d=swDay(date);return d&&d.items.some((x,i)=>x.stk&&x.stk[0]==='poll'&&swChecked(d.di,i))});
     if(pollRecent)out.push({key:'task',id:'d4',t:'Escribirle por DM a quien votó la encuesta',s:'Instagram te muestra quién votó qué',done:taskDone('d4',now)});
@@ -1316,6 +1360,7 @@ function renderHoy(){
   el.innerHTML=`
   <div class="hello"><div><span class="lab">${cap(DWL[now.getDay()])} ${now.getDate()} de ${MNL[now.getMonth()]} · día ${dayN} de 90</span><h1>Hola, ${E(yoName()||'')} 👋</h1></div>
    <div class="seg2" role="group" aria-label="Ver lo de">${['L','A'].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">Lo de ${WHO[k]}</button>`).join('')}</div></div>
+  ${frenoCard()}
   <section class="c" id="pushcard" hidden></section>
   <section class="c"><div class="today">
    <div class="ring">${ring(p,220,16,p>=1?'var(--ok)':'var(--co)')}<div class="in"><b>${Math.round(p*100)}%</b><small>${n} de ${items.length} listas</small><em>${p>=1?'¡DÍA CERRADO!':'HOY'}</em></div></div>
@@ -1323,6 +1368,7 @@ function renderHoy(){
    ${all.map((x,i)=>Object.assign({},x,{ix:i})).filter(x=>!x.ia).map((it)=>`<div class="it ${it.done?'done':''}"><button type="button" class="ck" ${it.auto?'disabled title="Se marca solo"':''} data-toggle="${it.ix}" aria-label="${it.done?'Desmarcar':'Marcar'}: ${E(it.t)}" aria-pressed="${it.done}">✓</button><button type="button" class="tx" data-open="${it.ix}"><span class="t">${E(it.t)}<small>${E(it.s)}</small></span>${it.chip?`<span class="chip ${it.chip[1]}">${E(it.chip[0])}</span>`:''}${it.go?'<span class="arr">›</span>':''}</button></div>`).join('')}
    ${iaItems.length?`<div class="lab" style="margin:14px 0 2px">Lo que debe entregar anaísIA</div><p class="sub">Márcalo cuando te lo entregue. No cuenta en tu %.</p>${iaItems.map((it)=>`<div class="it ${it.done?'done':''}"><button type="button" class="ck" ${it.auto?'disabled title="Se marca solo"':''} data-toggle="${it.ix}" aria-label="${it.done?'Desmarcar':'Marcar'}: ${E(it.t)}" aria-pressed="${it.done}">✓</button><button type="button" class="tx" data-open="${it.ix}"><span class="t">${E(it.t)}<small>${E(it.s)}</small></span>${it.chip?`<span class="chip ${it.chip[1]}">${E(it.chip[0])}</span>`:''}${it.go?'<span class="arr">›</span>':''}</button></div>`).join('')}`:''}
    </div></div></div></section>
+  ${eventsHTML()}
   ${nx?`<section class="c next"><span class="lab">Lo que sigue</span><h2>${KN[nx.k]}: ${E(nx.t)}</h2><p>${whenTxt(nx.at)}</p>
    <div class="cd" id="cd"></div>
    ${(()=>{const st=stepsOf(nx).filter(x=>!['resp','nums','share'].includes(x[0]));const nxt=st.find(x=>!stepDone(nx,x[0]));return (nxt?`<div class="nxs"><span>Siguiente paso</span><b>${E(lab(nx,nxt[1]))}</b><em>Le toca a ${E(WHO[nxt[2]])} · ${day0(stepDue(nx,nxt[3]))<day0(NOW())?'atrasado':'para '+dueTxt(stepDue(nx,nxt[3]))}</em></div>`:'')+`<ol class="nsteps">${st.map(x=>{const d=stepDone(nx,x[0]);return `<li class="${d?'y':''} ${nxt&&nxt[0]===x[0]?'cur':''}"><i>${d?'✓':''}</i><span>${E(lab(nx,x[1]))}</span><em>${E(WHO[x[2]])}</em></li>`}).join('')}</ol>`})()}
@@ -1334,6 +1380,7 @@ function renderHoy(){
    ${flap('Tareas de la semana',wtd,wt.length,Math.round(wt.length?wtd/wt.length*100:0)+'%',wtd>=wt.length?'ok':'')}
    ${flap('anaísIA',iad,ia.length,iad>=ia.length?'LISTO':'EN CURSO','iac')}
   </div><div class="lab" style="margin-top:16px">Próximos 7 días</div><div class="week">${strip}</div></section>
+  ${complianceHTML()}
   ${motorsHTML()}
   <section class="c ia"><span class="lab">anaísIA esta semana</span><ul>${ia.filter(t=>t.f==='w').map(t=>{const d=periodDone(t);return `<li class="${d?'':'n'}"><i>${d?'✓':'·'}</i>${E(t.t)}</li>`}).join('')}</ul><p class="sub" style="margin-top:10px">Anaís lo marca cuando anaísIA lo entrega.</p></section>
   <section class="c chart"><span class="lab">Seguidores frente a la meta de 2.000</span>${followersChart(weeks())}</section>`;
@@ -1358,6 +1405,83 @@ function motorsHTML(){
   ${mot('💰','Vender',cup?clamp(sold/cup):(cV?clamp(cV/G.conv):0),colV,cV2,tV,(cV==null?'Conversaciones: falta el dato':nf(cV)+' personas escribieron')+(cup?' · '+sold+'/'+cup+' cupos':''),vOn?'Meta: 10 por semana':'Arranca con los cupos fundadores el 17')}`;
 }
 
+
+/* ===== compromiso: cumplimiento, racha y "¿qué lo frenó?" ===== */
+const REASONS=[['tiempo','⏰ No tuve tiempo'],['como','🤔 No supe cómo hacerla'],['camara','🙈 No me sentí cómoda en cámara'],['olvido','💭 Se me olvidó'],['plan','🔄 Cambió el plan']];
+const REASON_FIX={tiempo:'Hoy: 3 historias rápidas y el contenido listo desde el día antes.',como:'anaísIA simplifica las historias: una foto + un texto corto.',camara:'Más formatos sin cara: manos, comida, pantalla y voz en off.',olvido:'Activa los recordatorios en tu celular (tarjeta 🔔 en Hoy).',plan:'Usa "¿Qué pasó hoy?" para que el contenido se adapte a tu día.'};
+const RS=Object.fromEntries(REASONS);
+const dkey=d=>ymd(d).replace(/-/g,'');
+function storyDayDone(date){const sc=swCount(date);const d=P(date);let n=sc?sc.n:0;Object.keys(EVT).forEach(k=>{EVT[k].stories.forEach((_,i)=>{const v=S.tareas['evs_'+dkey(d)+'_'+k+'_'+i];if(v&&v.v)n++})});if(taskDone('d1',d))n++;return n}
+function dayLoad(who,date){const d=P(date);let t=0,n=0;
+  if(who==='L'){const sc=swCount(date);if(sc){t+=sc.t;n+=Math.min(sc.t,storyDayDone(date))}else{t+=1;n+=storyDayDone(date)>0?1:0}t+=1;n+=taskDone('d3',d)?1:0}
+  CAL.forEach(p=>stepsOf(p).forEach(([sid,tt,w,off])=>{const own=who==='IA'?w==='IA':(w===who||w==='LA');if(!own)return;if(ymd(stepDue(p,off))!==date)return;if(sid==='nums'&&!stepDone(p,'pub'))return;if(['pub','share','resp','prog'].includes(sid)&&!stepDone(p,'pub')&&p.d!==date)return;t++;if(stepDone(p,sid))n++}));
+  return {t,n}}
+function compliance(who,from,to){let t=0,n=0;for(let d=new Date(from);d<=to;d=addD(d,1)){if(d<G.start)continue;const x=dayLoad(who,ymd(d));t+=x.t;n+=x.n}return {t,n,p:t?n/t:null}}
+function streak(){let c=0;const today=day0(NOW());if(storyDayDone(ymd(today))>0)c++;for(let d=addD(today,-1);d>=G.start;d=addD(d,-1)){if(storyDayDone(ymd(d))>0)c++;else break}return c}
+function frenoCard(){const who=view;if(who!=='L'&&who!=='A')return '';const y=addD(day0(NOW()),-1);if(y<G.start)return '';const x=dayLoad(who,ymd(y));if(!x.t||x.n>=x.t)return '';
+  const k='fr_'+dkey(y)+'_'+who;const ans=S.tareas[k];
+  if(ans&&ans.r)return `<section class="c freno ok"><span class="lab">Ayer · ${x.n} de ${x.t} hechas</span><p style="margin-top:6px">Anotado: <b>${E(RS[ans.r]||'')}</b>. ${E(REASON_FIX[ans.r]||'')}</p></section>`;
+  return `<section class="c freno"><span class="lab">Ayer quedaron ${x.t-x.n} ${x.t-x.n===1?'cosa':'cosas'} sin hacer${who==='L'?'':' · Anaís'}</span><h3 style="margin-top:6px">¿Qué lo frenó?</h3><p class="sub">No es para juzgar: sirve para ajustar el plan a la vida real.</p><div class="rsn">${REASONS.map(([r,l])=>`<button type="button" data-freno="${k}|${r}">${l}</button>`).join('')}</div></section>`}
+function complianceHTML(){const today=day0(NOW()),y=addD(today,-1),from=addD(today,-7);
+  const rows=[['L','Lorena','var(--co)'],['A','Anaís','var(--am)'],['IA','anaísIA','var(--ia)']].map(([w,l,col])=>{const c=compliance(w,from,y);const pct=c.p==null?null:Math.round(c.p*100);return `<div class="cmp"><span>${l}</span><div class="pbar"><i style="width:${pct||0}%;background:${col}"></i></div><b>${pct==null?'—':pct+'%'}</b><em>${c.t?c.n+' de '+c.t:'sin datos'}</em></div>`}).join('');
+  const st=streak();
+  return `<section class="c comp"><span class="lab">Cumplimiento · últimos 7 días (sin contar hoy)</span>${rows}<div class="streak"><b>${st?'🔥 '+st:'🧊 0'}</b><span>${st===1?'día':'días'} seguidos con historias${st?'':' · hoy se puede arrancar la racha'}</span></div><button type="button" class="btn3" data-go="tareas">Ver historial y qué frena</button></section>`}
+function historyHTML(){const today=day0(NOW());const weeks=[];for(let m=monday(G.start);m<=today;m=addD(m,7))weeks.push(m);
+  const row=w=>{const end=addD(w,6)<addD(today,-1)?addD(w,6):addD(today,-1);if(end<G.start)return '';return `<tr><td>${wlab(w)}</td>${['L','A','IA'].map(x=>{const c=compliance(x,w,end);return `<td class="n">${c.p==null?'—':Math.round(c.p*100)+'%'}</td>`}).join('')}</tr>`};
+  const body=weeks.reverse().map(row).join('');
+  const cnt={L:{},A:{}};Object.entries(S.tareas).forEach(([k,v])=>{const m=k.match(/^fr_(\d{8})_(L|A)$/);if(m&&v&&v.r){cnt[m[2]][v.r]=(cnt[m[2]][v.r]||0)+1}});
+  const blk=w=>{const e=Object.entries(cnt[w]).sort((a,b)=>b[1]-a[1]);if(!e.length)return '<p class="sub">Todavía no hay respuestas.</p>';return `<ul class="rlist">${e.map(([r,n])=>`<li><span>${E(RS[r])}</span><b>${n}</b></li>`).join('')}</ul><p class="sub" style="margin-top:6px">Lo que se ajusta: ${E(REASON_FIX[e[0][0]])}</p>`};
+  return `<div class="sechead"><h2>Historial de cumplimiento</h2></div><section class="c" style="grid-column:span 12;overflow-x:auto">${body?`<table class="htab"><thead><tr><th>Semana</th><th class="n">Lorena</th><th class="n">Anaís</th><th class="n">anaísIA</th></tr></thead><tbody>${body}</tbody></table>`:'<p class="sub">Se llena desde mañana.</p>'}<p class="sub" style="margin-top:8px">% de lo que estaba planeado para cada una y se hizo. Sirve para el informe del mes.</p></section>
+  <section class="c" style="grid-column:span 6"><span class="lab">Qué frenó a Lorena</span>${blk('L')}</section><section class="c" style="grid-column:span 6"><span class="lab">Qué frenó a Anaís</span>${blk('A')}</section>`}
+
+/* ===== ¿Qué pasó hoy? ===== */
+const EVT={
+ presencial:{e:'🏋️',t:'Entrené a alguien presencial',perm:1,stories:[
+   {h:'Antes',txt:'Hoy entreno a una clienta 💪',f:'Foto del gym o de Lorena lista para la sesión',stk:'',how:'Historia → foto → Aa → texto en caja negra → Publicar'},
+   {h:'Durante',txt:'Lo que más corrijo en clase 👇',f:'Video de 5 s de Lorena corrigiendo una postura. Con permiso de la clienta, o mostrando solo a Lorena',stk:'',how:'Historia → Video → graba 5 s → Aa → texto arriba → Publicar'},
+   {h:'Después',txt:'¿A ti también te pasa?',f:'Selfie después de la sesión',stk:'Preguntas: ¿Qué ejercicio te cuesta más?',how:'Historia → selfie → Sticker → Preguntas → escribe la pregunta → Publicar'}],
+  ideas:[['r','Un entreno con mi clienta en 20 segundos'],['c','3 cosas que corrijo en todas mis clientas']]},
+ online:{e:'💻',t:'Entrené a alguien online',perm:1,stories:[
+   {h:'Después de la sesión',txt:'Así arrancó mi día: entreno online 💻',f:'Pantallazo de la videollamada. Con permiso, o tapando la cara de la clienta con un sticker',stk:'',how:'Historia → pantallazo → Aa → texto → sticker encima de la cara si no hay permiso → Publicar'},
+   {h:'Mediodía',txt:'',f:'Fondo de color o foto de Lorena con el celular o el computador',stk:'Encuesta: ¿Sabías que puedes entrenar conmigo desde tu casa? · Sí 🙌 / ¿Cómo así? 👀',how:'Historia → Aa → fondo de color → Sticker → Encuesta → Publicar. A quien vote "¿Cómo así?", escribirle por DM'},
+   {h:'Noche',txt:'Escríbeme ONLINE y te cuento cómo funciona',f:'Selfie',stk:'Enlace a WhatsApp',how:'Historia → selfie → Sticker → Enlace → pega el link de WhatsApp → Publicar'}],
+  ideas:[['r','Entrenar conmigo online vs. presencial'],['c','Cómo funciona entrenar online con Lovic']]},
+ comida:{e:'🍽️',t:'Estoy comiendo o preparando comida',stories:[
+   {h:'Ahora',txt:'Lo que como hoy 👇',f:'Foto del plato desde arriba, con luz de ventana',stk:'Encuesta: ¿Te lo comerías? · Sí 😋 / No 🙅‍♀️',how:'Historia → foto → Aa → texto → Sticker → Encuesta → Publicar'},
+   {h:'Ahora',txt:'Receta en 3 pasos: …',f:'Video de 5 s preparándolo',stk:'',how:'Historia → Video → Aa → escribe los 3 pasos cortos → Publicar'},
+   {h:'Después',txt:'¿Quieres la receta completa? Escribe RECETA',f:'El plato terminado',stk:'',how:'Historia → foto → Aa → texto → Publicar. A quien escriba RECETA, mándale la receta por DM'}],
+  ideas:[['r','Lo que como en un día'],['c','3 almuerzos fáciles de atleta']]},
+ entreno:{e:'💪',t:'Estoy entrenando yo',stories:[
+   {h:'Al empezar',txt:'Día de … 🔥',f:'Video de 5 s calentando',stk:'',how:'Historia → Video → Aa → escribe qué entrenas hoy → Publicar'},
+   {h:'Durante',txt:'',f:'Clip del ejercicio principal',stk:'Encuesta: ¿Cuántas series le meterías? · 3 / 4 o más',how:'Historia → Video → Sticker → Encuesta → Publicar'},
+   {h:'Al terminar',txt:'Entreno terminado ✔️',f:'Selfie después de entrenar',stk:'',how:'Historia → selfie → Aa → texto → Publicar'}],
+  ideas:[['r','Mi rutina de hoy en 15 segundos'],['c','Rutina de glúteo para guardar']]},
+ avance:{e:'📸',t:'Tengo un avance de una clienta',perm:1,stories:[
+   {h:'Ahora',txt:'Cuando una clienta te manda esto 🥹',f:'Pantallazo del mensaje, sin nombre ni foto de perfil',stk:'',how:'Historia → pantallazo → tapa el nombre con un sticker → Aa → texto → Publicar'},
+   {h:'Ahora',txt:'Lo que cambió: …',f:'Antes y después SOLO con permiso escrito de la clienta. Si no, solo texto en fondo de color',stk:'',how:'Historia → foto o Aa → escribe qué cambió (fuerza, energía, ropa) → Publicar'},
+   {h:'Después',txt:'¿Quieres empezar tú? Quedan cupos fundadores',f:'Foto de Lorena',stk:'Enlace a WhatsApp',how:'Historia → foto → Aa → texto → Sticker → Enlace → Publicar'}],
+  ideas:[['c','El proceso de mi clienta (con permiso)'],['r','Lo que le dije a mi clienta el primer día']]},
+ pregunta:{e:'💬',t:'Me hicieron una pregunta',stories:[
+   {h:'Ahora',txt:'Me preguntaron: …',f:'Pantallazo de la pregunta sin el nombre, o el texto en fondo de color',stk:'',how:'Historia → pantallazo o Aa → tapa el nombre → Publicar'},
+   {h:'Ahora',txt:'Te respondo en 15 segundos 👇',f:'Video de Lorena respondiendo a cámara',stk:'',how:'Historia → Video → graba la respuesta → Sticker → Subtítulos → Publicar'},
+   {h:'Después',txt:'',f:'Selfie',stk:'Preguntas: ¿Tienes otra pregunta?',how:'Historia → selfie → Sticker → Preguntas → Publicar'}],
+  ideas:[['r','Respondo la pregunta que más me hacen']]}
+};
+let evOpen=null;
+const evActive=d=>Object.keys(EVT).filter(k=>{const v=S.tareas['ev_'+dkey(d)+'_'+k];return v&&v.v});
+const evN=(d,k)=>EVT[k].stories.filter((_,i)=>{const v=S.tareas['evs_'+dkey(d)+'_'+k+'_'+i];return v&&v.v}).length;
+function eventsHTML(){const d=day0(NOW());const act=evActive(d);
+  let h=`<section class="c evc" id="evc"><span class="lab">¿Qué pasó hoy?</span><p class="sub" style="margin-top:4px">Toca lo que está pasando y te armo las historias al instante.</p><div class="evb">${Object.entries(EVT).map(([k,e])=>`<button type="button" data-ev="${k}" aria-pressed="${evOpen===k}" class="${act.includes(k)?'on':''}"><span>${e.e}</span>${E(e.t)}${act.includes(k)?` <i>${evN(d,k)}/${e.stories.length}</i>`:''}</button>`).join('')}</div>`;
+  if(evOpen){const e=EVT[evOpen],on=act.includes(evOpen);
+    h+=`<div class="evp"><h3>${e.e} ${E(e.t)}</h3>${e.perm?'<p class="perm">⚠️ Si sale una clienta: pídele permiso antes. Si no da permiso, muestra solo a Lorena o tapa la cara.</p>':''}
+    <ol class="evs">${e.stories.map((s,i)=>{const v=S.tareas['evs_'+dkey(d)+'_'+evOpen+'_'+i];return `<li class="${v&&v.v?'y':''}"><label><input type="checkbox" data-evs="${evOpen}|${i}" ${v&&v.v?'checked':''} ${on?'':'disabled'}><span><em>${E(s.h)}</em><b>${E(s.f)}</b>${s.txt?`<span class="q">Texto: “${E(s.txt)}”</span>`:''}${s.stk?`<span class="q">Sticker: ${E(s.stk)}</span>`:''}<small>${E(s.how)}</small></span></label></li>`}).join('')}</ol>
+    <p class="sub" style="margin-top:10px">Ideas que salen de esto: ${e.ideas.map(([k,t])=>`<b>${k==='r'?'Reel':'Carrusel'}:</b> ${E(t)}`).join(' · ')}</p>
+    ${on?'<p class="sub" style="margin-top:6px;color:var(--ok)">✓ Ya está en tu lista de hoy. Marca cada historia cuando la subas.</p>':`<button type="button" class="btn2" data-evuse="${evOpen}" style="margin-top:12px">Usar estas historias hoy</button>`}</div>`}
+  return h+'</section>'}
+function ideasHTML(){const ids=Object.entries(S.tareas).filter(([k,v])=>/^idea_/.test(k)&&v&&v.t&&v.st!=='borrada').sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+  if(!ids.length)return '';
+  return `<div class="sechead"><h2>Ideas guardadas</h2><p>Salen de "¿Qué pasó hoy?"</p></div>${ids.map(([k,v])=>`<section class="c idea"><span class="chip ${v.k==='r'?'ch-co':'ch-ok'}">${v.k==='r'?'Reel':'Carrusel'}</span><div><b>${E(v.t)}</b><small>${E(v.from||'')} · ${new Date(v.at).getDate()} ${MN[new Date(v.at).getMonth()]}${v.st==='pedida'?' · ✓ pedida a anaísIA':''}</small></div><div class="ib">${v.st==='pedida'?'':`<button type="button" class="btn3" data-idea="${k}|pedida">Pedírsela a anaísIA</button>`}<button type="button" class="btn3" data-idea="${k}|borrada" aria-label="Borrar idea">✕</button></div></section>`).join('')}`}
+
 /* ===== TAREAS ===== */
 let filt='all';
 function renderTareas(){
@@ -1367,6 +1491,7 @@ function renderTareas(){
   el.innerHTML=`<div class="hello"><div><span class="lab">Se reinician solas cada semana, quincena y mes</span><h1>Tareas</h1></div></div>
   <div class="seg2" role="group" aria-label="Ver tareas de" style="grid-column:span 12">${[['all','Todas'],['L','Lorena'],['A','Anaís'],['IA','anaísIA']].map(([k,l])=>`<button type="button" data-filt="${k}" aria-pressed="${filt===k}">${l}</button>`).join('')}</div>
   ${col('w')}${col('q')}${col('m')}
+  ${historyHTML()}
   <p class="note">Las tareas de todos los días están en la pestaña Hoy.</p>`;
 }
 
@@ -1378,6 +1503,7 @@ function renderCont(){
   const cnt=k=>CAL.filter(p=>p.k===k);const pubN=k=>cnt(k).filter(p=>postSt(p)==='pub').length;
   el.innerHTML=`<div class="hello"><div><span class="lab">De hoy en adelante</span><h1>Contenido</h1></div><button class="help" type="button" data-help="cont" aria-label="Cómo se usa">?</button></div>
   <div class="helpbox" id="h-cont" hidden>Cada publicación tiene sus pasos, con quién lo hace y para cuándo. Marca cada paso cuando quede listo: el que esté atrasado sale en rojo y también aparece en la pestaña Hoy de quien le toca. Cuando esté <b>Publicado</b>, anota sus números a los 7 días: en Instagram abre la publicación → <b>Ver estadísticas</b>. Con eso el tablero sabe qué funcionó mejor.</div>
+  ${ideasHTML()}
   ${['r','c','h'].map(k=>`<section class="c kpi"><span class="lab">${KN[k]}</span><b>${pubN(k)}<small> / ${cnt(k).length}</small></b><span class="sub">publicados en diciembre</span></section>`).join('')}
   ${Object.keys(byW).sort().map(k=>{const m=wdate(k),a=m<day0(NOW())?day0(NOW()):m;return `<div class="sechead"><h2>${k===wkey(NOW())?'Esta semana':'Semana'} · ${a.getDate()} al ${addD(m,6).getDate()} ${MN[addD(m,6).getMonth()]}</h2></div>`+byW[k].map(p=>{const st=postSt(p);const s=S.posts[p.id]||{};const d=P(p.d);return `<section class="c post ${p.d===td?'today':''} ${focusPost===p.id?'focus':''}" id="post-${p.id}"><div class="ph2"><span class="dd"><b>${d.getDate()}</b>${DW[d.getDay()]}</span><div style="flex:1"><span class="chip ${p.k==='r'?'ch-co':p.k==='c'?'ch-ok':'ch-ia'}">${KN[p.k]}</span><div class="t">${E(p.t)}</div></div></div>
    ${p.k!=='h'?`<div class="when2"><label>Sale el <input class="inp" type="date" data-pd="${p.id}" value="${p.d}"></label><label>a las <input class="inp" type="time" data-pt="${p.id}" value="${p.time}"></label>${p.moved?'<span class="chip ch-am">Cambiado</span>':''}</div>`:''}
@@ -1433,6 +1559,10 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]');if(t){tab(t.dataset.tab);return}
   const v=e.target.closest('[data-view]');if(v){view=v.dataset.view;renderHoy();return}
   const f=e.target.closest('[data-filt]');if(f){filt=f.dataset.filt;renderTareas();return}
+  const fr=e.target.closest('[data-freno]');if(fr){const [k,r]=fr.dataset.freno.split('|');save('tareas',k,{r,by:yoName(),at:Date.now()});return}
+  const ev=e.target.closest('[data-ev]');if(ev){evOpen=evOpen===ev.dataset.ev?null:ev.dataset.ev;renderHoy();return}
+  const eu=e.target.closest('[data-evuse]');if(eu){const k=eu.dataset.evuse,d=dkey(NOW());save('tareas','ev_'+d+'_'+k,{v:1,by:yoName(),at:Date.now()});EVT[k].ideas.forEach(([kk,t],i)=>save('tareas','idea_'+k+'_'+d+'_'+i,{t,k:kk,from:EVT[k].t,by:yoName(),at:Date.now(),st:'nueva'}));return}
+  const idb=e.target.closest('[data-idea]');if(idb){const [k,st]=idb.dataset.idea.split('|');save('tareas',k,Object.assign({},S.tareas[k]||{},{st,by:yoName()}));return}
   const cp=e.target.closest('[data-copytxt]');if(cp){try{navigator.clipboard.writeText(cp.dataset.copytxt);cp.textContent='✓ Copiado'}catch(x){}return}
   const h=e.target.closest('[data-help]');if(h){const b=document.getElementById('h-'+h.dataset.help);if(b)b.hidden=!b.hidden;return}
   const gd=e.target.closest('[data-goday]');if(gd){const sd=swDay(gd.dataset.goday);if(sd)tab('historias',{day:gd.dataset.goday});else{const ps=postsOn(gd.dataset.goday);if(ps.length){focusPost=ps[0].id;renderCont();tab('contenido',{anchor:'post-'+ps[0].id})}}return}
@@ -1442,7 +1572,8 @@ document.addEventListener('click',e=>{
     else if(it.key==='step'){const p=CAL.find(x=>x.id===it.pid);save('tareas',stepKey(p,it.sid),it.done?{v:0,by:yoName(),at:Date.now()}:{v:1,by:yoName(),at:Date.now()})}
     else if(it.key==='week')tab('numeros',{anchor:'cargar'});return}
   const op=e.target.closest('[data-open]');if(op){const it=todayItems(view)[+op.dataset.open];if(!it)return;
-    if(it.go==='historias')tab('historias',{day:ymd(NOW())});
+    if(it.go==='historias')tab('historias',{day:it.day||ymd(NOW())});
+    else if(it.go==='ev'){evOpen=it.ev;renderHoy();setTimeout(()=>{const x=document.getElementById('evc');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},50)}
     else if(it.go==='contenido'){focusPost=it.pid;if(it.vo)openVo=it.pid;renderCont();tab('contenido',{anchor:'post-'+it.pid})}
     else if(it.go==='numeros')tab('numeros',{anchor:'cargar'});
     else if(it.go==='ventas'){tab('guia',{anchor:'ventas'})}
@@ -1453,6 +1584,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.dataset.evs){const [k,i]=t.dataset.evs.split('|');save('tareas','evs_'+dkey(NOW())+'_'+k+'_'+i,{v:t.checked?1:0,by:yoName(),at:Date.now()});return}
   if(t.dataset.pd||t.dataset.pt){const id=t.dataset.pd||t.dataset.pt;const f=t.dataset.pd?'fecha':'hora';if(t.value)save('posts',id,Object.assign({},S.posts[id]||{},{[f]:t.value,by:yoName(),at:Date.now()}));return}
   if(t.dataset.step){const [pid,sid]=t.dataset.step.split('|');const p=CAL.find(x=>x.id===pid);save('tareas',stepKey(p,sid),t.checked?{v:1,by:yoName(),at:Date.now()}:{v:0,by:yoName(),at:Date.now()});return}
   if(t.dataset.task){save('tareas',t.dataset.task,t.checked?{v:1,by:yoName(),at:Date.now()}:{v:0,by:yoName()});return}
