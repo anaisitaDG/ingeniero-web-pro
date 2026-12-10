@@ -47,8 +47,12 @@ async function people() {
   return { L: trainers, A: mkt };
 }
 
+// Qué necesita cada paso antes (igual que en la página)
+const DEP = { r: { send: ['grab', 'vo'], edit: ['send'], ok: ['edit', 'cap'], prog: ['ok'], pub: ['prog'], share: ['pub'], resp: ['pub'], nums: ['pub'] },
+              c: { ok: ['design', 'cap'], prog: ['ok'], pub: ['prog'], share: ['pub'], resp: ['pub'], nums: ['pub'] }, h: { pub: ['txt'] } };
+
 function build(plan, S) {
-  const posts = plan.posts.map(p => {
+  const posts = plan.posts.filter(p => !(S.posts[p.id] && S.posts[p.id].skip)).map(p => {
     const o = S.posts[p.id] || {};
     return { ...p, d: o.fecha || p.d, time: o.hora || p.time || '18:00' };
   });
@@ -64,7 +68,11 @@ function build(plan, S) {
     return false;
   };
   const steps = p => (plan.steps[p.k] || []).filter(s => s[0] !== 'vo' || p.vo);
-  return { posts, done, steps };
+  // Bloqueado: le falta un paso de otra persona
+  const blocked = (p, sid, who) => (DEP[p.k][sid] || []).some(d => { const st = steps(p).find(x => x[0] === d); return st && st[2] !== who && !done(p, d); });
+  // Vencida: ya pasó su día y no salió (no se avisa hasta que la muevan o la descarten)
+  const lapsed = (p, today) => p.d < today && !done(p, 'pub');
+  return { posts, done, steps, blocked, lapsed };
 }
 
 // Qué le queda pendiente hoy a cada persona (para el resumen y el cierre)
@@ -83,9 +91,11 @@ function pendingFor(who, plan, S, P, today) {
       else if (l.next && l.next <= today) out.push(`seguimiento a ${l.n}`);
     }
   }
+  const lap = P.posts.filter(p => p.k !== 'h' && P.lapsed(p, today)).length;
+  if (lap) out.push(`decidir qué pasa con ${lap === 1 ? '1 publicación que no salió' : lap + ' publicaciones que no salieron'}`);
   for (const p of P.posts) for (const [sid, t, w, off] of P.steps(p)) {
     const mine = w === who || w === 'LA' || (who === 'A' && w === 'IA');
-    if (!mine || P.done(p, sid)) continue;
+    if (!mine || P.done(p, sid) || P.lapsed(p, today) || P.blocked(p, sid, w)) continue;
     const due = addDays(p.d, off);
     if (due > today) continue;
     if (sid === 'nums' && !P.done(p, 'pub')) continue;
@@ -135,7 +145,7 @@ function events(plan, S, P, today) {
   //    Si varios caen a la misma hora para la misma persona, van juntos en un solo aviso.
   const groups = {};
   for (const p of P.posts) for (const [sid, t, w, off] of P.steps(p)) {
-    if (off >= 0 || P.done(p, sid) || sid === 'prog') continue;
+    if (off >= 0 || P.done(p, sid) || sid === 'prog' || P.lapsed(p, today) || P.blocked(p, sid, w)) continue;
     if (addDays(p.d, off) !== today) continue;
     const at = new Date(coAt(today, p.time) - 180 * 60e3);
     const to = w === 'IA' ? ['A'] : w === 'LA' ? ['L', 'A'] : [w];
