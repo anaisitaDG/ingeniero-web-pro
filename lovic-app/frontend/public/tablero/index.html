@@ -111,6 +111,7 @@ p{margin:0}
 
 
 
+
 /* ===== Lovic Marketing · diseño 2 (sigue el modo del celular) ===== */
 [hidden]{display:none!important}
 :root{color-scheme:light dark;
@@ -367,7 +368,7 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
 .day.past>h3{opacity:.55}.day.past>.owner{display:none}
 .day.past .phones{display:none}.day.past.open .phones{display:flex}
 .pastsum{display:block;margin-top:6px;border:1px solid var(--bd);background:var(--bg2);color:var(--mu);font:600 13px Inter,sans-serif;border-radius:999px;padding:7px 12px;cursor:pointer}
-.day.today{border-left:3px solid var(--co);padding-left:12px}
+.day.is-today{border-left:3px solid var(--co);padding-left:12px}
 .todaytag{margin-left:8px;vertical-align:middle}
 </style>
 </head>
@@ -1562,7 +1563,7 @@ const TABS=['hoy','contenido','historias','numeros','tareas','guia'];
 function tab(id,opt){if(!TABS.includes(id))id='hoy';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='tab-'+id);try{localStorage.setItem('lovic-tab',id)}catch(e){}
   if(opt&&opt.day){const sd=swDay(opt.day);const t=sd?document.getElementById('swday'+sd.di):null;setTimeout(()=>{if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}else if(id==='historias'){const sd=swDay(ymd(NOW()));const t=sd?document.getElementById('swday'+sd.di):null;setTimeout(()=>{if(t)t.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo(0,0)},60)}else if(opt&&opt.anchor){setTimeout(()=>{const t=document.getElementById(opt.anchor);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}else window.scrollTo(0,0)}
 function decorateStories(){const td=ymd(NOW());SWD.forEach(d=>{const el=document.getElementById('swday'+d.di);if(!el)return;const h3=el.querySelector('h3');
-  el.classList.toggle('past',d.date<td);el.classList.toggle('today',d.date===td);
+  el.classList.toggle('past',d.date<td);el.classList.toggle('is-today',d.date===td);
   let sum=el.querySelector('.pastsum');if(d.date<td){const n=d.items.filter((_,i)=>swChecked(d.di,i)).length;if(!sum){sum=document.createElement('button');sum.type='button';sum.className='pastsum';el.insertBefore(sum,h3.nextSibling)}
     sum.textContent=`${n===d.items.length?'✓ Todas subidas':n?n+' de '+d.items.length+' subidas':'No se subió ninguna'}${n<d.items.length&&swDay(ymd(addD(P(d.date),1)))?' · las clave pasaron al día siguiente':''} · ${el.classList.contains('open')?'Ocultar ▴':'Ver ▾'}`}
   else if(sum)sum.remove();
