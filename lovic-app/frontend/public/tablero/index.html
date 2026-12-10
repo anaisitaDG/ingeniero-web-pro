@@ -109,6 +109,7 @@ p{margin:0}
 
 
 
+
 /* ===== Lovic Marketing · diseño 2 (sigue el modo del celular) ===== */
 [hidden]{display:none!important}
 :root{color-scheme:light dark;
@@ -361,6 +362,12 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
 .idea b{display:block}.idea small{color:var(--mu);font-size:12px}
 .idea .ib{display:flex;gap:6px}.idea .btn3{margin-top:0}
 @media(max-width:900px){.comp{grid-column:span 12}}
+
+.day.past>h3{opacity:.55}.day.past>.owner{display:none}
+.day.past .phones{display:none}.day.past.open .phones{display:flex}
+.pastsum{display:block;margin-top:6px;border:1px solid var(--bd);background:var(--bg2);color:var(--mu);font:600 13px Inter,sans-serif;border-radius:999px;padding:7px 12px;cursor:pointer}
+.day.today{border-left:3px solid var(--co);padding-left:12px}
+.todaytag{margin-left:8px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -386,7 +393,7 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
 <div class="panel" id="tab-historias" role="tabpanel" hidden>
 <section class="band sec" id="historias">
   <div class="wrap">
-    <span class="when">Miércoles 9 a domingo 13</span>
+    <span class="when">Esta semana · se abre en el día de hoy</span>
     <h2>Historias de la semana, así se ven</h2>
     <p class="intro">Desliza de lado para ver cada día. El dibujo y el emoji son de prueba: la franja negra de abajo dice qué foto o video real va ahí. El texto y el sticker van tal cual. Marca "Subida" cuando esté arriba.</p>
     <div id="semana"></div>
@@ -1550,8 +1557,14 @@ function renderNum(force){
 /* ===== tabs ===== */
 const TABS=['hoy','contenido','historias','numeros','tareas','guia'];
 function tab(id,opt){if(!TABS.includes(id))id='hoy';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='tab-'+id);try{localStorage.setItem('lovic-tab',id)}catch(e){}
-  if(opt&&opt.day){const sd=swDay(opt.day);const t=sd?document.getElementById('swday'+sd.di):null;setTimeout(()=>{if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}else if(opt&&opt.anchor){setTimeout(()=>{const t=document.getElementById(opt.anchor);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}else window.scrollTo(0,0)}
-function renderAll(){rebuild();renderHoy();renderTareas();renderCont();renderNum(false)}
+  if(opt&&opt.day){const sd=swDay(opt.day);const t=sd?document.getElementById('swday'+sd.di):null;setTimeout(()=>{if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}else if(id==='historias'){const sd=swDay(ymd(NOW()));const t=sd?document.getElementById('swday'+sd.di):null;setTimeout(()=>{if(t)t.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo(0,0)},60)}else if(opt&&opt.anchor){setTimeout(()=>{const t=document.getElementById(opt.anchor);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}else window.scrollTo(0,0)}
+function decorateStories(){const td=ymd(NOW());SWD.forEach(d=>{const el=document.getElementById('swday'+d.di);if(!el)return;const h3=el.querySelector('h3');
+  el.classList.toggle('past',d.date<td);el.classList.toggle('today',d.date===td);
+  let sum=el.querySelector('.pastsum');if(d.date<td){const n=d.items.filter((_,i)=>swChecked(d.di,i)).length;if(!sum){sum=document.createElement('button');sum.type='button';sum.className='pastsum';el.insertBefore(sum,h3.nextSibling)}
+    sum.textContent=`${n===d.items.length?'✓ Todas subidas':n?n+' de '+d.items.length+' subidas':'No se subió ninguna'}${n<d.items.length&&swDay(ymd(addD(P(d.date),1)))?' · las clave pasaron al día siguiente':''} · ${el.classList.contains('open')?'Ocultar ▴':'Ver ▾'}`}
+  else if(sum)sum.remove();
+  let tg=h3.querySelector('.todaytag');if(d.date===td&&!tg){tg=document.createElement('span');tg.className='chip ch-co todaytag';tg.textContent='HOY';h3.appendChild(tg)}else if(d.date!==td&&tg)tg.remove()})}
+function renderAll(){rebuild();decorateStories();renderHoy();renderTareas();renderCont();renderNum(false)}
 
 /* ===== eventos ===== */
 let curItems=[];
@@ -1559,6 +1572,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]');if(t){tab(t.dataset.tab);return}
   const v=e.target.closest('[data-view]');if(v){view=v.dataset.view;renderHoy();return}
   const f=e.target.closest('[data-filt]');if(f){filt=f.dataset.filt;renderTareas();return}
+  const ps=e.target.closest('.pastsum');if(ps){ps.parentElement.classList.toggle('open');decorateStories();return}
   const fr=e.target.closest('[data-freno]');if(fr){const [k,r]=fr.dataset.freno.split('|');save('tareas',k,{r,by:yoName(),at:Date.now()});return}
   const ev=e.target.closest('[data-ev]');if(ev){evOpen=evOpen===ev.dataset.ev?null:ev.dataset.ev;renderHoy();return}
   const eu=e.target.closest('[data-evuse]');if(eu){const k=eu.dataset.evuse,d=dkey(NOW());save('tareas','ev_'+d+'_'+k,{v:1,by:yoName(),at:Date.now()});EVT[k].ideas.forEach(([kk,t],i)=>save('tareas','idea_'+k+'_'+d+'_'+i,{t,k:kk,from:EVT[k].t,by:yoName(),at:Date.now(),st:'nueva'}));return}
@@ -1591,7 +1605,7 @@ document.addEventListener('change',e=>{
   if(t.dataset.pf){const id=t.dataset.pf;const x=t.type==='checkbox'?t.checked:num(t.value);save('posts',id,Object.assign({},S.posts[id]||{},{[t.dataset.f]:x,by:yoName(),at:Date.now()}));return}
   if(t.id==='fw-week'){formWeek=t.value;renderNum(true);return}
   if(t.id==='cupos'){save('cfg','cupos',num(t.value));return}
-  if(t.type==='checkbox'&&t.closest('#tab-historias,#tab-guia'))setTimeout(()=>{renderHoy();renderCont()},30);
+  if(t.type==='checkbox'&&t.closest('#tab-historias,#tab-guia'))setTimeout(()=>{decorateStories();renderHoy();renderCont()},30);
 });
 document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('.inp'))setTimeout(()=>{if(!document.activeElement||document.activeElement.tagName!=='INPUT')renderAll()},300)});
 
