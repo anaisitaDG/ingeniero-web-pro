@@ -1372,10 +1372,10 @@ function todayItems(who){
   mine.sort((x,y)=>x.due-y.due);
   if(who==='L'){
     const sc=swCount(td);
-    if(sc)out.push({key:'hist',t:'Subir las historias de hoy',s:`Van ${sc.n} de ${sc.t} · toca para verlas`,done:sc.n>=sc.t,chip:[sc.n+'/'+sc.t,sc.n>=sc.t?'ch-ok':'ch-am'],go:'historias',auto:1});
-    else{const w=WEEK[now.getDay()],n2=wtN(day0(now));out.push({key:'hist',t:'Subir las 3 historias de hoy',s:`${w.tema} · van ${n2} de 3 · toca para verlas`,done:n2>=3,chip:[n2+'/3',n2>=3?'ch-ok':'ch-am'],go:'historias',auto:1})}
+    if(sc)out.push({key:'hist',frac:sc.t?sc.n/sc.t:0,t:'Subir las historias de hoy',s:`Van ${sc.n} de ${sc.t} · toca para verlas`,done:sc.n>=sc.t,chip:[sc.n+'/'+sc.t,sc.n>=sc.t?'ch-ok':'ch-am'],go:'historias',auto:1});
+    else{const w=WEEK[now.getDay()],n2=wtN(day0(now));out.push({key:'hist',frac:n2/3,t:'Subir las 3 historias de hoy',s:`${w.tema} · van ${n2} de 3 · toca para verlas`,done:n2>=3,chip:[n2+'/3',n2>=3?'ch-ok':'ch-am'],go:'historias',auto:1})}
     const yd0=swDay(td)?null:swDay(yd);if(yd0){const miss=yd0.items.map((x,i)=>({x,i})).filter(({x,i})=>(x.stk&&['poll','q'].includes(x.stk[0])||(yd0.di===0&&i===0))&&!swChecked(yd0.di,i));const tot=yd0.items.filter((x,i)=>x.stk&&['poll','q'].includes(x.stk[0])||(yd0.di===0&&i===0)).length;if(tot&&(miss.length||S.tareas['resc_'+dkey(now)]))out.push({key:'hist',t:'Rescatar las historias clave de ayer',s:`${tot-miss.length} de ${tot} · encuesta y preguntas: las que traen clientas`,done:!miss.length,chip:['Lorena','ch-co'],go:'historias',day:yd,auto:1})}
-    evActive(day0(now)).forEach(k=>{const e=EVT[k],n=evN(day0(now),k);out.push({key:'ev',ev:k,t:'Historias de: '+e.t,s:`Van ${n} de ${e.stories.length} · toca para verlas`,done:n>=e.stories.length,chip:[n+'/'+e.stories.length,n>=e.stories.length?'ch-ok':'ch-am'],auto:1,go:'ev'})});
+    evActive(day0(now)).forEach(k=>{const e=EVT[k],n=evN(day0(now),k);out.push({key:'ev',frac:n/e.stories.length,ev:k,t:'Historias de: '+e.t,s:`Van ${n} de ${e.stories.length} · toca para verlas`,done:n>=e.stories.length,chip:[n+'/'+e.stories.length,n>=e.stories.length?'ch-ok':'ch-am'],auto:1,go:'ev'})});
     out.push(...leadsTodayItems());
     out.push(...mine);
     const pollRecent=[td,yd].some(date=>{const d=swDay(date);return d&&d.items.some((x,i)=>x.stk&&x.stk[0]==='poll'&&swChecked(d.di,i))});
@@ -1428,7 +1428,7 @@ function followersChart(ws){
 /* ===== HOY ===== */
 function renderHoy(){
   const el=$('#v-hoy');if(!el||!view)return;
-  const now=NOW(),all=todayItems(view),items0=all.filter(i=>!i.ia&&!i.wait),waitItems=all.map((x,i)=>Object.assign({},x,{ix:i})).filter(i=>i.wait&&!i.ia),mn=items0.filter(i=>i.min),items=mn.length?mn:items0,iaItems=all.map((x,i)=>Object.assign({},x,{ix:i})).filter(i=>i.ia),n=items.filter(i=>i.done).length,p=items.length?n/items.length:1,extraN=items0.filter(i=>!i.min&&!i.done).length;
+  const now=NOW(),all=todayItems(view),items0=all.filter(i=>!i.ia&&!i.wait),waitItems=all.map((x,i)=>Object.assign({},x,{ix:i})).filter(i=>i.wait&&!i.ia),mn=items0.filter(i=>i.min),items=mn.length?mn:items0,iaItems=all.map((x,i)=>Object.assign({},x,{ix:i})).filter(i=>i.ia),n=items.filter(i=>i.done).length,p=items.length?items.reduce((a,i)=>a+(i.done?1:(i.frac||0)),0)/items.length:1,extraN=items0.filter(i=>!i.min&&!i.done).length;
   const dayN=Math.max(1,Math.min(90,Math.floor((day0(now)-G.start)/864e5)+1));
   const nx=nextPost();
   const prog=nx?(()=>{const st=stepsOf(nx).filter(x=>!['resp','nums','share'].includes(x[0]));let prev=0,today=0;const txt=[];st.forEach(x=>{const d=stepDone(nx,x[0]);if(!d)return;const at=d.at?new Date(d.at):null;if(at&&ymd(at)===ymd(now))today++;else{prev++;txt.push(d.auto&&d.by?x[1].toLowerCase()+' · '+d.by.replace('grabado en ',''):x[1].toLowerCase())}});return {p:nx,t:st.length,prev,today,prevTxt:txt.slice(0,2).join(', ')}})():null;
