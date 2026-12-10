@@ -1429,9 +1429,13 @@ function motorsHTML(){
 
 
 /* ===== compromiso: cumplimiento, racha y "¿qué lo frenó?" ===== */
-const REASONS=[['tiempo','⏰ No tuve tiempo'],['como','🤔 No supe cómo hacerla'],['camara','🙈 No me sentí cómoda en cámara'],['olvido','💭 Se me olvidó'],['plan','🔄 Cambió el plan']];
-const REASON_FIX={tiempo:'Hoy: 3 historias rápidas y el contenido listo desde el día antes.',como:'anaísIA simplifica las historias: una foto + un texto corto.',camara:'Más formatos sin cara: manos, comida, pantalla y voz en off.',olvido:'Activa los recordatorios en tu celular (tarjeta 🔔 en Hoy).',plan:'Usa "¿Qué pasó hoy?" para que el contenido se adapte a tu día.'};
-const RS=Object.fromEntries(REASONS);
+const REASONS={
+ L:[['tiempo','⏰ No tuve tiempo'],['como','🤔 No supe cómo hacerla'],['camara','🙈 No me sentí cómoda en cámara'],['olvido','💭 Se me olvidó'],['espera','⏳ Esperaba algo de Anaís'],['plan','🔄 Cambió el plan']],
+ A:[['tiempo','⏰ No tuve tiempo'],['espera','⏳ Esperaba algo de Lorena'],['olvido','💭 Se me olvidó'],['como','🤔 No tenía claro qué hacer'],['plan','🔄 Cambió el plan']]};
+const REASON_FIX={
+ L:{tiempo:'Hoy: 3 historias rápidas y el contenido listo desde el día antes.',como:'anaísIA simplifica las historias: una foto + un texto corto.',camara:'Más formatos sin cara: manos, comida, pantalla y voz en off.',olvido:'Activa los recordatorios en tu celular (tarjeta 🔔 en Hoy).',espera:'Anaís ve en su Hoy lo que te tiene frenada; avísale temprano.',plan:'Usa "¿Qué va a pasar hoy?" para que el contenido se adapte a tu día.'},
+ A:{tiempo:'Bloquea 15 minutos fijos cada mañana para tus pasos: aprobar y mandarle material a anaísIA.',espera:'Lorena ve sus pendientes atrasados en su Hoy; escríbele temprano lo que necesitas de ella.',olvido:'Activa los recordatorios en tu celular (tarjeta 🔔 en Hoy).',como:'Pídele a anaísIA que te explique el paso o lo haga ella.',plan:'Mueve la fecha en Contenido para que el plan quede real y los avisos se ajusten.'}};
+const RS=Object.fromEntries([...REASONS.L,...REASONS.A]);
 const dkey=d=>ymd(d).replace(/-/g,'');
 function storyDayDone(date){const sc=swCount(date);const d=P(date);let n=sc?sc.n:0;Object.keys(EVT).forEach(k=>{EVT[k].stories.forEach((_,i)=>{const v=S.tareas['evs_'+dkey(d)+'_'+k+'_'+i];if(v&&v.v)n++})});if(taskDone('d1',d))n++;return n}
 function dayLoad(who,date){const d=P(date);let t=0,n=0;
@@ -1442,8 +1446,8 @@ function compliance(who,from,to){let t=0,n=0;for(let d=new Date(from);d<=to;d=ad
 function streak(){let c=0;const today=day0(NOW());if(storyDayDone(ymd(today))>0)c++;for(let d=addD(today,-1);d>=G.start;d=addD(d,-1)){if(storyDayDone(ymd(d))>0)c++;else break}return c}
 function frenoCard(){const who=view;if(who!=='L'&&who!=='A')return '';const y=addD(day0(NOW()),-1);if(y<G.start)return '';const x=dayLoad(who,ymd(y));if(!x.t||x.n>=x.t)return '';
   const k='fr_'+dkey(y)+'_'+who;const ans=S.tareas[k];
-  if(ans&&ans.r)return `<section class="c freno ok"><span class="lab">Ayer · ${x.n} de ${x.t} hechas</span><p style="margin-top:6px">Anotado: <b>${E(RS[ans.r]||'')}</b>. ${E(REASON_FIX[ans.r]||'')}</p></section>`;
-  return `<section class="c freno"><span class="lab">Ayer quedaron ${x.t-x.n} ${x.t-x.n===1?'cosa':'cosas'} sin hacer${who==='L'?'':' · Anaís'}</span><h3 style="margin-top:6px">¿Qué lo frenó?</h3><p class="sub">No es para juzgar: sirve para ajustar el plan a la vida real.</p><div class="rsn">${REASONS.map(([r,l])=>`<button type="button" data-freno="${k}|${r}">${l}</button>`).join('')}</div></section>`}
+  if(ans&&ans.r)return `<section class="c freno ok"><span class="lab">Ayer · ${who==='L'?'Lorena':'Anaís'} · ${x.n} de ${x.t} hechas</span><p style="margin-top:6px">Anotado: <b>${E(RS[ans.r]||'')}</b>. ${E((REASON_FIX[who]||{})[ans.r]||'')}</p></section>`;
+  return `<section class="c freno"><span class="lab">Ayer quedaron ${x.t-x.n} ${x.t-x.n===1?'cosa':'cosas'} sin hacer${who==='L'?'':' · Anaís'}</span><h3 style="margin-top:6px">¿Qué lo frenó?</h3><p class="sub">No es para juzgar: sirve para ajustar el plan a la vida real.</p><div class="rsn">${REASONS[who].map(([r,l])=>`<button type="button" data-freno="${k}|${r}">${l}</button>`).join('')}</div></section>`}
 function complianceHTML(){const today=day0(NOW()),y=addD(today,-1),from=addD(today,-7);
   const rows=[['L','Lorena','var(--co)'],['A','Anaís','var(--am)'],['IA','anaísIA','var(--ia)']].map(([w,l,col])=>{const c=compliance(w,from,y);const pct=c.p==null?null:Math.round(c.p*100);return `<div class="cmp"><span>${l}</span><div class="pbar"><i style="width:${pct||0}%;background:${col}"></i></div><b>${pct==null?'—':pct+'%'}</b><em>${c.t?c.n+' de '+c.t:'sin datos'}</em></div>`}).join('');
   const st=streak();
@@ -1452,7 +1456,7 @@ function historyHTML(){const today=day0(NOW());const weeks=[];for(let m=monday(G
   const row=w=>{const end=addD(w,6)<addD(today,-1)?addD(w,6):addD(today,-1);if(end<G.start)return '';return `<tr><td>${wlab(w)}</td>${['L','A','IA'].map(x=>{const c=compliance(x,w,end);return `<td class="n">${c.p==null?'—':Math.round(c.p*100)+'%'}</td>`}).join('')}</tr>`};
   const body=weeks.reverse().map(row).join('');
   const cnt={L:{},A:{}};Object.entries(S.tareas).forEach(([k,v])=>{const m=k.match(/^fr_(\d{8})_(L|A)$/);if(m&&v&&v.r){cnt[m[2]][v.r]=(cnt[m[2]][v.r]||0)+1}});
-  const blk=w=>{const e=Object.entries(cnt[w]).sort((a,b)=>b[1]-a[1]);if(!e.length)return '<p class="sub">Todavía no hay respuestas.</p>';return `<ul class="rlist">${e.map(([r,n])=>`<li><span>${E(RS[r])}</span><b>${n}</b></li>`).join('')}</ul><p class="sub" style="margin-top:6px">Lo que se ajusta: ${E(REASON_FIX[e[0][0]])}</p>`};
+  const blk=w=>{const e=Object.entries(cnt[w]).sort((a,b)=>b[1]-a[1]);if(!e.length)return '<p class="sub">Todavía no hay respuestas.</p>';return `<ul class="rlist">${e.map(([r,n])=>`<li><span>${E(RS[r])}</span><b>${n}</b></li>`).join('')}</ul><p class="sub" style="margin-top:6px">Lo que se ajusta: ${E(REASON_FIX[w][e[0][0]]||'')}</p>`};
   return `<div class="sechead"><h2>Historial de cumplimiento</h2></div><section class="c" style="grid-column:span 12;overflow-x:auto">${body?`<table class="htab"><thead><tr><th>Semana</th><th class="n">Lorena</th><th class="n">Anaís</th><th class="n">anaísIA</th></tr></thead><tbody>${body}</tbody></table>`:'<p class="sub">Se llena desde mañana.</p>'}<p class="sub" style="margin-top:8px">% de lo que estaba planeado para cada una y se hizo. Sirve para el informe del mes.</p></section>
   <section class="c" style="grid-column:span 6"><span class="lab">Qué frenó a Lorena</span>${blk('L')}</section><section class="c" style="grid-column:span 6"><span class="lab">Qué frenó a Anaís</span>${blk('A')}</section>`}
 
