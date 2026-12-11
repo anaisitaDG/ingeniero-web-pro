@@ -61,6 +61,8 @@ function build(plan, S) {
     if (v && v.v) return true;
     if (v && v.v !== undefined && sid !== 'grab') return false;
     if (sid === 'cap' && p.k === 'c' && p.capok) return true;
+    if (p.k === 'h' && sid === 'txt' && p.hn) return true;
+    if (p.k === 'h' && sid === 'pub' && p.hn) { let n = 0; for (let i = 0; i < p.hn; i++) { const x = S.tareas[`hs_${p.id}_${i}`]; if (x && x.v) n++; } if (n >= p.hn) return true; }
     if (sid === 'grab' && p.filmed) return true;
     if (sid === 'grab' && p.rid) {
       const keys = Object.keys(S.checks).filter(k => k.startsWith(p.rid + '-'));
