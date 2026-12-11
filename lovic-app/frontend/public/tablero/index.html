@@ -124,6 +124,7 @@ p{margin:0}
 
 
 
+
 /* ===== Lovic Marketing · diseño 2 (sigue el modo del celular) ===== */
 [hidden]{display:none!important}
 :root{color-scheme:light dark;
@@ -457,6 +458,10 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
 .tabs button{flex:none!important;white-space:nowrap}
 
 .nextdays{margin:28px 0 6px}.nextdays h2{font:800 22px Archivo,sans-serif;display:block}.nextdays p{color:var(--mu);font-size:14px;margin-top:4px;max-width:640px}
+
+.pprog{margin-top:14px;width:100%;max-width:240px}.pprog .pt{font-size:13px;font-weight:700}
+.pprog .pb{height:8px;border-radius:8px;background:var(--bd);margin:6px 0 4px;overflow:hidden}.pprog .pb span{display:block;height:100%;background:var(--ok);border-radius:8px}
+.pprog small{font-size:12px;color:var(--mu)}
 </style>
 </head>
 <body>
@@ -1417,7 +1422,7 @@ const periodDone=t=>{const v=S.tareas[t.id+'_'+PK[t.f](NOW())];return v&&v.v?v:n
 function todayItems(who){
   const now=NOW(),td=ymd(now),yd=ymd(addD(now,-1)),tm=ymd(addD(now,1));const out=[];
   const mine=[];CAL.filter(p=>!isLapsed(p)&&!(p.k==='h'&&hOf(p.d))).forEach(p=>stepsOf(p).forEach(([sid,t,w,off,why])=>{if(w!==who&&w!=='LA'&&!(who==='A'&&w==='IA'))return;const due=stepDue(p,off);if(day0(due)>day0(now))return;if(stepDone(p,sid))return;if(sid==='nums'&&!stepDone(p,'pub'))return;if(['share','resp'].includes(sid)&&!stepDone(p,'pub'))return;if(['pub','share','resp'].includes(sid)&&day0(due)<day0(addD(now,-3)))return;
-    const bb=blockedBy(p,sid).filter(d=>d[2]!==w&&!(d[2]==='LA'));const late=day0(due)<day0(now)&&!bb.length;const bw=blocksWho(p,sid,w==='LA'?who:w).filter(x=>x[2]!==w);const wn=x=>x[2]==='IA'?'anaísIA':WHO[x[2]];
+    const bb=blockedBy(p,sid).filter(d=>d[2]!==w&&!(d[2]==='LA'));const late=day0(due)<day0(now)&&!bb.length&&!freedToday(p,sid);const bw=blocksWho(p,sid,w==='LA'?who:w).filter(x=>x[2]!==w);const wn=x=>x[2]==='IA'?'anaísIA':WHO[x[2]];
     mine.push({key:'step',pid:p.id,sid,due,blocked:bb.length?bb:null,blocks:bw.length?bw:null,t:(w==='IA'?'anaísIA entrega: ':'')+lab(p,t),s:(bb.length?'⏳ Esperando a '+[...new Set(bb.map(wn))].join(' y ')+': '+bb.map(d=>lc(lab(p,d[1]))).join(', ')+' · ':'')+(bw.length?'🔗 '+[...new Set(bw.map(wn))].join(' y ')+([...new Set(bw.map(wn))].length>1?' lo necesitan para: ':' lo necesita para: ')+bw.map(x=>lc(lab(p,x[1]))).slice(0,2).join(', ')+' · ':'')+(sid==='vo'?'Toca para ver qué decir · ':'')+`${KN[p.k]} «${p.t}» · sale ${dueTxt(P(p.d))} a las ${hhmm(p)}`,chip:[WHO[w]+(late?' · atrasado':''),late?'ch-co':w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'],go:'contenido',done:false,vo:sid==='vo',ia:w==='IA'})}));
   mine.sort((x,y)=>x.due-y.due);
   if(who==='L'){
@@ -1496,8 +1501,8 @@ function renderHoy(){
   <div class="hello"><div><span class="lab">${cap(DWL[now.getDay()])} ${now.getDate()} de ${MNL[now.getMonth()]} · día ${dayN} de 90</span><h1>Hola, ${E(yoName()||'')} 👋</h1></div>
    <div class="seg2" role="group" aria-label="Ver lo de">${['L','A'].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">Lo de ${WHO[k]}</button>`).join('')}</div></div>
   <section class="c"><div class="today">
-   <div class="ringwrap"><div class="ring">${ring(p,220,16,p>=1?'var(--ok)':'var(--co)')}${prog?`<div class="ring2">${ring2(prog)}</div>`:''}<div class="in"><b>${Math.round(p*100)}%</b><small>${items.length?`${n} de ${items.length} ${mn.length?'del mínimo':'de hoy'}`:'Nada tuyo pendiente'}</small><em>${!items.length?'AL DÍA':p>=1?'¡MÍNIMO CUMPLIDO!':'HOY'}</em></div></div>
-   ${prog?`<div class="rleg"><span><i style="background:var(--co)"></i>Hoy: lo mínimo del día</span><span><i style="background:var(--ok)"></i>${E(KN[prog.p.k])} «${E(prog.p.t)}»: ${prog.prev+prog.today} de ${prog.t} pasos${prog.prev?` · <b>${prog.prev} ya venían hechos de días anteriores</b>${prog.prevTxt?' ('+E(prog.prevTxt)+')':''}`:''}${prog.today?` · ${prog.today} hecho hoy`:''}</span></div>`:''}</div>
+   <div class="ringwrap"><div class="ring">${ring(p,220,16,p>=1?'var(--ok)':'var(--co)')}<div class="in"><b>${Math.round(p*100)}%</b><small>${items.length?`${n} de ${items.length} ${mn.length?'del mínimo':'de hoy'}`:'Nada tuyo pendiente'}</small><em>${!items.length?'AL DÍA':p>=1?'¡MÍNIMO CUMPLIDO!':'HOY'}</em></div></div>
+   ${prog?`<div class="pprog"><div class="pt">${E(KN[prog.p.k])} de ${prog.p.d===ymd(now)?'hoy':'mañana'} · entre todas</div><div class="pb"><span style="width:${Math.round((prog.prev+prog.today)/prog.t*100)}%"></span></div><small>${prog.prev+prog.today} de ${prog.t} pasos listos · el % de arriba es solo lo tuyo</small></div>`:''}</div>
    <div><div class="lab" style="margin-bottom:6px">Lo que toca hoy${view==='A'?' · Anaís':' · Lorena'}</div><p class="sub">${p>=1?'Lo mínimo está hecho 🎉'+(extraN?' Si te queda tiempo, abajo hay '+extraN+' más.':''):'Lo mínimo de hoy: te '+(items.length-n===1?'falta 1 cosa':'faltan '+(items.length-n)+' cosas')}</p><div class="list">
    ${all.map((x,i)=>Object.assign({},x,{ix:i})).filter(x=>!x.ia&&!x.wait&&(x.min||!mn.length)).map((it)=>`<div class="it ${it.done?'done':''}"><button type="button" class="ck" ${it.auto?'disabled title="Se marca solo"':''} data-toggle="${it.ix}" aria-label="${it.done?'Desmarcar':'Marcar'}: ${E(it.t)}" aria-pressed="${it.done}">✓</button><button type="button" class="tx" data-open="${it.ix}"><span class="t">${E(it.t)}<small>${E(it.s)}</small></span>${it.chip?`<span class="chip ${it.chip[1]}">${E(it.chip[0])}</span>`:''}${it.go?'<span class="arr">›</span>':''}</button></div>`).join('')}
    ${mn.length&&all.some(x=>!x.ia&&!x.min&&!x.wait)?`<div class="lab" style="margin:14px 0 2px">Si te queda tiempo</div>${all.map((x,i)=>Object.assign({},x,{ix:i})).filter(x=>!x.ia&&!x.min&&!x.wait).map((it)=>`<div class="it ${it.done?'done':''}"><button type="button" class="ck" ${it.auto?'disabled title="Se marca solo"':''} data-toggle="${it.ix}" aria-label="${it.done?'Desmarcar':'Marcar'}: ${E(it.t)}" aria-pressed="${it.done}">✓</button><button type="button" class="tx" data-open="${it.ix}"><span class="t">${E(it.t)}<small>${E(it.s)}</small></span>${it.chip?`<span class="chip ${it.chip[1]}">${E(it.chip[0])}</span>`:''}${it.go?'<span class="arr">›</span>':''}</button></div>`).join('')}`:''}
@@ -1739,6 +1744,8 @@ function lapsedHTML(){const L=CAL.filter(p=>p.k!=='h'&&isLapsed(p));if(!L.length
 /* ===== ¿Alcanza a salir? ===== */
 function freeDayAfter(d,incl){for(let i=incl?1:1;i<30;i++){const x=ymd(addD(P(d),i));if(!CAL.some(p=>p.d===x&&p.k!=='h'&&!isLapsed(p)))return x}return ymd(addD(P(d),1))}
 const HEAVY=['grab','vo','send','edit','design','fotos'];
+// si lo que bloqueaba este paso se terminó hoy, el paso no está atrasado: recién se pudo hacer
+function freedToday(p,sid){const deps=(DEP[p.k]||{})[sid]||[];const t0=+day0(NOW());return deps.some(d=>{const v=stepDone(p,d);return v&&v.at&&v.at>=t0})}
 function feasibility(nx){if(!nx)return null;const hrs=(nx.at-NOW())/36e5;if(hrs>30||hrs<0)return null;const pre=stepsOf(nx).filter(x=>x[3]<0&&!stepDone(nx,x[0]));if(!pre.length)return null;const heavy=pre.filter(x=>HEAVY.includes(x[0]));if(heavy.length?hrs>8:hrs>1)return null;return {pre,to:freeDayAfter(nx.d)}}
 
 /* ===== TAREAS ===== */
@@ -1780,7 +1787,7 @@ function renderCont(){
   ${Object.keys(byW).sort().map(k=>{const m=wdate(k),a=m<day0(NOW())?day0(NOW()):m;return `<div class="sechead"><h2>${k===wkey(NOW())?'Esta semana':'Semana'} · ${a.getDate()} al ${addD(m,6).getDate()} ${MN[addD(m,6).getMonth()]}</h2></div>`+byW[k].map(p=>{const st=postSt(p);const s=S.posts[p.id]||{};const d=P(p.d);return `<section class="c post ${p.d===td?'is-today':''} ${focusPost===p.id?'focus':''}" id="post-${p.id}"><div class="ph2"><span class="dd"><b>${d.getDate()}</b>${DW[d.getDay()]}</span><div style="flex:1"><span class="chip ${p.k==='r'?'ch-co':p.k==='c'?'ch-ok':'ch-ia'}">${KN[p.k]}</span><div class="t">${E(p.t)}</div></div></div>
    ${p.k!=='h'?`<div class="when2"><label>Sale el <input class="inp" type="date" data-pd="${p.id}" value="${p.d}"></label><label>a las <input class="inp" type="time" data-pt="${p.id}" value="${p.time}"></label>${p.moved?'<span class="chip ch-am">Cambiado</span>':''}</div>`:''}
    ${(()=>{const ss=stepsOf(p);const dn=ss.filter(x=>stepDone(p,x[0])).length;const nx2=ss.find(x=>!stepDone(p,x[0])&&!(x[0]==='nums'&&!stepDone(p,'pub')));const soon=(P(p.d)-day0(NOW()))/864e5<=3;return `<details class="pdet" ${soon||focusPost===p.id?'open':''}><summary><span class="pbar" style="margin:0"><i style="width:${dn/ss.length*100}%"></i></span><span>${dn} de ${ss.length} pasos${nx2?` · Sigue: <b>${E(nx2[1])}</b> (${E(WHO[nx2[2]])})`:' · ✓ Todo listo'}</span></summary>`})()}
-   <ol class="psteps">${stepsOf(p).map(([sid,t,w,off,why])=>{const d=stepDone(p,sid);const due=stepDue(p,off);const wb=!d&&blockedBy(p,sid).filter(x=>x[2]!==w).length;const late=!d&&!wb&&day0(due)<day0(NOW())&&!(sid==='nums'&&!stepDone(p,'pub'));return `<li class="${d?'y':''}"><label><input type="checkbox" data-step="${p.id}|${sid}" ${d?'checked':''}><span><b>${E(lab(p,t))}</b><small>${(()=>{if(d)return '';const bb=blockedBy(p,sid).filter(x=>x[2]!==w);return bb.length?'⏳ Espera a '+[...new Set(bb.map(x=>x[2]==='IA'?'anaísIA':WHO[x[2]]))].join(' y ')+' · ':''})()}${E(lab(p,why))}${d&&d.by?' · ✓ '+E(d.by):''}</small></span></label><span class="chip ${w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'}">${E(WHO[w])}</span><span class="due ${late?'late':''}">${d?'':late?'Atrasado':wb&&day0(due)<day0(NOW())?'Esperando':dueTxt(due)}</span>${sid==='vo'&&p.vo_script?voBox(p):''}${p.k==='c'&&(sid==='design'||sid==='fotos'||sid==='cap')?carBox(p,sid,d):''}</li>`}).join('')}</ol></details>
+   <ol class="psteps">${stepsOf(p).map(([sid,t,w,off,why])=>{const d=stepDone(p,sid);const due=stepDue(p,off);const wb=!d&&blockedBy(p,sid).filter(x=>x[2]!==w).length;const late=!d&&!wb&&!freedToday(p,sid)&&day0(due)<day0(NOW())&&!(sid==='nums'&&!stepDone(p,'pub'));return `<li class="${d?'y':''}"><label><input type="checkbox" data-step="${p.id}|${sid}" ${d?'checked':''}><span><b>${E(lab(p,t))}</b><small>${(()=>{if(d)return '';const bb=blockedBy(p,sid).filter(x=>x[2]!==w);return bb.length?'⏳ Espera a '+[...new Set(bb.map(x=>x[2]==='IA'?'anaísIA':WHO[x[2]]))].join(' y ')+' · ':''})()}${E(lab(p,why))}${d&&d.by?' · ✓ '+E(d.by):''}</small></span></label><span class="chip ${w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'}">${E(WHO[w])}</span><span class="due ${late?'late':''}">${d?'':late?'Atrasado':wb&&day0(due)<day0(NOW())?'Esperando':dueTxt(due)}</span>${sid==='vo'&&p.vo_script?voBox(p):''}${p.k==='c'&&(sid==='design'||sid==='fotos'||sid==='cap')?carBox(p,sid,d):''}</li>`}).join('')}</ol></details>
    ${st==='pub'&&p.k!=='h'?`<div class="res">${RES.map(([f,l])=>`<label>${l}<input class="inp" type="number" min="0" inputmode="numeric" data-pf="${p.id}" data-f="${f}" value="${s[f]??''}"></label>`).join('')}<label class="cb"><input type="checkbox" data-pf="${p.id}" data-f="collab" ${s.collab?'checked':''}>Fue collab</label></div>`:''}
    ${s.by?`<p class="sub" style="margin-top:8px">Último cambio: ${E(s.by)}</p>`:''}</section>`}).join('')}).join('')}`;
   if(focusPost){const f=document.getElementById('post-'+focusPost);if(f)setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'center'}),60);focusPost=null}
