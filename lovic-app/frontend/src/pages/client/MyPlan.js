@@ -1766,7 +1766,66 @@ const SHARE_THEMES = {
   coral: { bg:'linear-gradient(150deg,#FF6B6B 0%,#FF8E53 100%)', fg:'#ffffff', muted:'rgba(255,255,255,.85)', accent:'#ffffff', line:'rgba(255,255,255,.3)', tile:'rgba(255,255,255,.17)', recBg:'rgba(255,255,255,.17)', pill:'rgba(255,255,255,.24)', pillFg:'#ffffff', logo:'white' },
   night: { bg:'linear-gradient(160deg,#241029 0%,#140a16 60%,#1d0f1a 100%)', fg:'#F4EFF2', muted:'#9a8c9a', accent:'#FF8E53', line:'rgba(255,255,255,.1)', tile:'rgba(255,255,255,.06)', recBg:'rgba(255,142,83,.14)', pill:'rgba(255,142,83,.18)', pillFg:'#FF9E6b', logo:'white' },
 };
+
+// Confeti determinista (divs, no SVG, para que html2canvas lo capture bien)
+const BDAY_CONFETTI = (() => {
+  let s = 7;
+  const rnd = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+  const cols = ['#FFD86E', '#FFFFFF', '#FFC0CB', '#FFE9A8', '#C8F7C5'];
+  return Array.from({ length: 42 }, () => {
+    const round = rnd() < 0.5;
+    const d = 3 + Math.round(rnd() * 3);
+    return {
+      left: Math.round(rnd() * 340), top: Math.round(rnd() * 250),
+      w: round ? d : 4 + Math.round(rnd() * 4), h: round ? d : 7 + Math.round(rnd() * 6),
+      round, rot: Math.round(rnd() * 360), bg: cols[Math.floor(rnd() * cols.length)],
+    };
+  });
+})();
+
+const BDAY_FONT = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+const BDAY_PHRASES = ['Y encima entrenaste en tu día 💪', 'Celebrando con sudor 🎉', 'El mejor regalo: constancia 🎁'];
+
+function BirthdayShareCard({ data }) {
+  return (
+    <div style={{ width: 360, height: 640, background: 'linear-gradient(160deg,#FF6B6B 0%,#FF8E53 100%)',
+      color: '#fff', padding: '46px 30px 38px', position: 'relative', overflow: 'hidden',
+      display: 'flex', flexDirection: 'column', fontFamily: BDAY_FONT }}>
+      {BDAY_CONFETTI.map((c, i) => (
+        <div key={i} style={{ position: 'absolute', left: c.left, top: c.top, width: c.w, height: c.h,
+          background: c.bg, opacity: 0.9, borderRadius: c.round ? '50%' : 2, transform: `rotate(${c.rot}deg)` }} />
+      ))}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative' }}>
+        <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: '.18em', opacity: .92 }}>ENTRENO COMPLETADO</span>
+        <span style={{ fontSize: 10.5, fontWeight: 700, fontStyle: 'italic' }}>En tu día 🎂</span>
+      </div>
+      <div style={{ margin: 'auto 0', position: 'relative' }}>
+        <div style={{ fontSize: 38, lineHeight: 1, marginBottom: 8 }}>🎉🎂🎈</div>
+        <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '.1em', color: '#FFE9A8', marginBottom: 5 }}>¡FELIZ CUMPLEAÑOS!</div>
+        <div style={{ fontSize: 36, fontWeight: 800, letterSpacing: '-.02em', lineHeight: 1, marginBottom: 10 }}>{data.firstName || ''}</div>
+        <div style={{ fontSize: 12, fontWeight: 600, opacity: .96, lineHeight: 1.35, marginBottom: 16 }}>
+          {BDAY_PHRASES.map((p, i) => <div key={i} style={{ margin: '3px 0' }}>{p}</div>)}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+          {[[data.exercises, 'Ejercicios'], [data.sets, 'Series'], ['≈' + data.kcal, 'kcal']].map(([v, l], i) => (
+            <div key={i} style={{ background: 'rgba(255,255,255,.18)', borderRadius: 16, padding: '16px 10px' }}>
+              <div style={{ fontSize: 26, fontWeight: 800, lineHeight: 1 }}>{v}</div>
+              <div style={{ fontSize: 9.5, opacity: .85, marginTop: 6 }}>{l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        borderTop: '1px solid rgba(255,255,255,.35)', paddingTop: 14, position: 'relative' }}>
+        <div style={{ fontSize: 14, fontWeight: 800 }}>🔥 <span style={{ color: '#FFE9A8' }}>{data.streak} días</span> de racha</div>
+        <img src="/brand/lovic-logo-white.png" alt="Lovic Athletica" style={{ height: 46, width: 'auto', opacity: .96 }} />
+      </div>
+    </div>
+  );
+}
+
 function LovicShareCard({ data }) {
+  if (data.design === 'birthday') return <BirthdayShareCard data={data} />;
   const T = SHARE_THEMES[data.design] || SHARE_THEMES.dark;
   const recs = Array.isArray(data.records) ? data.records : [];
   // Formato historia completa (9:16): el fondo Lovic llena toda la pantalla,
