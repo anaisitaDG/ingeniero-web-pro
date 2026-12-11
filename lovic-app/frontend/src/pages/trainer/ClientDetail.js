@@ -35,6 +35,9 @@ export default function ClientDetail() {
   const [bioDate, setBioDate]   = useState(new Date().toISOString().slice(0, 10));
   const [bioUploading, setBioUploading] = useState(false);
   const [targets, setTargets]   = useState({ calorie_target: '', protein_target_g: '', carbs_target_g: '', fat_target_g: '' });
+  const [birthDate, setBirthDate] = useState('');
+  const [savingBd, setSavingBd]   = useState(false);
+  const [bdMsg, setBdMsg]         = useState('');
   const [savingTargets, setSavingTargets] = useState(false);
 
   // Comparación de fotos de progreso
@@ -107,6 +110,7 @@ export default function ClientDetail() {
         carbs_target_g:   d.user?.carbs_target_g   || '',
         fat_target_g:     d.user?.fat_target_g      || '',
       });
+      setBirthDate(d.questionnaire?.birth_date ? String(d.questionnaire.birth_date).slice(0, 10) : '');
     } catch (e) {
       setSaveMsg('❌ ' + e.message);
     } finally { setLoading(false); }
@@ -586,6 +590,23 @@ export default function ClientDetail() {
             <button className="btn-primary" onClick={saveTargets} disabled={savingTargets} style={{ width: '100%', justifyContent: 'center', background: 'var(--gold)' }}>
               {savingTargets ? <span className="spinner" /> : 'Guardar metas'}
             </button>
+          </div>
+
+          <div className="card">
+            <p style={{ fontWeight: 700, marginBottom: 4 }}>🎂 Fecha de nacimiento</p>
+            <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 10 }}>Para la tarjeta especial cuando entrena el día de su cumpleaños.</p>
+            <input className="input" type="date" max={new Date().toLocaleDateString('en-CA')}
+              value={birthDate} onChange={e => setBirthDate(e.target.value)} style={{ marginBottom: 10 }} />
+            <button className="btn-primary" disabled={savingBd} style={{ width: '100%', justifyContent: 'center', background: 'var(--gold)' }}
+              onClick={async () => {
+                setSavingBd(true); setBdMsg('');
+                try { await api.trainer.saveBirthDate(id, birthDate || null); setBdMsg('✓ Guardado'); setTimeout(() => setBdMsg(''), 2500); }
+                catch (e) { setBdMsg('No se pudo guardar'); }
+                finally { setSavingBd(false); }
+              }}>
+              {savingBd ? <span className="spinner" /> : 'Guardar cumpleaños'}
+            </button>
+            {bdMsg && <p style={{ textAlign: 'center', color: '#2D9B5A', fontWeight: 700, fontSize: 13, marginTop: 8 }}>{bdMsg}</p>}
           </div>
 
           {q && (

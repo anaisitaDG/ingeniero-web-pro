@@ -1139,6 +1139,19 @@ router.get('/clients/:id/eats-summary', async (req, res) => {
   } catch (e) { res.serverError(e); }
 });
 
+// PUT /trainer/clients/:id/birth-date — fecha de nacimiento (para la tarjeta de cumpleaños)
+router.put('/clients/:id/birth-date', async (req, res) => {
+  try {
+    const bd = req.body.birth_date;
+    if (bd && !/^\d{4}-\d{2}-\d{2}$/.test(bd)) return res.status(400).json({ error: 'Fecha inválida (usa AAAA-MM-DD)' });
+    await db.query(
+      `INSERT INTO questionnaire_data (user_id, birth_date) VALUES (?, ?)
+       ON DUPLICATE KEY UPDATE birth_date=VALUES(birth_date)`,
+      [req.params.id, bd || null]);
+    res.json({ ok: true });
+  } catch (e) { res.serverError(e); }
+});
+
 // GET/PUT /trainer/clients/:id/notes — notas privadas del entrenador
 router.get('/clients/:id/notes', async (req, res) => {
   try {

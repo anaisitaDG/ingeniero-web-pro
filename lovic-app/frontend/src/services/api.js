@@ -191,6 +191,7 @@ export const api = {
     getNutritionInsights:(id) => request(`/trainer/clients/${id}/nutrition-insights`),
     getNotes:      (id) => request(`/trainer/clients/${id}/notes`),
     saveNotes:     (id, notes) => request(`/trainer/clients/${id}/notes`, { method: 'PUT', body: JSON.stringify({ notes }) }),
+    saveBirthDate: (id, birth_date) => request(`/trainer/clients/${id}/birth-date`, { method: 'PUT', body: JSON.stringify({ birth_date }) }),
     deleteClient:  (id)         => request(`/trainer/clients/${id}`, { method: 'DELETE' }),
     weeklySummary: ()           => request('/trainer/weekly-summary', { method: 'POST' }),
     getMealPlan:   (id)         => request(`/trainer/clients/${id}/meal-plan`),

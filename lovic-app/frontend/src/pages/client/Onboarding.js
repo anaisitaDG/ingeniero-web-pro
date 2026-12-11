@@ -30,7 +30,7 @@ export default function Onboarding() {
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
-    age: '', height_cm: '', weight_kg: '', city: '', phone: '',
+    age: '', birth_date: '', height_cm: '', weight_kg: '', city: '', phone: '',
     main_goal: [], goal_timeframe: '',
     trained_before: null, training_days_week: '', training_detail: '',
     has_injury: null, injury_detail: '',
@@ -52,7 +52,7 @@ export default function Onboarding() {
   }
 
   function canNext() {
-    if (step === 0) return form.age && form.height_cm && form.weight_kg;
+    if (step === 0) return form.birth_date && form.height_cm && form.weight_kg;
     if (step === 1) return form.main_goal.length > 0 && form.goal_timeframe;
     if (step === 2) return form.trained_before !== null && form.training_days_week;
     if (step === 3) return form.has_injury !== null && form.takes_medication !== null && form.energy_level;
@@ -62,8 +62,13 @@ export default function Onboarding() {
   async function handleFinish() {
     setSaving(true);
     try {
+      // La edad se calcula de la fecha de nacimiento (ya no se pregunta aparte)
+      const age = form.birth_date
+        ? Math.floor((Date.now() - new Date(`${form.birth_date}T00:00:00`).getTime()) / (365.25 * 86400000))
+        : form.age;
       await api.questionnaire.save({
         ...form,
+        age,
         fitness_goal: form.main_goal.includes('fat_loss') ? 'fat_loss'
                     : form.main_goal.includes('muscle_gain') ? 'muscle_gain'
                     : 'maintenance',
@@ -133,8 +138,9 @@ function Step0({ form, set, user }) {
       <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 4 }}>Hola, {user?.name?.split(' ')[0]} 👋</h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, marginBottom: 24 }}>Cuéntanos un poco sobre ti para que Lorena pueda diseñar tu plan ideal.</p>
 
-      <Label>Edad</Label>
-      <input className="input" type="number" placeholder="Ej: 28" value={form.age} onChange={e => set('age', e.target.value)} />
+      <Label>Fecha de nacimiento</Label>
+      <input className="input" type="date" max={new Date().toLocaleDateString('en-CA')}
+        value={form.birth_date} onChange={e => set('birth_date', e.target.value)} />
 
       <Label>Altura (cm)</Label>
       <input className="input" type="number" placeholder="Ej: 165" value={form.height_cm} onChange={e => set('height_cm', e.target.value)} />
