@@ -60,6 +60,7 @@ function build(plan, S) {
     const v = S.tareas[`st_${p.id}_${sid}`];
     if (v && v.v) return true;
     if (v && v.v !== undefined && sid !== 'grab') return false;
+    if (sid === 'cap' && p.k === 'c' && p.capok) return true;
     if (sid === 'grab' && p.filmed) return true;
     if (sid === 'grab' && p.rid) {
       const keys = Object.keys(S.checks).filter(k => k.startsWith(p.rid + '-'));

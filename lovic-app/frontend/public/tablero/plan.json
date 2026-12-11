@@ -40,7 +40,8 @@
    "k": "c",
    "t": "Foto 1: la que ven. Lo que no ven…",
    "rid": null,
-   "vo": false
+   "vo": false,
+   "capok": true
   },
   {
    "id": "p20261212rsentadilla",
@@ -114,7 +115,8 @@
    "k": "c",
    "t": "Lo que desearía haber sabido al empezar a entrenar glúteo",
    "rid": null,
-   "vo": false
+   "vo": false,
+   "capok": true
   },
   {
    "id": "p20261216rloquenoves",
@@ -142,7 +144,8 @@
    "k": "c",
    "t": "Cupos fundadores",
    "rid": null,
-   "vo": false
+   "vo": false,
+   "capok": true
   },
   {
    "id": "p20261217hhistoriasa",
@@ -169,7 +172,8 @@
    "k": "c",
    "t": "¿El cardio en ayunas quema más grasa?",
    "rid": null,
-   "vo": false
+   "vo": false,
+   "capok": true
   },
   {
    "id": "p20261220rpovlafotod",
@@ -234,7 +238,8 @@
    "k": "c",
    "t": "Arranque VIP",
    "rid": null,
-   "vo": false
+   "vo": false,
+   "capok": true
   },
   {
    "id": "p20261223rnavidadsin",
@@ -270,7 +275,8 @@
    "k": "c",
    "t": "Tu plan para enero",
    "rid": null,
-   "vo": false
+   "vo": false,
+   "capok": true
   },
   {
    "id": "p20261228hhistoriasp",
@@ -297,7 +303,8 @@
    "k": "c",
    "t": "Así fue mi competencia (si llegan las fotos)",
    "rid": null,
-   "vo": false
+   "vo": false,
+   "capok": true
   }
  ],
  "steps": {
