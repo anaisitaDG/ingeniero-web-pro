@@ -1886,6 +1886,8 @@ function LovicShareCard({ data }) {
 function CelebrationModal({ dayId, dayName, kcal, streak, completedDate, completedDays, onClose }) {
   const shareRef = useRef(null);
   const [share, setShare] = useState(null); // datos de la tarjeta de marca (3 diseños)
+  const [preview, setPreview] = useState(null); // vista previa de diseño (debug)
+  let debug = false; try { debug = localStorage.getItem('lovic_debug') === '1'; } catch (_) {}
   // Fecha de referencia = la del entrenamiento completado (no la de hoy). Así, si
   // registras el sábado un día domingo, la tarjeta muestra el sábado correctamente.
   const refDate = completedDate ? new Date(`${completedDate}T00:00:00`) : new Date();
@@ -1959,7 +1961,7 @@ function CelebrationModal({ dayId, dayName, kcal, streak, completedDate, complet
           borderRadius: 24,
           padding: '28px 24px',
         }}>
-          {share ? <LovicShareCard data={{ ...share, kcal: (kcal && kcal > 0) ? Math.round(kcal) : share.kcal }} /> : <>
+          {share ? <LovicShareCard data={{ ...share, kcal: (kcal && kcal > 0) ? Math.round(kcal) : share.kcal, design: preview || share.design }} /> : <>
           {/* Trofeo y título */}
           <div style={{ textAlign: 'center', marginBottom: 20 }}>
             <div style={{ fontSize: 60, lineHeight: 1, marginBottom: 10 }}>{milestone ? '🏅' : '🏆'}</div>
@@ -2025,6 +2027,17 @@ function CelebrationModal({ dayId, dayName, kcal, streak, completedDate, complet
           </div>
           </>}
         </div>
+
+        {debug && share && (
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
+            {['birthday', 'coral', 'dark', 'night'].map(d => (
+              <button key={d} onClick={() => setPreview(preview === d ? null : d)} style={{
+                padding: '7px 12px', borderRadius: 10, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 700,
+                background: (preview || share.design) === d ? '#FF6B4A' : 'rgba(255,255,255,0.12)', color: '#fff',
+              }}>{d === 'birthday' ? '🎂 Cumple' : d}</button>
+            ))}
+          </div>
+        )}
 
         <button onClick={handleShare} style={{
           background: '#FF6B4A', color: '#fff', border: 'none', borderRadius: 16,

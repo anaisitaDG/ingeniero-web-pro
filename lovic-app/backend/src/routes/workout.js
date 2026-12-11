@@ -478,15 +478,14 @@ router.get('/share/:dayId', async (req, res) => {
     else if (streak >= 7) phrase = `${streak} días imparable.`;
     else phrase = pick(SHARE_PHRASES);
 
-    // ¿Hoy es el cumpleaños de la clienta? (mismo mes y día que su fecha de nacimiento)
+    // ¿Hoy es el cumpleaños de la clienta? Se compara mes+día contra "hoy en Colombia"
+    // en la propia BD, para evitar cualquier problema de zona horaria. ?test=bday lo fuerza.
     const [[u]] = await db.query('SELECT name, COALESCE(share_card_count,0) AS n FROM users WHERE id=?', [uid]);
-    const [[qd]] = await db.query('SELECT birth_date FROM questionnaire_data WHERE user_id=?', [uid]);
-    let isBirthday = false;
-    if (qd?.birth_date) {
-      const bd = new Date(qd.birth_date);                      // DATE guardado (UTC medianoche)
-      const todayCol = new Date(Date.now() - 5 * 3600 * 1000); // hoy en Colombia
-      isBirthday = bd.getUTCMonth() === todayCol.getUTCMonth() && bd.getUTCDate() === todayCol.getUTCDate();
-    }
+    const [[bdRow]] = await db.query(
+      `SELECT MONTH(birth_date)=MONTH(DATE_SUB(UTC_TIMESTAMP(), INTERVAL 5 HOUR))
+          AND DAY(birth_date)  =DAY(DATE_SUB(UTC_TIMESTAMP(), INTERVAL 5 HOUR)) AS isbday
+       FROM questionnaire_data WHERE user_id=? AND birth_date IS NOT NULL`, [uid]);
+    const isBirthday = req.query.test === 'bday' || !!(bdRow && Number(bdRow.isbday) === 1);
 
     // Diseño: cumpleaños manda; si no, rota en cada compartir
     let design;
