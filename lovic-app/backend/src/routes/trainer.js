@@ -1144,11 +1144,20 @@ router.put('/clients/:id/birth-date', async (req, res) => {
   try {
     const bd = req.body.birth_date;
     if (bd && !/^\d{4}-\d{2}-\d{2}$/.test(bd)) return res.status(400).json({ error: 'Fecha inválida (usa AAAA-MM-DD)' });
+    // Al guardar el cumpleaños, recalcular la edad exacta (se muestra en el perfil)
+    let age = null;
+    if (bd) {
+      const d = new Date(`${bd}T00:00:00Z`);
+      const now = new Date(Date.now() - 5 * 3600 * 1000); // hoy en Colombia
+      age = now.getUTCFullYear() - d.getUTCFullYear();
+      const m = now.getUTCMonth() - d.getUTCMonth();
+      if (m < 0 || (m === 0 && now.getUTCDate() < d.getUTCDate())) age--;
+    }
     await db.query(
-      `INSERT INTO questionnaire_data (user_id, birth_date) VALUES (?, ?)
-       ON DUPLICATE KEY UPDATE birth_date=VALUES(birth_date)`,
-      [req.params.id, bd || null]);
-    res.json({ ok: true });
+      `INSERT INTO questionnaire_data (user_id, birth_date, age) VALUES (?, ?, ?)
+       ON DUPLICATE KEY UPDATE birth_date=VALUES(birth_date), age=VALUES(age)`,
+      [req.params.id, bd || null, age]);
+    res.json({ ok: true, age });
   } catch (e) { res.serverError(e); }
 });
 

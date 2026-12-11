@@ -63,9 +63,14 @@ export default function Onboarding() {
     setSaving(true);
     try {
       // La edad se calcula de la fecha de nacimiento (ya no se pregunta aparte)
-      const age = form.birth_date
-        ? Math.floor((Date.now() - new Date(`${form.birth_date}T00:00:00`).getTime()) / (365.25 * 86400000))
-        : form.age;
+      let age = form.age;
+      if (form.birth_date) {
+        const d = new Date(`${form.birth_date}T00:00:00`);
+        const now = new Date();
+        age = now.getFullYear() - d.getFullYear();
+        const m = now.getMonth() - d.getMonth();
+        if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
+      }
       await api.questionnaire.save({
         ...form,
         age,

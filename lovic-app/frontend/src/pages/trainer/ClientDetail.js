@@ -600,7 +600,7 @@ export default function ClientDetail() {
             <button className="btn-primary" disabled={savingBd} style={{ width: '100%', justifyContent: 'center', background: 'var(--gold)' }}
               onClick={async () => {
                 setSavingBd(true); setBdMsg('');
-                try { await api.trainer.saveBirthDate(id, birthDate || null); setBdMsg('✓ Guardado'); setTimeout(() => setBdMsg(''), 2500); }
+                try { await api.trainer.saveBirthDate(id, birthDate || null); await load(); setBdMsg('✓ Guardado · edad actualizada'); setTimeout(() => setBdMsg(''), 2500); }
                 catch (e) { setBdMsg('No se pudo guardar'); }
                 finally { setSavingBd(false); }
               }}>
