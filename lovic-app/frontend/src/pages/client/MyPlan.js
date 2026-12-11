@@ -1887,7 +1887,8 @@ function CelebrationModal({ dayId, dayName, kcal, streak, completedDate, complet
   const shareRef = useRef(null);
   const [share, setShare] = useState(null); // datos de la tarjeta de marca (3 diseños)
   const [preview, setPreview] = useState(null); // vista previa de diseño (debug)
-  let debug = false; try { debug = localStorage.getItem('lovic_debug') === '1'; } catch (_) {}
+  let debug = false;
+  try { debug = localStorage.getItem('lovic_debug') === '1' || (typeof window !== 'undefined' && window.location.hash.toLowerCase().includes('lovicdebug')); } catch (_) {}
   // Fecha de referencia = la del entrenamiento completado (no la de hoy). Así, si
   // registras el sábado un día domingo, la tarjeta muestra el sábado correctamente.
   const refDate = completedDate ? new Date(`${completedDate}T00:00:00`) : new Date();
