@@ -121,6 +121,7 @@ p{margin:0}
 
 
 
+
 /* ===== Lovic Marketing · diseño 2 (sigue el modo del celular) ===== */
 [hidden]{display:none!important}
 :root{color-scheme:light dark;
@@ -441,6 +442,14 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
 .leg .k-r{background:var(--co2)}.leg .k-c{background:var(--ok2)}.leg .k-h{background:var(--ia2)}
 .autost .evs{margin-top:6px}
 @media(max-width:560px){.cd2{min-height:64px;padding:3px}.cp span{display:none}.cp{font-size:9.5px;padding:2px 3px}.cs{font-size:9px}}
+
+.carbox{grid-column:1/-1;margin:8px 0 4px 34px;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg2)}
+.carbox summary{cursor:pointer;font-weight:700;font-size:14px}
+.carl{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.carl li{display:flex;flex-direction:column;border-left:3px solid var(--ok);padding:2px 0 2px 10px}
+.carl li b{font-size:13.5px}.carl li span{font-size:13px;color:var(--mu)}
+.carnote{margin-top:8px;font-size:13px}.capt{margin:8px 0;font-size:14px;line-height:1.5}
+@media(max-width:560px){.carbox{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1281,7 +1290,7 @@ const dd=d=>{const w=['dom','lun','mar','mié','jue','vie','sáb'][new Date(Date
 document.getElementById('carr').innerHTML=C.filter(c=>c.d).sort((a,b)=>a.d-b.d).map((c,ci)=>`<article class="take" style="margin-top:14px"><header><b>${dd(c.d)} · ${esc(c.t)}</b><label class="tick" for="car-${ci}"><input type="checkbox" id="car-${ci}">Diseñado y programado</label></header><p class="small" style="margin-top:4px">${esc(c.tipo)} · ${c.slides.length} láminas · desliza</p><div class="stories" tabindex="0" aria-label="Láminas">${c.slides.map((s,i)=>`<div class="st" style="aspect-ratio:4/5;background:${i===0?'var(--coral)':'var(--tealbg)'};color:${i===0?'#2a0f0a':'var(--ink)'}"><em>${i+1}/${c.slides.length}</em><b style="font-size:16px">${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div><div class="copy"><div class="box" id="ccap-${ci}">${esc(c.cap)}</div><button class="btn" type="button" data-copy="ccap-${ci}">Copiar caption</button></div>${c.nota?`<p class="small">⚠️ ${esc(c.nota)}</p>`:''}</article>`).join('');
 document.getElementById('vent').innerHTML=H.sort((a,b)=>a.d-b.d).map((x,xi)=>`<article class="take" style="margin-top:14px"><header><b>${dd(x.d)} · ${esc(x.t)}<span class="owner" style="display:block;font-family:Inter;font-weight:500">👤 Las sube: <b>Lorena</b> · Textos: <b>anaísIA</b> ✓</span></b><label class="tick" for="ven-${xi}"><input type="checkbox" id="ven-${xi}">Subida</label></header><ol>${x.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ol></article>`).join('');
 
-window.SW_DATA=SW;
+window.SW_DATA=SW;window.C_DATA=C;
 document.getElementById('semana').innerHTML=SW.map((d,di)=>`<div class="day" id="swday${di}"><h3>${esc(d[0])} <small>${esc(d[1])} · ${d[2].length} historias</small></h3><p class="owner">👤 Las sube: <b>Lorena</b>, con fotos y videos de su día · Textos y stickers: <b>anaísIA</b> ✓ listos</p><div class="phones">${d[2].map((x,i)=>{const n=d[2].length;let st='';const k=x.stk[0];if(k==='poll')st=`<div class="stk" style="top:40%">${esc(x.stk[1])}<div class="o"><b>${esc(x.stk[2])}</b><b>${esc(x.stk[3])}</b></div></div>`;else if(k==='q')st=`<div class="stk q" style="top:55%"><div>${esc(x.stk[1])}</div><p>Escribe algo…</p></div>`;else if(k==='ans')st=`<div class="stk q" style="top:14%;left:30px;right:30px"><div style="font-size:11px">${esc(x.stk[1])}</div></div>`;else if(k==='link')st=`<div class="stk link" style="top:58%">${esc(x.stk[1])}</div>`;else if(k==='reel')st=`<div class="reelc">▶️</div>`;const pos={top:'top:52px',mid:'top:44%',bot:'bottom:62px'}[x.pos||'top'];const tx=x.t?`<div class="txt" style="${pos}">${x.t.split('|').map(l=>`<span>${esc(l)}</span>`).join('<br>')}</div>`:'';const id='sw'+di+'-'+i;return `<div class="pcol"><div class="ph" style="background:${x.bg}"><div class="bars">${Array.from({length:n},(_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="who"><span></span>lorenafitmodel_8 · ${esc(x.h)}</div>${x.e?`<div class="pic">${x.e}</div>`:''}${tx}${st}<div class="fake">📷 ${esc(x.f)}</div></div><p class="pcap"><b>${i+1} · ${esc(x.h)}.</b> ${esc(x.c)}</p>${x.how?`<details class="how"><summary>Cómo hacerla, paso a paso</summary><ol>${x.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol></details>`:''}<label for="${id}"><input type="checkbox" id="${id}">Subida</label></div>`}).join('')}</div></div>`).join('');
 document.getElementById('piez').innerHTML=P.map((p,pi)=>`<article class="take" style="margin-top:14px"><header><b>${esc(p.t)}</b><label class="tick" for="pz-${pi}"><input type="checkbox" id="pz-${pi}">Listo</label></header><div class="copy"><div class="box" id="ptx-${pi}">${esc(p.txt)}</div><button class="btn" type="button" data-copy="ptx-${pi}">Copiar</button></div>${p.nota?`<p class="small">${esc(p.nota)}</p>`:''}</article>`).join('');
 
@@ -1347,7 +1356,7 @@ const stepsOf=p=>STEPS[p.k].filter(x=>x[0]!=='vo'||p.vo);
 // Vencida: ya pasó su día y no salió. Sus pasos dejan de aparecer hasta que se mueva o se descarte.
 const isLapsed=p=>p.d<ymd(NOW())&&!stepDone(p,'pub');
 // Qué necesita cada paso antes de poder hacerse
-const DEP={r:{send:['grab','vo'],edit:['send'],ok:['edit','cap'],prog:['ok'],pub:['prog'],share:['pub'],resp:['pub'],nums:['pub']},c:{ok:['design','cap'],prog:['ok'],pub:['prog'],share:['pub'],resp:['pub'],nums:['pub']},h:{pub:['txt']}};
+const DEP={r:{send:['grab','vo'],edit:['send'],ok:['edit','cap'],prog:['ok'],pub:['prog'],share:['pub'],resp:['pub'],nums:['pub']},c:{design:['fotos'],ok:['design','cap'],prog:['ok'],pub:['prog'],share:['pub'],resp:['pub'],nums:['pub']},h:{pub:['txt']}};
 const lc=t=>String(t).charAt(0).toLowerCase()+String(t).slice(1);
 const stepDef=(p,sid)=>stepsOf(p).find(x=>x[0]===sid);
 function blockedBy(p,sid){return (DEP[p.k][sid]||[]).map(d=>stepDef(p,d)).filter(Boolean).filter(d=>!stepDone(p,d[0]))}
@@ -1741,12 +1750,18 @@ function renderCont(){
   ${Object.keys(byW).sort().map(k=>{const m=wdate(k),a=m<day0(NOW())?day0(NOW()):m;return `<div class="sechead"><h2>${k===wkey(NOW())?'Esta semana':'Semana'} · ${a.getDate()} al ${addD(m,6).getDate()} ${MN[addD(m,6).getMonth()]}</h2></div>`+byW[k].map(p=>{const st=postSt(p);const s=S.posts[p.id]||{};const d=P(p.d);return `<section class="c post ${p.d===td?'is-today':''} ${focusPost===p.id?'focus':''}" id="post-${p.id}"><div class="ph2"><span class="dd"><b>${d.getDate()}</b>${DW[d.getDay()]}</span><div style="flex:1"><span class="chip ${p.k==='r'?'ch-co':p.k==='c'?'ch-ok':'ch-ia'}">${KN[p.k]}</span><div class="t">${E(p.t)}</div></div></div>
    ${p.k!=='h'?`<div class="when2"><label>Sale el <input class="inp" type="date" data-pd="${p.id}" value="${p.d}"></label><label>a las <input class="inp" type="time" data-pt="${p.id}" value="${p.time}"></label>${p.moved?'<span class="chip ch-am">Cambiado</span>':''}</div>`:''}
    ${(()=>{const ss=stepsOf(p);const dn=ss.filter(x=>stepDone(p,x[0])).length;const nx2=ss.find(x=>!stepDone(p,x[0])&&!(x[0]==='nums'&&!stepDone(p,'pub')));const soon=(P(p.d)-day0(NOW()))/864e5<=3;return `<details class="pdet" ${soon||focusPost===p.id?'open':''}><summary><span class="pbar" style="margin:0"><i style="width:${dn/ss.length*100}%"></i></span><span>${dn} de ${ss.length} pasos${nx2?` · Sigue: <b>${E(nx2[1])}</b> (${E(WHO[nx2[2]])})`:' · ✓ Todo listo'}</span></summary>`})()}
-   <ol class="psteps">${stepsOf(p).map(([sid,t,w,off,why])=>{const d=stepDone(p,sid);const due=stepDue(p,off);const late=!d&&day0(due)<day0(NOW())&&!(sid==='nums'&&!stepDone(p,'pub'));return `<li class="${d?'y':''}"><label><input type="checkbox" data-step="${p.id}|${sid}" ${d?'checked':''}><span><b>${E(lab(p,t))}</b><small>${(()=>{if(d)return '';const bb=blockedBy(p,sid).filter(x=>x[2]!==w);return bb.length?'⏳ Espera a '+[...new Set(bb.map(x=>x[2]==='IA'?'anaísIA':WHO[x[2]]))].join(' y ')+' · ':''})()}${E(lab(p,why))}${d&&d.by?' · ✓ '+E(d.by):''}</small></span></label><span class="chip ${w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'}">${E(WHO[w])}</span><span class="due ${late?'late':''}">${d?'':late?'Atrasado':dueTxt(due)}</span>${sid==='vo'&&p.vo_script?voBox(p):''}</li>`}).join('')}</ol></details>
+   <ol class="psteps">${stepsOf(p).map(([sid,t,w,off,why])=>{const d=stepDone(p,sid);const due=stepDue(p,off);const late=!d&&day0(due)<day0(NOW())&&!(sid==='nums'&&!stepDone(p,'pub'));return `<li class="${d?'y':''}"><label><input type="checkbox" data-step="${p.id}|${sid}" ${d?'checked':''}><span><b>${E(lab(p,t))}</b><small>${(()=>{if(d)return '';const bb=blockedBy(p,sid).filter(x=>x[2]!==w);return bb.length?'⏳ Espera a '+[...new Set(bb.map(x=>x[2]==='IA'?'anaísIA':WHO[x[2]]))].join(' y ')+' · ':''})()}${E(lab(p,why))}${d&&d.by?' · ✓ '+E(d.by):''}</small></span></label><span class="chip ${w==='L'?'ch-co':w==='A'?'ch-am':w==='LA'?'ch-ok':'ch-ia'}">${E(WHO[w])}</span><span class="due ${late?'late':''}">${d?'':late?'Atrasado':dueTxt(due)}</span>${sid==='vo'&&p.vo_script?voBox(p):''}${p.k==='c'&&(sid==='design'||sid==='fotos'||sid==='cap')?carBox(p,sid,d):''}</li>`}).join('')}</ol></details>
    ${st==='pub'&&p.k!=='h'?`<div class="res">${RES.map(([f,l])=>`<label>${l}<input class="inp" type="number" min="0" inputmode="numeric" data-pf="${p.id}" data-f="${f}" value="${s[f]??''}"></label>`).join('')}<label class="cb"><input type="checkbox" data-pf="${p.id}" data-f="collab" ${s.collab?'checked':''}>Fue collab</label></div>`:''}
    ${s.by?`<p class="sub" style="margin-top:8px">Último cambio: ${E(s.by)}</p>`:''}</section>`}).join('')}).join('')}`;
   if(focusPost){const f=document.getElementById('post-'+focusPost);if(f)setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'center'}),60);focusPost=null}
 }
 
+// Contenido de cada carrusel (viene de la guía): láminas, fotos y caption
+function carOf(p){const day=+p.id.slice(7,9);return (window.C_DATA||[]).find(c=>c.d===day)||null}
+function carBox(p,sid,done){const c=carOf(p);if(!c)return `<div class="carbox"><p class="sub">anaísIA todavía no ha cargado el contenido de este carrusel.</p></div>`;
+  if(sid==='fotos'){const nf=c.slides.filter(x=>!x[1].startsWith('"')).length;return `<details class="carbox" ${done?'':'open'}><summary>📸 Las ${nf} fotos que hay que mandar</summary><ol class="carl">${c.slides.map((x,i)=>`<li><b>Lámina ${i+1}</b><span>${x[1].startsWith('"')?'Solo texto · no necesita foto':E(x[1])}</span></li>`).join('')}</ol><p class="sub">Si una lámina es solo texto, no necesita foto. Mándalas en buena calidad (como documento en WhatsApp, no como foto, para que no se dañen).</p></details>`}
+  if(sid==='design')return `<details class="carbox" ${done?'':'open'}><summary>🖼️ Qué va en cada lámina · ${c.slides.length} láminas de 1080×1350</summary><ol class="carl">${c.slides.map((x,i)=>`<li><b>${i+1}. ${E(x[0])}</b><span>${E(x[1])}</span></li>`).join('')}</ol>${c.nota?`<p class="carnote">⚠️ ${E(c.nota)}</p>`:''}</details>`;
+  return `<details class="carbox"><summary>✍️ Ver el caption</summary><p class="capt">${E(c.cap).replace(/\n/g,'<br>')}</p><button type="button" class="btn3" data-copytxt="${E(c.cap)}">Copiar el caption</button></details>`}
 function voBox(p){const txt=p.vo_script.map(x=>x.say).join('\n\n');return `<details class="vo" ${openVo===p.id?'open':''}><summary>🎙️ Qué decir en la voz en off · lo graba <b>Lorena</b></summary>
  <ul class="votips"><li>📍 En un lugar callado: un cuarto con cortinas, el clóset o el carro sirven</li><li>📱 Nota de voz del celular, a un palmo de la boca</li><li>🗣️ Lee cada frase despacio y deja <b>2 segundos de silencio</b> entre una y otra</li><li>🔁 Si te equivocas, repite la frase completa y sigue: anaísIA corta los errores</li><li>📤 Al terminar, mándasela a Anaís</li></ul>
  <ol class="voscript">${p.vo_script.map(x=>`<li><span>${E(x.when)}</span><b>“${E(x.say)}”</b></li>`).join('')}</ol>

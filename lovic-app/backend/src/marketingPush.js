@@ -49,7 +49,7 @@ async function people() {
 
 // Qué necesita cada paso antes (igual que en la página)
 const DEP = { r: { send: ['grab', 'vo'], edit: ['send'], ok: ['edit', 'cap'], prog: ['ok'], pub: ['prog'], share: ['pub'], resp: ['pub'], nums: ['pub'] },
-              c: { ok: ['design', 'cap'], prog: ['ok'], pub: ['prog'], share: ['pub'], resp: ['pub'], nums: ['pub'] }, h: { pub: ['txt'] } };
+              c: { design: ['fotos'], ok: ['design', 'cap'], prog: ['ok'], pub: ['prog'], share: ['pub'], resp: ['pub'], nums: ['pub'] }, h: { pub: ['txt'] } };
 
 function build(plan, S) {
   const posts = plan.posts.filter(p => !(S.posts[p.id] && S.posts[p.id].skip)).map(p => {

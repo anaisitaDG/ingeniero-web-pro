@@ -382,18 +382,25 @@
   ],
   "c": [
    [
+    "fotos",
+    "Mandar las fotos que pide el carrusel",
+    "L",
+    -3,
+    "Por WhatsApp a Anaís · la lista de fotos está en «Diseñar las láminas»"
+   ],
+   [
     "design",
     "Diseñar las láminas",
     "IA",
     -2,
-    "Listas para subir"
+    "Texto y foto de cada lámina, abajo"
    ],
    [
     "cap",
     "Caption",
     "IA",
     -1,
-    "Texto listo para copiar"
+    "Texto listo, abajo, con botón para copiar"
    ],
    [
     "ok",
