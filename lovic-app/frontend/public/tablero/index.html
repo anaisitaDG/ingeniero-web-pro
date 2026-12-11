@@ -1804,10 +1804,20 @@ function tab(id,opt){if(!TABS.includes(id))id='hoy';document.querySelectorAll('.
 function autoHTML(date){const A=autoStories(date);if(!A.length)return '';return `<div class="lab" style="margin-top:10px">🔁 Por la publicación de este día · se mueven solas si cambia la fecha</div><ol class="evs">${A.map(x=>`<li class="${asDone(x)?'y':''}"><label><input type="checkbox" data-as="${x.key}" ${asDone(x)?'checked':''}><span><em>${E(x.h)} · ${E(KN[x.p.k])}</em><b>${E(x.f)}</b>${x.txt?`<span class="q">Texto: “${E(x.txt)}”</span>`:''}<small>${E(x.how)}</small></span></label></li>`).join('')}</ol>`}
 function decorateStories(){const td=ymd(NOW());SWD.forEach(d=>{const el=document.getElementById('swday'+d.di);if(!el)return;
   d.items.forEach((x,i)=>{if(x.stk&&x.stk[0]==='reel'){const b=document.getElementById('sw'+d.di+'-'+i);const col=b&&b.closest('.pcol');if(col)col.style.display='none'}});
-  let au=el.querySelector('.autost');if(!au){au=document.createElement('div');au.className='autost';el.appendChild(au)}au.innerHTML=autoHTML(d.date);const h3=el.querySelector('h3');
+  const au=el.querySelector('.autost');if(au)au.remove();const h3=el.querySelector('h3');
+  // las historias de la publicación entran a la misma fila de celulares, en orden de hora, y se renumeran
+  const row=el.querySelector('.phones');if(row){row.querySelectorAll('.autoc').forEach(x=>x.remove());
+   const RK={'Mañana':9,'Medio día':12,'Mediodía':12,'Tarde':16,'Noche':20};
+   const cols=[];d.items.forEach((x,i)=>{if(x.stk&&x.stk[0]==='reel')return;const b=document.getElementById('sw'+d.di+'-'+i);const col=b&&b.closest('.pcol');if(col)cols.push({col,h:x.h,rk:RK[x.h]??(parseInt(x.h)||14)})});
+   autoStories(d.date).forEach((x,j)=>{const c=document.createElement('div');c.className='pcol autoc';const teaser=x.key.endsWith('_0');
+    c.innerHTML=`<div class="ph" style="background:${teaser?'linear-gradient(160deg,#ff6b57,#7a2a20)':'linear-gradient(160deg,#1f1817,#4a2d27)'}"><div class="bars"></div><div class="who"><span></span>lorenafitmodel_8 · ${E(teaser?x.h:hhmm(x.p))}</div><div class="pic">${teaser?'👀':'📲'}</div><div class="txt" style="top:52px"><span>${E(x.txt)}</span></div><div class="fake">📷 ${E(x.f)}</div></div><p class="pcap"><b></b> ${teaser?'Adelanto: que la gente sepa que hoy sale algo.':'Compartirla apenas salga: le da el primer empujón.'} <small>Se mueve sola si cambia la fecha de la publicación.</small></p><label><input type="checkbox" data-as="${x.key}" ${asDone(x)?'checked':''}>Subida</label>`;
+    cols.push({col:c,h:teaser?x.h:'Apenas salga, '+hhmm(x.p),rk:teaser?x.p.hour-3+.5:x.p.hour+x.p.min/60+.01,auto:1})});
+   cols.sort((a,b)=>a.rk-b.rk);const n=cols.length;
+   cols.forEach((o,k)=>{row.appendChild(o.col);const bb=o.col.querySelector('.pcap b');if(bb)bb.textContent=`${k+1} · ${o.h}.`;const bars=o.col.querySelector('.bars');if(bars)bars.innerHTML=Array.from({length:n},(_,j)=>`<i class="${j<=k?'on':''}"></i>`).join('')});
+   const sm=h3.querySelector('small');if(sm)sm.textContent=sm.textContent.replace(/\d+ historias/,n+' historias')}
   el.classList.toggle('past',d.date<td);el.classList.toggle('is-today',d.date===td);
-  let sum=el.querySelector('.pastsum');if(d.date<td){const n=d.items.filter((_,i)=>swChecked(d.di,i)).length;if(!sum){sum=document.createElement('button');sum.type='button';sum.className='pastsum';el.insertBefore(sum,h3.nextSibling)}
-    sum.textContent=`${n===d.items.length?'✓ Todas subidas':n?n+' de '+d.items.length+' subidas':'No se subió ninguna'}${n<d.items.length&&swDay(ymd(addD(P(d.date),1)))?' · las clave pasaron al día siguiente':''} · ${el.classList.contains('open')?'Ocultar ▴':'Ver ▾'}`}
+  let sum=el.querySelector('.pastsum');if(d.date<td){const sc0=swCount(d.date)||{n:0,t:d.items.length};const n=sc0.n,tt=sc0.t;if(!sum){sum=document.createElement('button');sum.type='button';sum.className='pastsum';el.insertBefore(sum,h3.nextSibling)}
+    sum.textContent=`${n>=tt?'✓ Todas subidas':n?n+' de '+tt+' subidas':'No se subió ninguna'}${n<tt&&swDay(ymd(addD(P(d.date),1)))?' · las clave pasaron al día siguiente':''} · ${el.classList.contains('open')?'Ocultar ▴':'Ver ▾'}`}
   else if(sum)sum.remove();
   let tg=h3.querySelector('.todaytag');if(d.date===td&&!tg){tg=document.createElement('span');tg.className='chip ch-co todaytag';tg.textContent='HOY';h3.appendChild(tg)}else if(d.date!==td&&tg)tg.remove()})}
 function renderAll(){rebuild();decorateStories();const wt=document.getElementById('wtwrap');if(wt&&!(wt.contains(document.activeElement)))wt.innerHTML=weekTypeHTML();renderClientes();renderHoy();renderTareas();renderCont();renderNum(false)}
