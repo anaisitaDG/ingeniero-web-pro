@@ -35,41 +35,24 @@
   },
   {
    "id": "p20261211cfoto1laque",
-   "d": "2026-12-11",
+   "d": "2026-12-12",
    "time": "18:00",
    "k": "c",
    "t": "Foto 1: la que ven. Lo que no ven…",
    "rid": null,
    "vo": false,
-   "capok": true
+   "capok": true,
+   "d0": "2026-12-11"
   },
   {
-   "id": "p20261212rsentadilla",
-   "d": "2026-12-12",
+   "id": "p20261214hhistoriasd",
+   "d": "2026-12-14",
    "time": "18:00",
-   "k": "r",
-   "t": "Sentadilla búlgara: ¿pie cerca o lejos?",
-   "rid": "vsentadillablgarase",
-   "vo": true,
-   "vo_script": [
-    {
-     "when": "Gancho · sobre la toma A",
-     "say": "¿La búlgara te llega al cuádriceps y no al glúteo? Mira tu pie."
-    },
-    {
-     "when": "Toma A · pie cerca",
-     "say": "Con el pie cerca y el torso recto, trabajas más cuádriceps."
-    },
-    {
-     "when": "Toma B · pie lejos",
-     "say": "Si alejas el pie e inclinas un poco el torso, lo sientes más en el glúteo."
-    },
-    {
-     "when": "Toma C · el cierre",
-     "say": "Ninguna está mal: depende de lo que quieras trabajar. ¿Tú cuál haces?"
-    }
-   ],
-   "filmed": "Medellín, 3 dic"
+   "k": "h",
+   "t": "Historias de venta: el problema",
+   "rid": null,
+   "vo": false,
+   "hn": 5
   },
   {
    "id": "p20261214rpesomuerto",
@@ -100,16 +83,6 @@
    "filmed": "Medellín, 3 dic"
   },
   {
-   "id": "p20261214hhistoriasd",
-   "d": "2026-12-14",
-   "time": "18:00",
-   "k": "h",
-   "t": "Historias de venta: el problema",
-   "rid": null,
-   "vo": false,
-   "hn": 5
-  },
-  {
    "id": "p20261215cloquedesea",
    "d": "2026-12-15",
    "time": "18:00",
@@ -120,16 +93,6 @@
    "capok": true
   },
   {
-   "id": "p20261216rloquenoves",
-   "d": "2026-12-16",
-   "time": "18:00",
-   "k": "r",
-   "t": "Lo que no ves del posing",
-   "rid": "vloquenovesdelposin",
-   "vo": false,
-   "filmed": "Medellín, 3 dic"
-  },
-  {
    "id": "p20261216hhistoriasu",
    "d": "2026-12-16",
    "time": "18:00",
@@ -138,6 +101,16 @@
    "rid": null,
    "vo": false,
    "hn": 5
+  },
+  {
+   "id": "p20261216rloquenoves",
+   "d": "2026-12-16",
+   "time": "18:00",
+   "k": "r",
+   "t": "Lo que no ves del posing",
+   "rid": "vloquenovesdelposin",
+   "vo": false,
+   "filmed": "Medellín, 3 dic"
   },
   {
    "id": "p20261217ccuposfunda",
@@ -160,13 +133,33 @@
    "hn": 5
   },
   {
-   "id": "p20261218rpreentreno",
+   "id": "p20261212rsentadilla",
    "d": "2026-12-18",
    "time": "18:00",
    "k": "r",
-   "t": "Pre-entreno en 3 minutos",
-   "rid": "vmipreentrenoen3min",
-   "vo": false
+   "t": "Sentadilla búlgara: ¿pie cerca o lejos?",
+   "rid": "vsentadillablgarase",
+   "vo": true,
+   "vo_script": [
+    {
+     "when": "Gancho · sobre la toma A",
+     "say": "¿La búlgara te llega al cuádriceps y no al glúteo? Mira tu pie."
+    },
+    {
+     "when": "Toma A · pie cerca",
+     "say": "Con el pie cerca y el torso recto, trabajas más cuádriceps."
+    },
+    {
+     "when": "Toma B · pie lejos",
+     "say": "Si alejas el pie e inclinas un poco el torso, lo sientes más en el glúteo."
+    },
+    {
+     "when": "Toma C · el cierre",
+     "say": "Ninguna está mal: depende de lo que quieras trabajar. ¿Tú cuál haces?"
+    }
+   ],
+   "filmed": "Medellín, 3 dic",
+   "d0": "2026-12-12"
   },
   {
    "id": "p20261219celcardioen",
@@ -179,6 +172,16 @@
    "capok": true
   },
   {
+   "id": "p20261220hhistoriasl",
+   "d": "2026-12-20",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: la app",
+   "rid": null,
+   "vo": false,
+   "hn": 5
+  },
+  {
    "id": "p20261220rpovlafotod",
    "d": "2026-12-20",
    "time": "18:00",
@@ -189,11 +192,11 @@
    "filmed": "Medellín, 3 dic"
   },
   {
-   "id": "p20261220hhistoriasl",
-   "d": "2026-12-20",
+   "id": "p20261221hhistoriasn",
+   "d": "2026-12-21",
    "time": "18:00",
    "k": "h",
-   "t": "Historias: la app",
+   "t": "Historias: Navidad sin culpa",
    "rid": null,
    "vo": false,
    "hn": 5
@@ -225,16 +228,6 @@
     }
    ],
    "filmed": "Medellín, 3 dic"
-  },
-  {
-   "id": "p20261221hhistoriasn",
-   "d": "2026-12-21",
-   "time": "18:00",
-   "k": "h",
-   "t": "Historias: Navidad sin culpa",
-   "rid": null,
-   "vo": false,
-   "hn": 5
   },
   {
    "id": "p20261222carranquevi",
@@ -312,6 +305,16 @@
    "rid": null,
    "vo": false,
    "capok": true
+  },
+  {
+   "id": "p20261218rpreentreno",
+   "d": "2027-01-02",
+   "time": "18:00",
+   "k": "r",
+   "t": "Pre-entreno en 3 minutos",
+   "rid": "vmipreentrenoen3min",
+   "vo": false,
+   "d0": "2026-12-18"
   }
  ],
  "steps": {
