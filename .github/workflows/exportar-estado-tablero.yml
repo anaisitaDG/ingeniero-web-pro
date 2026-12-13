@@ -1,0 +1,70 @@
+# Exporta el ESTADO del tablero de marketing a un archivo del repo, para que el
+# asistente de marketing (que solo alcanza GitHub, no el servidor) lo pueda leer.
+#
+# Qué hace: 3 veces al día le pide al servidor una copia de SOLO el estado del
+# tablero (sem/posts/tareas/cfg — nunca datos de clientas) con un token, y guarda
+# marketing-export/tablero-estado.json en el repo.
+# Qué NO hace: no toca la app, no corre deploy.sh, no publica nada al público
+# (el archivo NO va en la carpeta tablero/ servida en app.lovicgym.com).
+#
+# Secreto requerido (Settings → Secrets and variables → Actions):
+#   TABLERO_EXPORT_TOKEN   el mismo valor que esté en el .env del servidor.
+
+name: Exportar estado del tablero
+
+on:
+  schedule:
+    # 3x al día en UTC ≈ 6am, 2pm y 10pm hora Colombia
+    - cron: '17 3,11,19 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exportar-estado-tablero
+  cancel-in-progress: false
+
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Traer el repo
+        uses: actions/checkout@v4
+        with:
+          ref: claude/compassionate-knuth-whrodo
+
+      - name: Descargar el estado del tablero
+        env:
+          TOKEN: ${{ secrets.TABLERO_EXPORT_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TOKEN:-}" ]; then echo "Falta el secreto TABLERO_EXPORT_TOKEN"; exit 1; fi
+          mkdir -p marketing-export
+          code=$(curl -sS -o /tmp/estado.json -w '%{http_code}' \
+            -H "X-Export-Token: ${TOKEN}" \
+            "https://app.lovicgym.com/api/marketing/export")
+          if [ "$code" != "200" ]; then
+            echo "El servidor respondió HTTP $code"; head -c 400 /tmp/estado.json || true; exit 1
+          fi
+          node -e "const j=require('/tmp/estado.json'); if(!j||!j.state) throw new Error('respuesta sin state')"
+          cp /tmp/estado.json marketing-export/tablero-estado.json
+
+      - name: Guardar en el repo si cambió
+        run: |
+          set -euo pipefail
+          git config user.name  "Lovic export bot"
+          git config user.email "noreply@lovicgym.com"
+          git add marketing-export/tablero-estado.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios en el estado"; exit 0
+          fi
+          git commit -m "Estado del tablero (export automático)"
+          for i in 1 2 3; do
+            if git pull --rebase origin claude/compassionate-knuth-whrodo && \
+               git push origin HEAD:claude/compassionate-knuth-whrodo; then
+              echo "Publicado"; exit 0
+            fi
+            echo "Reintentando push ($i)…"; sleep 5
+          done
+          echo "No se pudo hacer push tras 3 intentos"; exit 1
