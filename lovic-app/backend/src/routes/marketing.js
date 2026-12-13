@@ -44,6 +44,33 @@ function allowed(user) {
   return list.includes(String(user.email || '').toLowerCase());
 }
 
+// Exportación de SOLO LECTURA del estado del tablero, protegida con un token
+// compartido (TABLERO_EXPORT_TOKEN). La usa una GitHub Action para copiar el
+// estado al repo y que el asistente de marketing lo pueda leer. NO requiere
+// sesión de usuario, pero SOLO devuelve el estado del tablero (sem/posts/tareas/
+// cfg) — nunca datos de clientas (la tabla mkt_state no los tiene). Va ANTES del
+// middleware de sesión para no exigir login, pero exige el token.
+router.get('/export', async (req, res) => {
+  const expected = process.env.TABLERO_EXPORT_TOKEN;
+  const got = req.get('X-Export-Token') || req.query.token || '';
+  // Si no hay token configurado, o no coincide, respondemos 404 (no revelamos nada).
+  if (!expected || got !== expected) return res.status(404).json({ error: 'No encontrado' });
+  try {
+    await ready;
+    const [rows] = await db.query('SELECT ns, k, v FROM mkt_state');
+    const state = Object.fromEntries(NS.map(n => [n, {}]));
+    for (const r of rows) {
+      if (!state[r.ns]) continue;
+      try { state[r.ns][r.k] = JSON.parse(r.v); } catch { /* fila dañada: se ignora */ }
+    }
+    res.set('Cache-Control', 'no-store');
+    res.json({ exported_at: new Date().toISOString(), state });
+  } catch (e) {
+    console.error('[marketing/export]', e.message);
+    res.status(500).json({ error: 'Error' });
+  }
+});
+
 router.use(requireAuth, (req, res, next) =>
   allowed(req.user) ? next() : res.status(403).json({ error: 'Sin acceso al tablero' }));
 
