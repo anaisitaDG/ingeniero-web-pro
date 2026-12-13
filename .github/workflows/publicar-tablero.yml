@@ -1,0 +1,105 @@
+# Publica SOLO el tablero de marketing de Lovic (app.lovicgym.com/tablero/)
+# cada vez que cambian sus archivos en esta rama.
+#
+# Qué hace: copia lo que hay en lovic-app/frontend/public/tablero/ a la carpeta
+# del tablero en el servidor (frontend/build/tablero). Nada más.
+# Qué NO hace: no corre deploy.sh, no compila, no reinicia pm2, no toca la app.
+#
+# La llave del servidor solo sirve para esto: en authorized_keys está limitada
+# a descomprimir archivos dentro de la carpeta del tablero.
+#
+# Secretos (Settings → Secrets and variables → Actions):
+#   TABLERO_SSH_HOST   servidor (IP o dominio)
+#   TABLERO_SSH_USER   usuario dueño de la carpeta
+#   TABLERO_SSH_PORT   puerto SSH (opcional, 22 si no está)
+#   TABLERO_SSH_KEY    llave privada de despliegue (solo para esto)
+#   TABLERO_HOST_KEY   llave pública del servidor (/etc/ssh/ssh_host_ed25519_key.pub)
+
+name: Publicar tablero de Lovic
+
+on:
+  push:
+    branches:
+      - claude/compassionate-knuth-whrodo
+    paths:
+      - 'lovic-app/frontend/public/tablero/**'
+
+concurrency:
+  group: publicar-tablero
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TABLERO_DIR: lovic-app/frontend/public/tablero
+      URL_TABLERO: https://app.lovicgym.com/tablero
+    steps:
+      - name: Bajar el código
+        uses: actions/checkout@v4
+
+      - name: Revisar que los archivos estén sanos antes de publicar
+        run: |
+          python3 -m json.tool "$TABLERO_DIR/plan.json" > /dev/null
+          grep -q '</html>' "$TABLERO_DIR/index.html"
+          echo "plan.json es JSON válido e index.html está completo ✅"
+
+      - name: Preparar la conexión al servidor
+        env:
+          SSH_KEY: ${{ secrets.TABLERO_SSH_KEY }}
+          SSH_HOST: ${{ secrets.TABLERO_SSH_HOST }}
+          SSH_PORT: ${{ secrets.TABLERO_SSH_PORT }}
+          HOST_KEY: ${{ secrets.TABLERO_HOST_KEY }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$SSH_HOST" ] || [ -z "$HOST_KEY" ]; then
+            echo "::error::Faltan secretos TABLERO_* en GitHub. No se publicó nada."
+            exit 1
+          fi
+          PORT="${SSH_PORT:-22}"
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/tablero_key
+          chmod 600 ~/.ssh/tablero_key
+          if [ "$PORT" = "22" ]; then HOSTNAME_KH="$SSH_HOST"; else HOSTNAME_KH="[$SSH_HOST]:$PORT"; fi
+          # Solo el tipo y la llave (sin el comentario del final)
+          printf '%s %s\n' "$HOSTNAME_KH" "$(printf '%s' "$HOST_KEY" | awk '{print $1" "$2}')" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Copiar el tablero al servidor
+        env:
+          SSH_HOST: ${{ secrets.TABLERO_SSH_HOST }}
+          SSH_USER: ${{ secrets.TABLERO_SSH_USER }}
+          SSH_PORT: ${{ secrets.TABLERO_SSH_PORT }}
+        run: |
+          tar -czf - -C "$TABLERO_DIR" . \
+            | ssh -i ~/.ssh/tablero_key -p "${SSH_PORT:-22}" \
+                -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=20 \
+                "$SSH_USER@$SSH_HOST"
+          echo "Archivos copiados ✅"
+
+      - name: Confirmar que la página en vivo cambió
+        run: |
+          ok=1
+          for f in index.html plan.json; do
+            local_sum=$(sha256sum "$TABLERO_DIR/$f" | cut -d' ' -f1)
+            live_sum=""
+            for i in 1 2 3; do
+              live_sum=$(curl -fsSL -H 'Cache-Control: no-cache' "$URL_TABLERO/$f?v=$(date +%s)" | sha256sum | cut -d' ' -f1) || true
+              [ "$live_sum" = "$local_sum" ] && break
+              sleep 5
+            done
+            if [ "$live_sum" = "$local_sum" ]; then
+              echo "$f en vivo ✅"
+            else
+              echo "::error::$f en vivo no coincide con el repositorio. Puede que la carpeta que sirve el sitio no sea la del build."
+              ok=0
+            fi
+          done
+          [ "$ok" = 1 ]
+
+      - name: Borrar la llave del runner
+        if: always()
+        run: rm -f ~/.ssh/tablero_key
