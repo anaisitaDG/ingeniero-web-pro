@@ -180,12 +180,19 @@ function startCronJobs() {
       const today = colombiaToday();
       const [rows] = await db.query(
         `SELECT ps.user_id, ps.subscription,
-                (SELECT COUNT(DISTINCT meal_type) FROM food_logs WHERE user_id=ps.user_id AND logged_at=?) AS today_meals,
-                (SELECT ROUND(COUNT(DISTINCT CONCAT(logged_at,'|',meal_type)) / NULLIF(COUNT(DISTINCT logged_at),0))
-                   FROM food_logs
-                   WHERE user_id=ps.user_id AND logged_at >= DATE_SUB(?, INTERVAL 14 DAY) AND logged_at < ?) AS typical_meals
+                COALESCE(t.today_meals, 0)   AS today_meals,
+                COALESCE(tp.typical_meals, 0) AS typical_meals
          FROM push_subscriptions ps
-         JOIN users u ON u.id = ps.user_id AND u.role = 'client'`, [today, today, today]);
+         JOIN users u ON u.id = ps.user_id AND u.role = 'client'
+         LEFT JOIN (
+           SELECT user_id, COUNT(DISTINCT meal_type) AS today_meals
+           FROM food_logs WHERE logged_at = ? GROUP BY user_id
+         ) t ON t.user_id = ps.user_id
+         LEFT JOIN (
+           SELECT user_id,
+                  ROUND(COUNT(DISTINCT CONCAT(logged_at,'|',meal_type)) / NULLIF(COUNT(DISTINCT logged_at),0)) AS typical_meals
+           FROM food_logs WHERE logged_at >= DATE_SUB(?, INTERVAL 14 DAY) AND logged_at < ? GROUP BY user_id
+         ) tp ON tp.user_id = ps.user_id`, [today, today, today]);
 
       const byUser = new Map();
       for (const r of rows) {

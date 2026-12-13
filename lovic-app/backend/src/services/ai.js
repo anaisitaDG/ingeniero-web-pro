@@ -13,15 +13,22 @@ async function imageToBase64(imagePath) {
   const rawType = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
   try {
     const sharp = require('sharp');
-    const buf = await sharp(imagePath)
+    // failOn:'none' -> tolera fotos de celular "raras"/truncadas que si no hacían throw
+    const buf = await sharp(imagePath, { failOn: 'none' })
       .rotate()
       .resize({ width: 1568, height: 1568, fit: 'inside', withoutEnlargement: true })
       .jpeg({ quality: 88 })
       .toBuffer();
     return { data: buf.toString('base64'), mediaType: 'image/jpeg' };
   } catch {
-    // Sin sharp o imagen ilegible por sharp: usar el archivo original tal cual.
-    return { data: fs.readFileSync(imagePath).toString('base64'), mediaType: rawType };
+    // Sin sharp o imagen ilegible por sharp: usar el archivo original tal cual,
+    // pero NUNCA si supera ~4.5MB (la API de visión rechaza imágenes >10MB y
+    // enviarla igual rompía la comparación entera). Mejor omitir esa imagen.
+    const raw = fs.readFileSync(imagePath);
+    if (raw.length > 4.5 * 1024 * 1024) {
+      throw new Error(`imagen demasiado grande y sharp no pudo redimensionarla (${raw.length} bytes)`);
+    }
+    return { data: raw.toString('base64'), mediaType: rawType };
   }
 }
 

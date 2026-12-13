@@ -23,6 +23,8 @@ const ready = db.query(`
   const [[{ n }]] = await db.query('SELECT COUNT(*) AS n FROM mkt_state');
   // Las cuentas de marketing no son clientas: así no les llegan los recordatorios de Vic (agua, comidas, pesaje)
   const emails = (process.env.MARKETING_EMAILS || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+  // Asegura que el rol 'marketing' sea válido en el ENUM antes de asignarlo (si no, "Data truncated for column 'role'").
+  await db.query(`ALTER TABLE users MODIFY COLUMN role ENUM('client','trainer','marketing') NOT NULL DEFAULT 'client'`).catch(() => {});
   if (emails.length) await db.query(`UPDATE users SET role = 'marketing' WHERE role = 'client' AND LOWER(email) IN (?)`, [emails]);
   if (n > 0) return;
   const seed = require('../data/marketing-seed.json');

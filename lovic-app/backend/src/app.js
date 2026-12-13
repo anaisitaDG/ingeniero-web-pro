@@ -37,6 +37,8 @@ const db = require('./database/db');
     await db.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS protein_target_g SMALLINT DEFAULT NULL`);
     await db.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS carbs_target_g SMALLINT DEFAULT NULL`);
     await db.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS fat_target_g SMALLINT DEFAULT NULL`);
+    // Permitir el rol 'marketing' (cuentas que llevan el tablero y NO reciben recordatorios de clientas)
+    await db.query(`ALTER TABLE users MODIFY COLUMN role ENUM('client','trainer','marketing') NOT NULL DEFAULT 'client'`).catch(() => {});
     await db.query(`
       CREATE TABLE IF NOT EXISTS progress_photos (
         id VARCHAR(36) PRIMARY KEY,
@@ -81,6 +83,12 @@ const db = require('./database/db');
     await db.query(`ALTER TABLE nutrition_plans ADD COLUMN IF NOT EXISTS content TEXT`).catch(() => {});
     await db.query(`ALTER TABLE nutrition_plans ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT TRUE`).catch(() => {});
     await db.query(`ALTER TABLE nutrition_plans MODIFY COLUMN title VARCHAR(255) DEFAULT ''`).catch(() => {});
+    // La tabla 'routines' guarda la rutina como texto en 'content' (igual que nutrition_plans).
+    // El esquema viejo tenía title/plan NOT NULL y sin columna content -> por eso fallaba el guardado.
+    await db.query(`ALTER TABLE routines ADD COLUMN IF NOT EXISTS content TEXT`).catch(() => {});
+    await db.query(`ALTER TABLE routines ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT TRUE`).catch(() => {});
+    await db.query(`ALTER TABLE routines MODIFY COLUMN title VARCHAR(255) DEFAULT ''`).catch(() => {});
+    await db.query(`ALTER TABLE routines MODIFY COLUMN plan JSON NULL`).catch(() => {});
     await db.query(`
       CREATE TABLE IF NOT EXISTS nutrition_plans (
         id VARCHAR(36) PRIMARY KEY,
