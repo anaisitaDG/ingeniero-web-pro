@@ -1,5 +1,5 @@
 {
- "version": "2026-12-09",
+ "version": "2026-12-13",
  "posts": [
   {
    "id": "p20261210relerrordel",
@@ -117,7 +117,7 @@
    "d": "2026-12-17",
    "time": "18:00",
    "k": "c",
-   "t": "Cupos fundadores",
+   "t": "Promo de Navidad: tu primer mes por $230.000",
    "rid": null,
    "vo": false,
    "capok": true
@@ -127,10 +127,10 @@
    "d": "2026-12-17",
    "time": "18:00",
    "k": "h",
-   "t": "Historias: anuncio de cupos fundadores",
+   "t": "Historias: lanzamiento de la promo de Navidad",
    "rid": null,
    "vo": false,
-   "hn": 5
+   "hn": 6
   },
   {
    "id": "p20261212rsentadilla",
@@ -234,7 +234,7 @@
    "d": "2026-12-22",
    "time": "18:00",
    "k": "c",
-   "t": "Arranque VIP",
+   "t": "Regala entrenamiento: 1 o 3 meses",
    "rid": null,
    "vo": false,
    "capok": true
@@ -247,6 +247,16 @@
    "t": "Navidad sin dejar la natilla",
    "rid": "vcmocomeunaatletaen",
    "vo": false
+  },
+  {
+   "id": "p20261223hultimallam",
+   "d": "2026-12-23",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: última llamada para regalar",
+   "rid": null,
+   "vo": false,
+   "hn": 3
   },
   {
    "id": "p20261224hnochebuena",
@@ -282,7 +292,7 @@
    "d": "2026-12-28",
    "time": "18:00",
    "k": "h",
-   "t": "Historias: preventa de enero",
+   "t": "Historias: preventa de enero + el mes a $230.000",
    "rid": null,
    "vo": false,
    "hn": 5
@@ -305,6 +315,16 @@
    "rid": null,
    "vo": false,
    "capok": true
+  },
+  {
+   "id": "p20261231hultimodia2",
+   "d": "2026-12-31",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: último día del mes a $230.000",
+   "rid": null,
+   "vo": false,
+   "hn": 3
   },
   {
    "id": "p20261218rpreentreno",
@@ -613,16 +633,10 @@
   {
    "date": "2026-12-13",
    "di": 4,
-   "title": "Descanso",
+   "title": "Domingo libre",
    "items": [
     {
      "n": 1,
-     "time": "12:30",
-     "label": "Domingo de descanso y meal prep 🍱",
-     "poll": false
-    },
-    {
-     "n": 2,
      "time": "20:00",
      "label": "Encuesta: ¿Qué te enseño esta semana?",
      "poll": true
