@@ -1769,7 +1769,14 @@ const SHARE_THEMES = {
   dark:  { bg:'#0E0E10', fg:'#F4F1EE', muted:'#8f8880', accent:'#FF8E53', line:'rgba(255,255,255,.12)', tile:'rgba(255,255,255,.05)', recBg:'rgba(255,142,83,.12)', pill:'rgba(255,142,83,.16)', pillFg:'#FF8E53', logo:'white' },
   coral: { bg:'linear-gradient(150deg,#FF6B6B 0%,#FF8E53 100%)', fg:'#ffffff', muted:'rgba(255,255,255,.85)', accent:'#ffffff', line:'rgba(255,255,255,.3)', tile:'rgba(255,255,255,.17)', recBg:'rgba(255,255,255,.17)', pill:'rgba(255,255,255,.24)', pillFg:'#ffffff', logo:'white' },
   night: { bg:'linear-gradient(160deg,#241029 0%,#140a16 60%,#1d0f1a 100%)', fg:'#F4EFF2', muted:'#9a8c9a', accent:'#FF8E53', line:'rgba(255,255,255,.1)', tile:'rgba(255,255,255,.06)', recBg:'rgba(255,142,83,.14)', pill:'rgba(255,142,83,.18)', pillFg:'#FF9E6b', logo:'white' },
+  // Navidad (promo 17–31 dic): verde profundo con dorado elegante
+  christmas: { bg:'linear-gradient(160deg,#0c3b2c 0%,#07241b 58%,#3a1114 100%)', fg:'#F6F2E9', muted:'#b4c8bd', accent:'#E8C15A', line:'rgba(232,193,90,.28)', tile:'rgba(255,255,255,.06)', recBg:'rgba(232,193,90,.12)', pill:'rgba(232,193,90,.18)', pillFg:'#E8C15A', logo:'white' },
 };
+
+// Instagram de Lorena — sale discreto en TODAS las tarjetas para que, al compartir,
+// lleven siempre a su perfil aunque la clienta no la etiquete.
+const LOVIC_IG = '@lorenafitmodel_8';
+const XMAS_PROMO = 'Esta Navidad, regala bienestar 🎄';
 
 // Confeti determinista (divs, no SVG, para que html2canvas lo capture bien)
 const BDAY_CONFETTI = (() => {
@@ -1824,6 +1831,7 @@ function BirthdayShareCard({ data }) {
         <div style={{ fontSize: 14, fontWeight: 800 }}>🔥 <span style={{ color: '#FFE9A8' }}>{data.streak} días</span> de racha</div>
         <img src="/brand/lovic-logo-white.png" alt="Lovic Athletica" style={{ height: 46, width: 'auto', opacity: .96 }} />
       </div>
+      <div style={{ textAlign: 'center', fontSize: 10.5, fontWeight: 700, color: 'rgba(255,255,255,.9)', letterSpacing: '.04em', marginTop: 8, position: 'relative' }}>{LOVIC_IG}</div>
     </div>
   );
 }
@@ -1878,11 +1886,21 @@ function LovicShareCard({ data }) {
         )}
       </div>
 
+      {/* Promo de Navidad (solo diseño navideño) */}
+      {data.design === 'christmas' && (
+        <div style={{ textAlign: 'center', background: 'rgba(232,193,90,.12)', border: `1px solid ${T.line}`,
+          borderRadius: 14, padding: '11px 12px', marginBottom: 14 }}>
+          <div style={{ fontSize: 14, fontWeight: 800, color: T.accent, letterSpacing: '-.01em' }}>{XMAS_PROMO}</div>
+          <div style={{ fontSize: 10.5, fontWeight: 600, color: T.muted, marginTop: 3 }}>Escríbele a Lorena · plan para ti o para regalar 🎁</div>
+        </div>
+      )}
+
       {/* Marca (abajo), con una línea fina que la ancla */}
       <div style={{ borderTop: `1px solid ${T.line}`, paddingTop: 18, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ fontSize: 14, fontWeight: 800 }}><span style={{ color: T.accent }}>🔥 {data.streak} días</span> de racha</div>
         <img src={`/brand/lovic-logo-${T.logo}.png`} alt="Lovic Athletica" style={{ height: 48, width: 'auto', display: 'block', opacity: .96 }} />
       </div>
+      <div style={{ textAlign: 'center', fontSize: 10.5, fontWeight: 700, color: T.muted, letterSpacing: '.04em', marginTop: 8 }}>{LOVIC_IG}</div>
     </div>
   );
 }
@@ -2035,7 +2053,7 @@ function CelebrationModal({ dayId, dayName, kcal, streak, completedDate, complet
 
         {debug && share && (
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
-            {['birthday', 'coral', 'dark', 'night'].map(d => (
+            {['christmas', 'birthday', 'coral', 'dark', 'night'].map(d => (
               <button key={d} onClick={() => setPreview(preview === d ? null : d)} style={{
                 padding: '7px 12px', borderRadius: 10, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 700,
                 background: (preview || share.design) === d ? '#FF6B4A' : 'rgba(255,255,255,0.12)', color: '#fff',

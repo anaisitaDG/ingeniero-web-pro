@@ -487,10 +487,17 @@ router.get('/share/:dayId', async (req, res) => {
        FROM questionnaire_data WHERE user_id=? AND birth_date IS NOT NULL`, [uid]);
     const isBirthday = req.query.test === 'bday' || !!(bdRow && Number(bdRow.isbday) === 1);
 
-    // Diseño: cumpleaños manda; si no, rota en cada compartir
+    // ¿Estamos en la promo de Navidad? Del 17 al 31 de diciembre (hora Colombia). ?test=xmas lo fuerza.
+    const colNow = new Date(Date.now() - 5 * 3600 * 1000);
+    const isChristmas = req.query.test === 'xmas' ||
+      (colNow.getUTCMonth() === 11 && colNow.getUTCDate() >= 17 && colNow.getUTCDate() <= 31);
+
+    // Diseño: cumpleaños manda; luego Navidad; si no, rota en cada compartir
     let design;
     if (isBirthday) {
       design = 'birthday';
+    } else if (isChristmas) {
+      design = 'christmas';
     } else {
       design = SHARE_DESIGNS[(u.n || 0) % SHARE_DESIGNS.length];
       await db.query('UPDATE users SET share_card_count = COALESCE(share_card_count,0)+1 WHERE id=?', [uid]);
@@ -502,7 +509,7 @@ router.get('/share/:dayId', async (req, res) => {
       zone, zoneEmoji, when,
       exercises: exercisesDone, sets, kcal,
       streak, records: topRecords, phrase, design,
-      birthday: isBirthday, firstName,
+      birthday: isBirthday, christmas: isChristmas, firstName,
     });
   } catch (e) { res.serverError(e); }
 });
