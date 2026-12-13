@@ -513,7 +513,7 @@ button:focus-visible,.wd:focus-visible{outline:3px solid var(--co);outline-offse
       <li><span><b>🔁 Si te equivocas,</b> repite la frase completa y sigue. No vuelvas a empezar: anaísIA corta los errores.</span></li>
       <li><span><b>📤 Mándasela a Anaís</b> junto con los videos. anaísIA hace la edición: cortes, voz, subtítulos y gancho.</span></li>
     </ul>
-    <p class="small">Caption del hip thrust (jueves 10):</p>
+    <p class="small">Caption del hip thrust (viernes 18):</p>
     <div class="copy">
       <div class="box" id="cap">Guárdalo para tu próximo día de glúteo 🍑
 
@@ -694,7 +694,7 @@ const R=[
  },
  {
   "n": "1",
-  "t": "Hip thrust · se publica jueves 10",
+  "t": "Hip thrust · se publica viernes 18 · voz en off: martes 16",
   "cam": "lateral",
   "hook": "El error que hace que tu hip thrust no te crezca el glúteo",
   "takes": [
@@ -761,7 +761,7 @@ const R=[
  },
  {
   "n": "3",
-  "t": "Abducción en máquina · se publica lunes 21 · falta el cierre",
+  "t": "Abducción en máquina · se publica lunes 28 · falta el cierre · voz en off: martes 16",
   "cam": "frente",
   "hook": "Haz la abducción así y la vas a sentir distinto",
   "takes": [
@@ -820,7 +820,7 @@ const R=[
  },
  {
   "n": "4",
-  "t": "POV: tu coach te pide la foto de cada plato · se publica domingo 20",
+  "t": "POV: tu coach te pide la foto de cada plato · se publica miércoles 16",
   "cam": "frente",
   "hook": "POV: tu coach te pide la foto de cada plato",
   "takes": [
@@ -865,7 +865,7 @@ const R=[
  },
  {
   "n": "5",
-  "t": "Peso muerto rumano · se publica lunes 14",
+  "t": "Peso muerto rumano · se publica lunes 21 · voz en off: martes 16",
   "cam": "lateral",
   "hook": "Si lo sientes en la espalda, haces esto mal",
   "takes": [
@@ -962,7 +962,7 @@ const R=[
  },
  {
   "n": "7",
-  "t": "Sentadilla búlgara · se publica sábado 12",
+  "t": "Sentadilla búlgara · se publica domingo 20 · voz en off: martes 16",
   "cam": "lateral",
   "hook": "¿La búlgara te llega al cuádriceps y no al glúteo? Mira tu pie",
   "takes": [
@@ -999,7 +999,7 @@ const R=[
  },
  {
   "n": "8",
-  "t": "Lo que no ves del posing · se publica miércoles 16",
+  "t": "Lo que no ves del posing · se publica lunes 14",
   "cam": "frente",
   "hook": "Lo que no ves de una pasarela de 60 segundos",
   "takes": [
@@ -1351,7 +1351,7 @@ const NOW=()=>new Date();
 const clamp=x=>Math.max(0,Math.min(1,x));
 
 /* ===== la estrategia ===== */
-const G={start:P('2026-12-09'),end:P('2027-03-08'),f0:807,f1:2000,saves:30,conv:10,convFrom:P('2026-12-17'),virales:3,collabs:2};
+const G={start:P('2026-12-09'),end:P('2027-03-08'),f0:807,f1:2000,saves:30,conv:10,convFrom:P('2026-12-17'),virales:3,collabs:2,cli:2};
 const WHO={L:'Lorena',A:'Anaís',LA:'Las dos',IA:'anaísIA'};
 const TASKS=[
  {id:'w7',f:'w',who:'L',t:'Domingo: cargar los números de la semana',why:'Pestaña Números. O mandarle los pantallazos a Anaís'},
@@ -1367,6 +1367,16 @@ const TASKS=[
  {id:'m4',f:'m',who:'A',t:'Revisar bio, link y publicaciones fijadas',why:'Que lo primero que vea alguien nuevo venda'},
  {id:'m5',f:'m',who:'L',t:'Fotos de avance de clientes fundadores (con permiso)',why:'La prueba real que vende'}
 ];
+const ONE=[
+ {id:'o1',due:'2026-12-14',who:'LA',t:'Foto: Lorena guiando un ejercicio (con una clienta, si acepta)',why:'Para los carruseles de la promo'},
+ {id:'o2',due:'2026-12-14',who:'LA',t:'Foto: el celular con la app Lovic abierta, en la mano de Lorena',why:'Para los carruseles de la promo'},
+ {id:'o3',due:'2026-12-14',who:'LA',t:'Foto: Lorena con la tarjeta regalo en la mano (impresa o en el celular)',why:'Es la portada del carrusel del martes 22'},
+ {id:'o4',due:'2026-12-16',who:'L',t:'Grabar las voces en off: hip thrust, búlgara, peso muerto y abducción',why:'Notas de voz con el guion de cada reel, en un lugar callado. Sin voz no hay reel'},
+ {id:'o5',due:'2026-12-16',who:'LA',t:'Bio de Instagram: la oferta de diciembre y el link a WhatsApp',why:'La semana pasada hubo 257 visitas al perfil y 0 toques en el link'},
+ {id:'o6',due:'2026-12-16',who:'A',t:'Datos de pago listos para la promo',why:'Antes del lanzamiento del jueves 17'}
+];
+const oneDone=id=>{const v=S.tareas['one_'+id];return !!(v&&v.v)};
+function oneItems(who){const td=ymd(NOW());return ONE.filter(o=>(o.who===who||o.who==='LA'&&(who==='L'||who==='A'))&&(!oneDone(o.id)||(S.tareas['one_'+o.id].at&&ymd(new Date(S.tareas['one_'+o.id].at))===td))).map(o=>{const late=o.due<td,dd=P(o.due);return {key:'one',min:1,id:o.id,t:o.t,s:o.why+' · '+(late?'era para el ':'para el ')+DW[dd.getDay()]+' '+dd.getDate(),done:oneDone(o.id),chip:[late?'Atrasado':(o.due===td?'Hoy':DW[dd.getDay()]+' '+dd.getDate()),late?'ch-co':'ch-am']}})}
 const FREQ={w:{t:'Esta semana',s:d=>{const a=monday(d),b=addD(a,6);return a.getDate()+' al '+b.getDate()+' '+MN[b.getMonth()]}},q:{t:'Esta quincena',s:d=>(d.getDate()<=15?'1 al 15':'16 al '+new Date(d.getFullYear(),d.getMonth()+1,0).getDate())+' '+MN[d.getMonth()]},m:{t:'Este mes',s:d=>cap(MNL[d.getMonth()])}};
 let PLAN=null,CAL=[],STEPS={r:[],c:[],h:[]};
 const tm=x=>{const [h,m]=String(x||'18:00').split(':').map(Number);return {h:h||0,m:m||0}};
@@ -1385,7 +1395,7 @@ function blockedBy(p,sid){return (DEP[p.k][sid]||[]).map(d=>stepDef(p,d)).filter
 function blocksWho(p,sid,me){const out=[];stepsOf(p).forEach(x=>{if((DEP[p.k][x[0]]||[]).includes(sid)&&!stepDone(p,x[0])){const w=x[2];if(w!==me&&!(me==='A'&&w==='IA'&&false))out.push(x)}});return out}
 
 const stepKey=(p,sid)=>'st_'+p.id+'_'+sid;
-const stepDue=(p,off)=>addD(P(p.d),off);
+const stepDue=(p,off)=>p.vod&&off===-2?P(p.vod):addD(P(p.d),off);
 function stepDone(p,sid){const v=S.tareas[stepKey(p,sid)];if(v&&v.v)return v;
   if(v&&v.v!==undefined&&!(sid==='grab'&&p.rid))return null;
   if(p.k==='h'&&sid==='pub'){const hv=hOf(p.d);if(hv&&hv.p.id===p.id&&hv.h.f.every((_,i)=>hsDone(p,i)))return {v:1,by:'las historias',auto:1}}
@@ -1442,6 +1452,7 @@ function todayItems(who){
     const yd0=swDay(td)?null:swDay(yd);if(yd0){const miss=yd0.items.map((x,i)=>({x,i})).filter(({x,i})=>(x.stk&&['poll','q'].includes(x.stk[0])||(yd0.di===0&&i===0))&&!swChecked(yd0.di,i));const tot=yd0.items.filter((x,i)=>x.stk&&['poll','q'].includes(x.stk[0])||(yd0.di===0&&i===0)).length;if(tot&&(miss.length||S.tareas['resc_'+dkey(now)]))out.push({key:'hist',t:'Rescatar las historias clave de ayer',s:`${tot-miss.length} de ${tot} · encuesta y preguntas: las que traen clientas`,done:!miss.length,chip:['Lorena','ch-co'],go:'historias',day:yd,auto:1})}
     evActive(day0(now)).forEach(k=>{const e=EVT[k],n=evN(day0(now),k);out.push({key:'ev',frac:n/e.stories.length,ev:k,t:'Historias de: '+e.t,s:`Van ${n} de ${e.stories.length} · toca para verlas`,done:n>=e.stories.length,chip:[n+'/'+e.stories.length,n>=e.stories.length?'ch-ok':'ch-am'],auto:1,go:'ev'})});
     out.push(...leadsTodayItems());
+    out.push(...oneItems(who));
     out.push(...mine);
     const pollRecent=[td,yd].some(date=>{const d=swDay(date);return d&&d.items.some((x,i)=>x.stk&&x.stk[0]==='poll'&&swChecked(d.di,i))});
     if(pollRecent)out.push({key:'task',id:'d4',t:'Escribirle por DM a quien votó la encuesta',s:'Instagram te muestra quién votó qué',done:taskDone('d4',now)});
@@ -1449,6 +1460,7 @@ function todayItems(who){
     const noData=!Object.keys(S.sem).some(k=>/^w\d{8}$/.test(k));
     if(noData||now.getDay()===0)out.push({key:'week',t:noData?'Cargar tus números de hoy':'Cargar los números de la semana',s:noData?'Es el punto de partida: seguidores y estadísticas de los últimos 7 días · toca para ir':'2 minutos · toca para ir',done:!!S.sem[wkey(now)],go:'numeros',chip:[noData?'Lorena · hoy':'Domingo','ch-co']});
   }else{
+    out.push(...oneItems(who));
     out.push(...mine);
     const sc=swCount(td);if(sc&&sc.n<sc.t)out.push({key:'hist',follow:1,t:'Historias de Lorena hoy',s:`Le toca a Lorena · van ${sc.n} de ${sc.t} · toca para verlas`,done:false,go:'historias',auto:1});
   }
@@ -1551,14 +1563,14 @@ function motorsHTML(){
   const ls=lastWith(ws,'seg');const segV=ls?num(ls.seg):null;const segE=ls?expF(addD(ls.mon,6)):expF(now);
   const [cC,tC,colC]=status(segV==null?null:(segE<=F0()?1:(segV-F0())/Math.max(1,segE-F0())));
   const lg=lastWith(ws,'guard');const gV=lg?num(lg.guard):null;const [cA,tA,colA]=status(gV==null?null:gV/G.saves);
-  const lc=lastWith(ws,'dm');const L0=leads();const cV=L0.length?L0.filter(l=>l.at>=monday(now).getTime()).length:(lc?num(lc.dm):null);const sold=Math.max(ws.reduce((a,w)=>a+(num(w.ventas)||0),0),L0.filter(l=>l.st==='cliente').length);const cup=num(S.cfg.cupos);
+  const lc=lastWith(ws,'dm');const L0=leads();const cV=L0.length?L0.filter(l=>l.at>=monday(now).getTime()).length:(lc?num(lc.dm):null);const sold=Math.max(ws.reduce((a,w)=>a+(num(w.ventas)||0),0),L0.filter(l=>l.st==='cliente').length);const cup=G.cli;
   const vOn=now>=G.convFrom;const [cV2,tV,colV]=vOn?status(cV==null?null:cV/G.conv):['ch-mu','Desde el 17 dic','var(--mu)'];
   const mot=(e,t,pp,col,chip,txt,v,need)=>`<section class="c mot">${ring(pp,76,9,col)}<div><h3>${e} ${t} <span class="chip ${chip}">${txt}</span></h3><div class="v">${v}</div><p>${need}</p></div></section>`;
   return `<div class="sechead"><h2>¿Vamos bien con el objetivo?</h2><button class="help" type="button" data-help="obj" aria-label="Qué significa">?</button></div>
-  <div class="helpbox" id="h-obj" hidden>El objetivo de estos 90 días (9 dic → 8 mar): que el Instagram de Lorena se vuelva el canal de ventas de Lovic. Se mide con 3 cosas: <b>Crecer</b> (llegar a 2.000 seguidores), <b>Autoridad</b> (30 guardados por semana: la gente guarda lo que le parece útil) y <b>Vender</b> (10 personas nuevas escribiendo por semana y los cupos fundadores vendidos). Los números salen de lo que Lorena carga el domingo en la pestaña Números.</div>
+  <div class="helpbox" id="h-obj" hidden>El objetivo de estos 90 días (9 dic → 8 mar): que el Instagram de Lorena se vuelva el canal de ventas de Lovic. Se mide con 3 cosas: <b>Crecer</b> (llegar a 2.000 seguidores), <b>Autoridad</b> (30 guardados por semana: la gente guarda lo que le parece útil) y <b>Vender</b> (10 personas nuevas escribiendo por semana y mínimo 2 clientas nuevas para arrancar el año, desde la promo de diciembre). Los números salen de lo que Lorena carga el domingo en la pestaña Números.</div>
   ${mot('🚀','Crecer',segV==null?0:clamp((segV-F0())/Math.max(1,G.f1-F0())),colC,cC,tC,segV==null?'Seguidores: falta el dato':nf(segV)+' de 2.000 seguidores',segV==null?'Se ve el domingo, cuando Lorena cargue la semana':'Al ritmo de la meta deberían ir en '+nf(segE))}
   ${mot('🏆','Autoridad',gV==null?0:clamp(gV/G.saves),colA,cA,tA,gV==null?'Guardados: falta el dato':nf(gV)+' de 30 guardados',gV==null?'Se ve el domingo':'Guardados de la última semana')}
-  ${mot('💰','Vender',cup?clamp(sold/cup):(cV?clamp(cV/G.conv):0),colV,cV2,tV,(cV==null?'Conversaciones: falta el dato':nf(cV)+' personas escribieron')+(cup?' · '+sold+'/'+cup+' cupos':''),vOn?'Meta: 10 por semana':'Arranca con la promo de Navidad el 17')}`;
+  ${mot('💰','Vender',cup?clamp(sold/cup):(cV?clamp(cV/G.conv):0),colV,cV2,tV,(cV==null?'Conversaciones: falta el dato':nf(cV)+' personas escribieron')+' · '+sold+' de '+cup+' clientas nuevas',vOn?'Meta: 10 conversaciones por semana y 2 clientas nuevas':'Arranca con la promo de Navidad el 17')}`;
 }
 
 
@@ -1717,7 +1729,7 @@ const SCRIPTS=[
  ['cita','Si dice que está caro','Te entiendo, {n}. Lo que pagas es un plan hecho para ti, la app y mi acompañamiento todas las semanas, no una rutina genérica. Si quieres empezar con lo mínimo, el Arranque VIP de 3 meses es el más corto y ahí ya ves cambios reales.'],
  ['cita','Si dice que lo va a pensar','¡Claro, {n}! Piénsalo con calma. ¿Hay algo puntual que te haga dudar? Así te ayudo a decidir con toda la información.'],
  ['cliente','Bienvenida','¡Bienvenida, {n}! 🎉 Te mando los datos de pago y agendamos tu primera sesión. Prepárate que arrancamos con todo 💪']];
-function fillScript(t,l){const cup=num(S.cfg.cupos);return t.replace(/\{n\}/g,(l&&l.n||'').replace(/^@/,'')||'').replace('{planes}',PLANES()).replace('{cupos}',cup?`Quedan cupos fundadores: son solo ${cup}. `:'')}
+function fillScript(t,l){const cup=num(S.cfg.cupos);return t.replace(/\{n\}/g,(l&&l.n||'').replace(/^@/,'')||'').replace('{planes}',PLANES()).replace('{cupos}',NOW()<=P('2026-12-31')?'El precio de diciembre es hasta el 31. ':'')}
 let leadOpen=null;
 function leadsTodayItems(){const td=ymd(NOW());return leads().filter(l=>!['cliente','perdido'].includes(l.st)).filter(l=>l.st==='nuevo'||(l.next&&l.next<=td)).map(l=>({key:'lead',lk:l.k,t:(l.st==='nuevo'?'Responderle a ':'Seguimiento a ')+l.n,s:(LST.find(x=>x[0]===l.st)||['',''])[1]+(l.int?' · '+l.int:'')+' · toca para ver qué escribirle',done:false,chip:['Venta','ch-ok'],go:'clientes',min:1}))}
 function renderClientes(){const el=$('#v-clientes');if(!el)return;if(el.contains(document.activeElement)&&['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
@@ -1892,6 +1904,7 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){tab(g.dataset.go);return}
   const tg=e.target.closest('[data-toggle]');if(tg){const it=todayItems(view)[+tg.dataset.toggle];if(!it||it.auto)return;
     if(it.key==='task')save('tareas',it.id+'_'+PK.d(NOW()),it.done?{v:0,by:yoName()}:{v:1,by:yoName(),at:Date.now()});
+    else if(it.key==='one')save('tareas','one_'+it.id,it.done?{v:0,by:yoName()}:{v:1,by:yoName(),at:Date.now()});
     else if(it.key==='step'){const p=CAL.find(x=>x.id===it.pid);save('tareas',stepKey(p,it.sid),it.done?{v:0,by:yoName(),at:Date.now()}:{v:1,by:yoName(),at:Date.now()})}
     else if(it.key==='week')tab('numeros',{anchor:'cargar'});return}
   const op=e.target.closest('[data-open]');if(op){const it=todayItems(view)[+op.dataset.open];if(!it)return;
@@ -1902,7 +1915,8 @@ document.addEventListener('click',e=>{
     else if(it.go==='contenido'){focusPost=it.pid;if(it.vo)openVo=it.pid;renderCont();tab('contenido',{anchor:'post-'+it.pid})}
     else if(it.go==='numeros')tab('numeros',{anchor:'cargar'});
     else if(it.go==='ventas'){tab('guia',{anchor:'ventas'})}
-    else if(it.key==='task')save('tareas',it.id+'_'+PK.d(NOW()),it.done?{v:0,by:yoName()}:{v:1,by:yoName(),at:Date.now()});return}
+    else if(it.key==='task')save('tareas',it.id+'_'+PK.d(NOW()),it.done?{v:0,by:yoName()}:{v:1,by:yoName(),at:Date.now()});
+    else if(it.key==='one')save('tareas','one_'+it.id,it.done?{v:0,by:yoName()}:{v:1,by:yoName(),at:Date.now()});return}
   const p=e.target.closest('[data-post][data-st]');if(p){const id=p.dataset.post;save('posts',id,Object.assign({},S.posts[id]||{},{st:p.dataset.st,by:yoName(),at:Date.now()}));return}
   if(e.target.id==='f0save'){const x=num($('#f0in').value);if(x!=null)save('cfg','f0',x);return}
   if(e.target.id==='fw-save'){const o={by:yoName(),at:Date.now()};WF.forEach(([k])=>{const x=num($('#fw-'+k).value);if(x!=null)o[k]=x});save('sem',formWeek,o).then(()=>{renderNum(true);const m=$('#fw-msg');if(m)m.textContent='✓ Semana guardada'});return}
