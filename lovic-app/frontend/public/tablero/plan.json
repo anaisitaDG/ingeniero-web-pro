@@ -1,5 +1,5 @@
 {
- "version": "2026-12-13b",
+ "version": "2026-12-13c",
  "posts": [
   {
    "id": "p20261211cfoto1laque",
@@ -44,6 +44,16 @@
    "capok": true
   },
   {
+   "id": "p20261215hcuentaregre",
+   "d": "2026-12-15",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Martes: cuenta regresiva para el jueves",
+   "rid": null,
+   "vo": false,
+   "hn": 4
+  },
+  {
    "id": "p20261216hhistoriasu",
    "d": "2026-12-16",
    "time": "18:00",
@@ -83,6 +93,16 @@
    "rid": null,
    "vo": false,
    "hn": 6
+  },
+  {
+   "id": "p20261218hloqueteffre",
+   "d": "2026-12-18",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Viernes: lo que te frena",
+   "rid": null,
+   "vo": false,
+   "hn": 4
   },
   {
    "id": "p20261218rhipthrust",
@@ -127,6 +147,16 @@
    "rid": null,
    "vo": false,
    "capok": true
+  },
+  {
+   "id": "p20261219hentrenoyreg",
+   "d": "2026-12-19",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Sábado: entreno y regalo",
+   "rid": null,
+   "vo": false,
+   "hn": 4
   },
   {
    "id": "p20261220hhistoriasl",
@@ -219,6 +249,16 @@
    "capok": true
   },
   {
+   "id": "p20261222hregalaentre",
+   "d": "2026-12-22",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Martes: regala entrenamiento",
+   "rid": null,
+   "vo": false,
+   "hn": 5
+  },
+  {
    "id": "p20261223hultimallam",
    "d": "2026-12-23",
    "time": "18:00",
@@ -248,6 +288,26 @@
    "hn": 3
   },
   {
+   "id": "p20261225hnavidadsolo",
+   "d": "2026-12-25",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Navidad: solo cercanía",
+   "rid": null,
+   "vo": false,
+   "hn": 3
+  },
+  {
+   "id": "p20261226hvolversincu",
+   "d": "2026-12-26",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Sábado: volver sin culpa",
+   "rid": null,
+   "vo": false,
+   "hn": 4
+  },
+  {
    "id": "p20261226rrespuestaa",
    "d": "2026-12-26",
    "time": "18:00",
@@ -265,6 +325,16 @@
    "rid": null,
    "vo": false,
    "capok": true
+  },
+  {
+   "id": "p20261227htuplanparae",
+   "d": "2026-12-27",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Domingo: tu plan para enero",
+   "rid": null,
+   "vo": false,
+   "hn": 3
   },
   {
    "id": "p20261228hhistoriasp",
@@ -307,6 +377,16 @@
    "vod": "2026-12-16"
   },
   {
+   "id": "p20261229hasientrenan",
+   "d": "2026-12-29",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Martes: así entrenan conmigo",
+   "rid": null,
+   "vo": false,
+   "hn": 4
+  },
+  {
    "id": "p20261229rmismascalo",
    "d": "2026-12-29",
    "time": "18:00",
@@ -324,6 +404,16 @@
    "rid": null,
    "vo": false,
    "capok": true
+  },
+  {
+   "id": "p20261230hmi2026compe",
+   "d": "2026-12-30",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Miércoles: mi 2026",
+   "rid": null,
+   "vo": false,
+   "hn": 4
   },
   {
    "id": "p20261231hultimodia2",
