@@ -1,6 +1,6 @@
 // Recordatorios push del tablero de marketing (/tablero/).
 // Son dinámicos: salen según la fecha y la hora de cada publicación e historia del plan
-// (frontend/public/tablero/plan.json) y de los cambios que se hacen en el tablero (fecha/hora).
+// (frontend/build/tablero/plan.json, el que se publica) y de los cambios que se hacen en el tablero (fecha/hora).
 // Cada 5 minutos revisa qué toca avisar; cada aviso se manda una sola vez (tabla mkt_push_log).
 const fs   = require('fs');
 const path = require('path');
@@ -8,7 +8,18 @@ const cron = require('node-cron');
 const db   = require('./database/db');
 const { webpush } = require('./config/vapid');
 
-const PLAN_PATH = path.join(__dirname, '../../frontend/public/tablero/plan.json');
+// Primero el plan publicado (lo actualiza el deploy automático del tablero).
+// Si no está o está dañado, el de la carpeta del código, como antes.
+const PLAN_PATHS = [
+  path.join(__dirname, '../../frontend/build/tablero/plan.json'),
+  path.join(__dirname, '../../frontend/public/tablero/plan.json'),
+];
+function readPlan() {
+  for (const p of PLAN_PATHS) {
+    try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { /* probar el siguiente */ }
+  }
+  return null;
+}
 const URL = '/tablero/index.html';
 const WINDOW_MIN = 40;          // si el servidor estuvo caído, avisos de hasta 40 min atrás todavía salen
 const DIGEST = '07:30';         // resumen de la mañana (por defecto; se cambia en cfg.digest)
@@ -193,8 +204,8 @@ async function sendTo(users, payload) {
 }
 
 async function run() {
-  let plan;
-  try { plan = JSON.parse(fs.readFileSync(PLAN_PATH, 'utf8')); } catch (e) { return; }
+  const plan = readPlan();
+  if (!plan) return;
   const S = await loadState();
   const P = build(plan, S);
   const now = coNow(), today = coYmd(now);
