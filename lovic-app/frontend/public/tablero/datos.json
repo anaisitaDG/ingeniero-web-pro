@@ -1,0 +1,7 @@
+{
+  "_README": "Archivo opcional que el asistente de marketing (Duet) puede editar para precargar en el tablero los Números de la semana (ns 'sem') y las marcas de publicado/hecho (ns 'posts'). El tablero lo lee y SOLO rellena las claves que aún no existan en la base de datos: lo que Lorena guarda a mano SIEMPRE gana y nunca se pisa. Ver datos.README.md para el formato de las claves.",
+  "sem": {},
+  "posts": {},
+  "tareas": {},
+  "cfg": {}
+}
