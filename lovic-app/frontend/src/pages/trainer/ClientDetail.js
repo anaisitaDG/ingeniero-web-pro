@@ -52,6 +52,8 @@ export default function ClientDetail() {
   const [durationDays, setDurationDays]     = useState('');
   const [startDate, setStartDate]           = useState(new Date().toISOString().slice(0, 10));
   const [activePlanId, setActivePlanId]     = useState(null);
+  const [sendingRoutineEmail, setSendingRoutineEmail] = useState(false);
+  const [routineEmailMsg, setRoutineEmailMsg] = useState('');
   const [planName, setPlanName]             = useState('');   // etiqueta de la rutina (ej. "Agosto")
   const [creatingNew, setCreatingNew]       = useState(false); // armando una rutina nueva (editor en blanco)
   const [collapsedDays, setCollapsedDays]   = useState({});   // acordeón: { [day._key]: true } = plegado
@@ -227,6 +229,19 @@ export default function ClientDetail() {
     try { await api.trainer.saveWorkout(id, days, durationDays ? Number(durationDays) : null, startDate || null, activePlanId, planName.trim() || null); setSaveMsg('✅ Plan guardado'); setTimeout(() => setSaveMsg(''), 3000); }
     catch (e) { setSaveMsg('❌ ' + e.message); setTimeout(() => setSaveMsg(''), 4000); }
     finally { setSavingWorkout(false); }
+  }
+
+  // Reenvía por correo la rutina ACTIVA a la clienta (respaldo que puede guardar).
+  async function sendRoutineByEmail() {
+    setSendingRoutineEmail(true); setRoutineEmailMsg('');
+    try {
+      await api.trainer.sendRoutineEmail(id);
+      setRoutineEmailMsg('✅ Rutina enviada al correo de la clienta');
+      setTimeout(() => setRoutineEmailMsg(''), 4000);
+    } catch (e) {
+      setRoutineEmailMsg('❌ ' + e.message);
+      setTimeout(() => setRoutineEmailMsg(''), 5000);
+    } finally { setSendingRoutineEmail(false); }
   }
 
   // Paso 1: limpia el editor para armar la rutina nueva desde cero (la actual sigue activa)
@@ -1010,6 +1025,20 @@ export default function ClientDetail() {
                   </>
                 )}
               </div>
+
+              {activePlanId && (
+                <div style={{ marginTop: 10, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
+                  <button onClick={sendRoutineByEmail} disabled={sendingRoutineEmail} style={{
+                    width: '100%', justifyContent: 'center', padding: '11px', borderRadius: 12,
+                    border: '1.5px solid var(--border)', background: 'var(--bg)', color: 'var(--text)',
+                    fontWeight: 700, fontSize: 13, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6,
+                  }}>{sendingRoutineEmail ? <span className="spinner" /> : '📧 Enviar rutina por correo a la clienta'}</button>
+                  <p style={{ fontSize: 11.5, color: 'var(--muted)', textAlign: 'center', margin: '6px 0 0' }}>
+                    Le llega la rutina con los videos para que la guarde (útil si algún día no puede abrir la app).
+                  </p>
+                  {routineEmailMsg && <p style={{ textAlign: 'center', fontWeight: 700, fontSize: 13, marginTop: 6, color: routineEmailMsg.startsWith('✅') ? '#2D9B5A' : '#dc2626' }}>{routineEmailMsg}</p>}
+                </div>
+              )}
             </div>
           </div>
         )

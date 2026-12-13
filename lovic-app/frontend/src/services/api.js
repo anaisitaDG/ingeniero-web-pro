@@ -172,6 +172,7 @@ export const api = {
     getWorkout:      (id)        => request(`/trainer/clients/${id}/workout`),
     saveWorkout:     (id, days, duration_days, start_date, plan_id, name)  => request(`/trainer/clients/${id}/workout`, { method: 'PUT', body: JSON.stringify({ days, duration_days, start_date, plan_id, name }) }),
     newWorkout:      (id, days, duration_days, start_date, name) => request(`/trainer/clients/${id}/workout/new`, { method: 'POST', body: JSON.stringify({ days, duration_days, start_date, name }) }),
+    sendRoutineEmail:(id)        => request(`/trainer/clients/${id}/send-routine-email`, { method: 'POST' }),
     getWorkoutPlans: (id)          => request(`/trainer/clients/${id}/workout/plans`),
     getWorkoutPlan:  (id, planId)  => request(`/trainer/clients/${id}/workout/plans/${planId}`),
     getWorkoutPlanSummary: (id, planId) => request(`/trainer/clients/${id}/workout/plans/${planId}/summary`),

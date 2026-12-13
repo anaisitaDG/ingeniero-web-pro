@@ -361,6 +361,16 @@ router.post('/clients/:id/workout/new', async (req, res) => {
         });
       } catch (e) { console.error('[new-routine push]', e.message); }
     })();
+
+    // Respaldo por correo: le mandamos la rutina completa (con videos) para que la
+    // tenga guardada aunque algún día no pueda abrir la app (en segundo plano).
+    (async () => {
+      try {
+        const { sendRoutinePlan } = require('../services/email');
+        const [[cli]] = await db.query('SELECT name, email FROM users WHERE id=? AND role="client"', [uid]);
+        if (cli?.email) await sendRoutinePlan(cli.email, cli.name, { name, start_date: startDate, days });
+      } catch (e) { console.error('[new-routine email]', e.message); }
+    })();
     return;
   } catch (e) {
     await conn.rollback();
@@ -369,6 +379,34 @@ router.post('/clients/:id/workout/new', async (req, res) => {
   } finally {
     conn.release();
   }
+});
+
+// POST /trainer/clients/:id/send-routine-email — reenvía por correo la rutina activa
+// (para cuando Lorena editó la rutina y quiere mandarle la versión nueva a la clienta).
+router.post('/clients/:id/send-routine-email', async (req, res) => {
+  try {
+    const uid = req.params.id;
+    const [[cli]] = await db.query('SELECT name, email FROM users WHERE id=? AND role="client"', [uid]);
+    if (!cli) return res.status(404).json({ error: 'Cliente no encontrado' });
+    if (!cli.email) return res.status(400).json({ error: 'La clienta no tiene correo' });
+
+    const [[plan]] = await db.query(
+      'SELECT * FROM workout_plans WHERE user_id=? AND is_active=TRUE ORDER BY created_at DESC LIMIT 1', [uid]
+    );
+    if (!plan) return res.status(400).json({ error: 'No hay rutina activa para enviar' });
+
+    const [days] = await db.query('SELECT * FROM workout_days WHERE plan_id=? ORDER BY day_order', [plan.id]);
+    for (const day of days) {
+      const [exercises] = await db.query(
+        'SELECT name, youtube_url, sets, reps, weight_kg, tracking_type FROM workout_exercises WHERE day_id=? ORDER BY exercise_order', [day.id]
+      );
+      day.exercises = exercises;
+    }
+
+    const { sendRoutinePlan } = require('../services/email');
+    await sendRoutinePlan(cli.email, cli.name, { name: plan.name, start_date: plan.start_date, days });
+    res.json({ ok: true, sentTo: cli.email });
+  } catch (e) { res.serverError(e); }
 });
 
 // GET /trainer/clients/:id/workout/plans — lista de rutinas (activa + archivadas)

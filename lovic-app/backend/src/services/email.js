@@ -558,4 +558,73 @@ async function sendTrainerPlanExpiryDigest(trainerEmail, trainerName, clients, d
   });
 }
 
-module.exports = { sendMagicLink, sendWelcome, sendWelcomeWithInstructions, notifyTrainerOnboarding, sendWeeklySummary, sendRenewalReminder, sendMeasurementUpdate, sendProgressPhotoUpdate, sendClientStats, sendNutritionAlert, sendTrainerPlanExpiryDigest };
+// Envía a la clienta su rutina por correo (respaldo imprimible, por si algún día
+// no puede entrar a la app). Incluye los días, ejercicios, series/reps y el link
+// de YouTube de cada ejercicio. plan = { name, start_date, days: [...] }.
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+async function sendRoutinePlan(clientEmail, clientName, plan) {
+  if (!clientEmail) return;
+  const appUrl = process.env.APP_URL || 'https://app.lovicgym.com';
+  const name = (clientName || '').split(/\s+/)[0] || 'crack';
+  const days = Array.isArray(plan?.days) ? plan.days : [];
+
+  const daysHtml = days.map((d, i) => {
+    const exs = (d.exercises || []).map(ex => {
+      const dose = [ex.sets ? `${ex.sets}×` : '', ex.reps || ''].join('').trim()
+        + (ex.weight_kg ? ` · ${ex.weight_kg}kg` : '');
+      const video = ex.youtube_url
+        ? `<a href="${esc(ex.youtube_url)}" style="color:#FF6B6B;text-decoration:none;font-weight:700;white-space:nowrap">▶ Ver video</a>`
+        : '';
+      return `<tr>
+        <td style="padding:8px 10px;border-top:1px solid #eee;font-size:14px;color:#1A1A1A">${esc(ex.name)}</td>
+        <td style="padding:8px 10px;border-top:1px solid #eee;font-size:13px;color:#666;white-space:nowrap">${esc(dose) || '—'}</td>
+        <td style="padding:8px 10px;border-top:1px solid #eee;text-align:right">${video}</td>
+      </tr>`;
+    }).join('');
+    const warm = d.warmup_type ? `🔥 Calentamiento: ${esc(d.warmup_type)}${d.warmup_duration ? ` (${esc(d.warmup_duration)} min)` : ''}` : '';
+    const cardio = d.cardio_type ? `🏃 Cardio: ${esc(d.cardio_type)}${d.cardio_duration ? ` (${esc(d.cardio_duration)} min)` : ''}` : '';
+    const extras = [warm, cardio].filter(Boolean).join(' &nbsp;·&nbsp; ');
+    return `
+      <div style="margin:0 0 18px">
+        <div style="background:#1A1A1A;color:#fff;padding:9px 14px;border-radius:8px 8px 0 0;font-weight:800;font-size:15px">
+          ${esc(d.day_name || `Día ${i + 1}`)}
+        </div>
+        ${extras ? `<div style="background:#fafafa;padding:7px 14px;font-size:12px;color:#777">${extras}</div>` : ''}
+        <table style="width:100%;border-collapse:collapse;background:#fff">${exs || '<tr><td style="padding:10px;color:#999;font-size:13px">Sin ejercicios</td></tr>'}</table>
+      </div>`;
+  }).join('');
+
+  await resend.emails.send({
+    from: FROM,
+    to: clientEmail,
+    subject: `💪 Tu rutina${plan?.name ? ` — ${plan.name}` : ''} · Lovic`,
+    html: `
+      <div style="font-family:'Helvetica Neue',sans-serif;max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08)">
+        <div style="background:linear-gradient(135deg,#FF6B6B,#FF8E53);padding:2rem;text-align:center">
+          <h1 style="color:#fff;margin:0;font-size:1.6rem;letter-spacing:.05em">LOVIC</h1>
+          <p style="color:rgba(255,255,255,.9);margin:.25rem 0 0;font-size:.8rem;letter-spacing:.1em">ATHLETICA GYM</p>
+        </div>
+        <div style="padding:1.8rem 1.5rem">
+          <h2 style="color:#1A1A1A;margin:0 0 .4rem">¡Hola, ${esc(name)}! 💪</h2>
+          <p style="color:#555;line-height:1.6;margin:0 0 1.4rem;font-size:14px">
+            Aquí tienes tu rutina${plan?.name ? ` <b>"${esc(plan.name)}"</b>` : ''} para que la tengas siempre a mano.
+            Guarda este correo: así puedes consultarla incluso sin abrir la app. Toca <b>"▶ Ver video"</b> en cada ejercicio para ver cómo se hace.
+          </p>
+          ${daysHtml || '<p style="color:#999">Esta rutina aún no tiene días cargados.</p>'}
+          <div style="text-align:center;margin:1.6rem 0 .5rem">
+            <a href="${appUrl}/plan" style="display:inline-block;background:linear-gradient(135deg,#FF6B6B,#FF8E53);color:#fff;padding:.8rem 2rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:.95rem">
+              Abrir en la app →
+            </a>
+          </div>
+          <p style="color:#aaa;font-size:.75rem;text-align:center;margin:1.4rem 0 0">
+            Lovic Athletica Gym · Entrena con Lorena
+          </p>
+        </div>
+      </div>
+    `,
+  });
+}
+
+module.exports = { sendMagicLink, sendWelcome, sendWelcomeWithInstructions, notifyTrainerOnboarding, sendWeeklySummary, sendRenewalReminder, sendMeasurementUpdate, sendProgressPhotoUpdate, sendClientStats, sendNutritionAlert, sendTrainerPlanExpiryDigest, sendRoutinePlan };
