@@ -361,6 +361,29 @@ function startCronJobs() {
     } catch (e) { console.error('[push] Error pagos:', e.message); }
   });
 
+  // 8am Colombia (13:00 UTC) — aviso a Lorena de las clientas que cumplen años HOY,
+  // para que las felicite. Solo a la entrenadora.
+  cron.schedule('0 13 * * *', async () => {
+    try {
+      const today = colombiaToday();
+      const [rows] = await db.query(
+        `SELECT u.name
+         FROM users u JOIN questionnaire_data q ON q.user_id = u.id
+         WHERE u.role = 'client' AND q.birth_date IS NOT NULL
+           AND MONTH(q.birth_date) = MONTH(?) AND DAY(q.birth_date) = DAY(?)`,
+        [today, today]);
+      if (!rows.length) return;
+      const [[trainer]] = await db.query(`SELECT id FROM users WHERE role='trainer' LIMIT 1`);
+      if (!trainer) return;
+      const names = rows.map(r => String(r.name).split(/\s+/)[0]).join(', ');
+      await sendToUser(trainer.id, {
+        title: rows.length === 1 ? `🎂 Hoy cumple años ${names}` : `🎂 Hoy cumplen años: ${names}`,
+        body: '¡No olvides felicitarla! 🎉',
+        url: '/trainer/clients',
+      });
+    } catch (e) { console.error('[push] Error cumpleaños:', e.message); }
+  });
+
   // 6pm Colombia (23:00 UTC) — aviso de racha en riesgo
   cron.schedule('0 23 * * *', async () => {
     try {

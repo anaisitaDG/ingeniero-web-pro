@@ -22,7 +22,7 @@ router.get('/clients', async (req, res) => {
   try {
     const [clients] = await db.query(
       `SELECT u.id, u.name, u.email, u.created_at, u.avatar_url,
-         q.main_goal, q.weight_kg AS initial_weight_kg, q.height_cm,
+         q.main_goal, q.weight_kg AS initial_weight_kg, q.height_cm, q.birth_date,
          (SELECT weight_kg FROM measurements WHERE user_id=u.id ORDER BY logged_at DESC LIMIT 1) AS current_weight_kg,
          (SELECT logged_at FROM measurements WHERE user_id=u.id ORDER BY logged_at DESC LIMIT 1) AS last_measurement,
          (SELECT MAX(tracked_date) FROM daily_tracking WHERE user_id=u.id AND workout_done=1) AS last_trained,

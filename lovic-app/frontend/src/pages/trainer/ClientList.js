@@ -28,6 +28,28 @@ function weightDiff(initial, current) {
   return diff;
 }
 
+// ── Cumpleaños: calcula quién cumple hoy y en los próximos 7 días ─────────────
+function birthdayInfo(birthDate, todayRef) {
+  if (!birthDate) return null;
+  const s = String(birthDate).slice(0, 10);
+  const [, mm, dd] = s.split('-').map(Number);
+  if (!mm || !dd) return null;
+  const y = todayRef.getFullYear();
+  const todayMid = new Date(y, todayRef.getMonth(), todayRef.getDate());
+  let next = new Date(y, mm - 1, dd);
+  if (next < todayMid) next = new Date(y + 1, mm - 1, dd);
+  const days = Math.round((next - todayMid) / 86400000);
+  const turns = next.getFullYear() - Number(s.slice(0, 4));
+  return { days, turns: turns > 0 && turns < 120 ? turns : null, isToday: days === 0 };
+}
+function upcomingBirthdays(clients) {
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  return clients
+    .map(c => ({ c, b: birthdayInfo(c.birth_date, now) }))
+    .filter(x => x.b && x.b.days <= 7)
+    .sort((a, b) => a.b.days - b.b.days);
+}
+
 // ── Radar: convierte los datos del cliente en señales de acción ───────────────
 function daysAgo(dateStr) { if (!dateStr) return null; return Math.floor((Date.now() - new Date(dateStr)) / 86400000); }
 function daysUntil(dateStr) {
@@ -170,6 +192,29 @@ export default function ClientList() {
           {summaryMsg}
         </div>
       )}
+
+      {/* Cumpleaños: hoy y esta semana */}
+      {!loading && clients.length > 0 && (() => {
+        const bdays = upcomingBirthdays(clients);
+        if (bdays.length === 0) return null;
+        const fmt = (b) => b.isToday ? '🎉 ¡Hoy!' : b.days === 1 ? 'Mañana' : `En ${b.days} días`;
+        return (
+          <div className="card" style={{ marginBottom: 20, padding: 16, borderLeft: '4px solid var(--gold, #D4AF37)' }}>
+            <p style={{ fontWeight: 800, fontSize: 15, marginBottom: 6 }}>🎂 Cumpleaños esta semana ({bdays.length})</p>
+            {bdays.map(({ c, b }, i) => (
+              <div key={c.id} onClick={() => navigate(`/trainer/clients/${c.id}`)}
+                style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 0', borderTop: i ? '1px solid var(--border)' : 'none', cursor: 'pointer' }}>
+                <span style={{ fontWeight: 700, fontSize: 14, flex: 1 }}>
+                  {c.name}{b.turns ? <span style={{ color: 'var(--muted)', fontWeight: 600 }}> · cumple {b.turns}</span> : null}
+                </span>
+                <span style={{ fontSize: 12, fontWeight: 800, padding: '3px 10px', borderRadius: 20,
+                  background: b.isToday ? '#fef3c7' : '#f3f4f6', color: b.isToday ? '#b45309' : '#6b7280' }}>{fmt(b)}</span>
+                <span style={{ color: 'var(--muted)', fontSize: 16, flexShrink: 0 }}>›</span>
+              </div>
+            ))}
+          </div>
+        );
+      })()}
 
       {/* Radar: quién necesita acción esta semana */}
       {!loading && clients.length > 0 && (() => {
