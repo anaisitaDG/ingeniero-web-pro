@@ -1,11 +1,7 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { LineChart, Line, XAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { api } from '../../services/api';
-import { useAuth } from '../../context/AuthContext';
 import ShoppingList from '../../components/ShoppingList';
-
-// Correo con acceso al botón de vista previa de diseños (debug).
-const DEBUG_EMAIL = 'hola@anaismoralesmkt.com';
 
 export default function MyPlan() {
   const [tab, setTab]         = useState('routine');
@@ -1806,6 +1802,46 @@ const SHARE_THEMES = {
 const LOVIC_IG = '@lorenafitmodel_8';
 const XMAS_PROMO = 'Esta Navidad, regala bienestar 🎄';
 
+// Nieve determinista para la tarjeta navideña (divs, para que html2canvas la capture)
+const XMAS_SNOW = (() => {
+  let s = 13;
+  const rnd = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+  return Array.from({ length: 38 }, () => ({
+    left: Math.round(rnd() * 360), top: Math.round(rnd() * 640),
+    d: 2 + Math.round(rnd() * 4), op: 0.22 + rnd() * 0.5, gold: rnd() < 0.22,
+  }));
+})();
+// Sarta de luces (arriba): colores cálidos navideños alternados
+const XMAS_LIGHTS = ['#E8C15A', '#E86A5A', '#8FD19E', '#F6F2E9', '#E8C15A', '#E86A5A', '#8FD19E', '#F6F2E9', '#E8C15A'];
+
+function XmasDecor() {
+  return (
+    <div style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', overflow: 'hidden' }}>
+      {/* Brillos dorados suaves */}
+      <div style={{ position: 'absolute', top: -70, right: -55, width: 230, height: 230, borderRadius: '50%', background: 'radial-gradient(circle, rgba(232,193,90,.18), transparent 70%)' }} />
+      <div style={{ position: 'absolute', bottom: -50, left: -45, width: 210, height: 210, borderRadius: '50%', background: 'radial-gradient(circle, rgba(232,193,90,.10), transparent 70%)' }} />
+      {/* Sarta de luces arriba */}
+      {XMAS_LIGHTS.map((c, i) => {
+        const x = 24 + i * 39;
+        const y = 10 + (i % 2 === 0 ? 0 : 7);
+        return (
+          <React.Fragment key={i}>
+            <div style={{ position: 'absolute', left: x, top: 0, width: 1, height: y + 3, background: 'rgba(246,242,233,.25)' }} />
+            <div style={{ position: 'absolute', left: x - 3, top: y, width: 7, height: 9, borderRadius: '50% 50% 50% 50%', background: c, boxShadow: `0 0 7px ${c}` }} />
+          </React.Fragment>
+        );
+      })}
+      {/* Nieve */}
+      {XMAS_SNOW.map((f, i) => (
+        <div key={i} style={{ position: 'absolute', left: f.left, top: f.top, width: f.d, height: f.d, borderRadius: '50%', background: f.gold ? '#E8C15A' : '#ffffff', opacity: f.op }} />
+      ))}
+      {/* Pinitos en las esquinas de abajo (triángulos CSS, discretos) */}
+      <div style={{ position: 'absolute', left: 16, bottom: 92, width: 0, height: 0, borderLeft: '13px solid transparent', borderRight: '13px solid transparent', borderBottom: '30px solid rgba(143,209,158,.30)' }} />
+      <div style={{ position: 'absolute', right: 16, bottom: 92, width: 0, height: 0, borderLeft: '11px solid transparent', borderRight: '11px solid transparent', borderBottom: '26px solid rgba(143,209,158,.24)' }} />
+    </div>
+  );
+}
+
 // Confeti determinista (divs, no SVG, para que html2canvas lo capture bien)
 const BDAY_CONFETTI = (() => {
   let s = 7;
@@ -1872,8 +1908,13 @@ function LovicShareCard({ data }) {
   // así Instagram no deja barras negras alrededor.
   return (
     <div style={{ width: 360, height: 640, background: T.bg, color: T.fg,
-      padding: '46px 30px 38px', display: 'flex', flexDirection: 'column',
+      position: 'relative', overflow: 'hidden',
       fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif' }}>
+
+      {data.design === 'christmas' && <XmasDecor />}
+
+      <div style={{ position: 'relative', zIndex: 1, height: '100%', boxSizing: 'border-box',
+        padding: '46px 30px 38px', display: 'flex', flexDirection: 'column' }}>
 
       {/* Encabezado (arriba) */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -1929,16 +1970,14 @@ function LovicShareCard({ data }) {
         <img src={`/brand/lovic-logo-${T.logo}.png`} alt="Lovic Athletica" style={{ height: 48, width: 'auto', display: 'block', opacity: .96 }} />
       </div>
       <div style={{ textAlign: 'center', fontSize: 10.5, fontWeight: 700, color: T.muted, letterSpacing: '.04em', marginTop: 8 }}>{LOVIC_IG}</div>
+      </div>
     </div>
   );
 }
 
 function CelebrationModal({ dayId, freeId, dayName, kcal, streak, completedDate, completedDays, onClose }) {
   const shareRef = useRef(null);
-  const [share, setShare] = useState(null); // datos de la tarjeta de marca (3 diseños)
-  const [preview, setPreview] = useState(null); // vista previa de diseño (debug)
-  const { user } = useAuth();
-  const debug = user?.email === DEBUG_EMAIL; // botón de prueba solo para tu cuenta
+  const [share, setShare] = useState(null); // datos de la tarjeta de marca (el backend decide el diseño)
   // Fecha de referencia = la del entrenamiento completado (no la de hoy). Así, si
   // registras el sábado un día domingo, la tarjeta muestra el sábado correctamente.
   const refDate = completedDate ? new Date(`${completedDate}T00:00:00`) : new Date();
@@ -2016,7 +2055,7 @@ function CelebrationModal({ dayId, freeId, dayName, kcal, streak, completedDate,
           borderRadius: 24,
           padding: '28px 24px',
         }}>
-          {share ? <LovicShareCard data={{ ...share, kcal: (kcal && kcal > 0) ? Math.round(kcal) : share.kcal, design: preview || share.design }} /> : <>
+          {share ? <LovicShareCard data={{ ...share, kcal: (kcal && kcal > 0) ? Math.round(kcal) : share.kcal }} /> : <>
           {/* Trofeo y título */}
           <div style={{ textAlign: 'center', marginBottom: 20 }}>
             <div style={{ fontSize: 60, lineHeight: 1, marginBottom: 10 }}>{milestone ? '🏅' : '🏆'}</div>
@@ -2083,17 +2122,6 @@ function CelebrationModal({ dayId, freeId, dayName, kcal, streak, completedDate,
           </div>
           </>}
         </div>
-
-        {debug && share && (
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
-            {['christmas', 'birthday', 'coral', 'dark', 'night'].map(d => (
-              <button key={d} onClick={() => setPreview(preview === d ? null : d)} style={{
-                padding: '7px 12px', borderRadius: 10, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 700,
-                background: (preview || share.design) === d ? '#FF6B4A' : 'rgba(255,255,255,0.12)', color: '#fff',
-              }}>{d === 'birthday' ? '🎂 Cumple' : d}</button>
-            ))}
-          </div>
-        )}
 
         <button onClick={handleShare} style={{
           background: '#FF6B4A', color: '#fff', border: 'none', borderRadius: 16,

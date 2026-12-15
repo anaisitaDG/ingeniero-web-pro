@@ -488,10 +488,9 @@ router.get('/share/:dayId', async (req, res) => {
        FROM questionnaire_data WHERE user_id=? AND birth_date IS NOT NULL`, [uid]);
     const isBirthday = req.query.test === 'bday' || !!(bdRow && Number(bdRow.isbday) === 1);
 
-    // ¿Estamos en la promo de Navidad? Del 17 al 31 de diciembre (hora Colombia). ?test=xmas lo fuerza.
+    // Navidad: TODO diciembre (hora Colombia). Desde el 1 de enero vuelve la rotación. ?test=xmas lo fuerza.
     const colNow = new Date(Date.now() - 5 * 3600 * 1000);
-    const isChristmas = req.query.test === 'xmas' ||
-      (colNow.getUTCMonth() === 11 && colNow.getUTCDate() >= 17 && colNow.getUTCDate() <= 31);
+    const isChristmas = req.query.test === 'xmas' || colNow.getUTCMonth() === 11;
 
     // Diseño: cumpleaños manda; luego Navidad; si no, rota en cada compartir
     let design;
@@ -521,7 +520,8 @@ router.get('/share-free/:id', async (req, res) => {
   try {
     const uid = req.user.id;
     const [[sess]] = await db.query(
-      'SELECT id, name, session_date, exercises FROM free_workout_logs WHERE id=? AND user_id=?',
+      `SELECT id, name, DATE_FORMAT(session_date,'%Y-%m-%d') AS session_date, exercises
+         FROM free_workout_logs WHERE id=? AND user_id=?`,
       [req.params.id, uid]);
     if (!sess) return res.status(404).json({ error: 'Sesión no encontrada' });
 
@@ -569,8 +569,7 @@ router.get('/share-free/:id', async (req, res) => {
        FROM questionnaire_data WHERE user_id=? AND birth_date IS NOT NULL`, [uid]);
     const isBirthday = req.query.test === 'bday' || !!(bdRow && Number(bdRow.isbday) === 1);
     const colNow = new Date(Date.now() - 5 * 3600 * 1000);
-    const isChristmas = req.query.test === 'xmas' ||
-      (colNow.getUTCMonth() === 11 && colNow.getUTCDate() >= 17 && colNow.getUTCDate() <= 31);
+    const isChristmas = req.query.test === 'xmas' || colNow.getUTCMonth() === 11;
 
     let design;
     if (isBirthday) design = 'birthday';
