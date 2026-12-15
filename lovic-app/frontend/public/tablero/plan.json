@@ -82,7 +82,12 @@
    "t": "Promo de Navidad: tu primer mes por $230.000",
    "rid": null,
    "vo": false,
-   "capok": true
+   "capok": true,
+   "fotod": "2026-12-15",
+   "fotoone": [
+    "o1",
+    "o2"
+   ]
   },
   {
    "id": "p20261217hhistoriasa",
@@ -246,7 +251,11 @@
    "t": "Regala entrenamiento: 1 o 3 meses",
    "rid": null,
    "vo": false,
-   "capok": true
+   "capok": true,
+   "fotod": "2026-12-15",
+   "fotoone": [
+    "o3"
+   ]
   },
   {
    "id": "p20261222hregalaentre",
@@ -587,7 +596,7 @@
     "Textos y diseño de las historias",
     "IA",
     -1,
-    "Están en Guía → Historias de venta"
+    "Están en la pestaña Historias, en el día: cada una con lo que dice Lorena en el recuadro 🗣️"
    ],
    [
     "pub",
