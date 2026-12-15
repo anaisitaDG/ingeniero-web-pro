@@ -2047,6 +2047,7 @@ function CelebrationModal({ dayId, dayName, kcal, streak, completedDate, complet
               <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)', fontWeight: 600 }}>#LovicGym #YoEntreno</span>
               <span style={{ fontSize: 14, fontWeight: 900, color: '#ffffff' }}>LOVIC</span>
             </div>
+            <div style={{ textAlign: 'center', fontSize: 10.5, fontWeight: 700, color: 'rgba(255,255,255,.9)', letterSpacing: '.04em', marginTop: 10 }}>{LOVIC_IG}</div>
           </div>
           </>}
         </div>
