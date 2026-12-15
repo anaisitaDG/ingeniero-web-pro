@@ -256,16 +256,17 @@ router.get('/activity/:dayId', async (req, res) => {
 router.post('/free', async (req, res) => {
   try {
     const uid = req.user.id;
-    const { exercises, note, date } = req.body;
+    const { exercises, note, date, name } = req.body;
     if (!Array.isArray(exercises) || exercises.length === 0)
       return res.status(400).json({ error: 'Se requiere al menos un ejercicio' });
     const session_date = date || colombiaToday();
+    const sessionName = (name && String(name).trim()) ? String(name).trim().slice(0, 120) : null;
 
     const id = uuidv4();
     await db.query(
-      `INSERT INTO free_workout_logs (id, user_id, session_date, note, exercises)
-       VALUES (?, ?, ?, ?, ?)`,
-      [id, uid, session_date, note || null, JSON.stringify(exercises)]
+      `INSERT INTO free_workout_logs (id, user_id, session_date, name, note, exercises)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [id, uid, session_date, sessionName, note || null, JSON.stringify(exercises)]
     );
 
     await db.query(

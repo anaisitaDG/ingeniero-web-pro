@@ -140,11 +140,12 @@ export default function MyPlan() {
           <div style={{ marginTop: 20, borderTop: '2px dashed var(--border)', paddingTop: 20 }}>
             <p style={{ fontWeight: 700, fontSize: 15, marginBottom: 4 }}>🆓 ¿Entrenaste algo diferente hoy?</p>
             <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 14 }}>Registra aquí cualquier actividad fuera de tu rutina asignada.</p>
-            <FreeWorkout weightFactor={weightFactor} bodyWeight={bodyWeight} onCompleted={(kcal, date) => {
+            <FreeWorkout weightFactor={weightFactor} bodyWeight={bodyWeight} onCompleted={(kcal, date, name) => {
+              const dayName = (name && name.trim()) ? name.trim() : 'Entrenamiento libre';
               api.dashboard.get().then(d => {
-                setCelebration({ dayName: 'Entrenamiento libre', kcal, streak: d.streak || streak, date });
+                setCelebration({ dayName, kcal, streak: d.streak || streak, date });
                 setStreak(d.streak || streak);
-              }).catch(() => setCelebration({ dayName: 'Entrenamiento libre', kcal, streak, date }));
+              }).catch(() => setCelebration({ dayName, kcal, streak, date }));
             }} />
           </div>
         </>
@@ -1546,6 +1547,7 @@ function freeKcal(exs, bodyWeight = 65) {
 function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
   const [open, setOpen] = useState(false);
   const [exercises, setExercises] = useState([emptyExercise()]);
+  const [name, setName] = useState('');
   const [note, setNote] = useState('');
   const [date, setDate] = useState(new Date().toLocaleDateString('en-CA'));
   const [saving, setSaving] = useState(false);
@@ -1575,7 +1577,8 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
         if (e.type === 'cardio')   { base.duration_mins = Number(e.duration_mins)||null; }
         return base;
       });
-      await api.workout.saveFree(payload, note || null, date);
+      const sessionName = name.trim();
+      await api.workout.saveFree(payload, note || null, date, sessionName || null);
       // refresh history
       const r = await api.workout.getFree(); setSessions(r.sessions || []);
       // calc kcal approx (ajustado al peso corporal)
@@ -1586,8 +1589,8 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
         const effReps = (e.sets || (e.type === 'time' ? 1 : 3)) * ((e.reps || 0) + (e.duration_secs || 0) / 3 || (e.type === 'time' ? 0 : 10));
         return sum + effReps * (bodyWeight * 0.01 + (e.weight_kg || 0) * 0.004);
       }, 0);
-      setExercises([emptyExercise()]); setNote(''); setOpen(false);
-      onCompleted(Math.round(kcal), date);
+      setExercises([emptyExercise()]); setNote(''); setName(''); setOpen(false);
+      onCompleted(Math.round(kcal), date, sessionName);
     } catch (e) { alert(e.message); }
     finally { setSaving(false); }
   }
@@ -1625,7 +1628,8 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
               .toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'short' });
             return (
               <div key={s.id} style={{ background: 'var(--bg)', borderRadius: 12, padding: '12px 14px', marginBottom: 8 }}>
-                <p style={{ fontWeight: 700, fontSize: 13, color: 'var(--coral)', marginBottom: 6, textTransform: 'capitalize' }}>{dateLabel}</p>
+                {s.name && <p style={{ fontWeight: 800, fontSize: 14, marginBottom: 2 }}>{s.name}</p>}
+                <p style={{ fontWeight: 700, fontSize: 12.5, color: 'var(--coral)', marginBottom: 6, textTransform: 'capitalize' }}>{dateLabel}</p>
                 {s.note && <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 6, fontStyle: 'italic' }}>"{s.note}"</p>}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {exs.map((e, i) => (
@@ -1637,7 +1641,7 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
                     </p>
                   ))}
                 </div>
-                <button onClick={() => onCompleted(Math.round(freeKcal(exs, bodyWeight)), String(s.session_date).slice(0, 10))} style={{
+                <button onClick={() => onCompleted(Math.round(freeKcal(exs, bodyWeight)), String(s.session_date).slice(0, 10), s.name || '')} style={{
                   marginTop: 10, width: '100%', background: 'var(--coral-light)', border: 'none', borderRadius: 10,
                   padding: '9px', fontSize: 13, fontWeight: 700, color: 'var(--coral)', cursor: 'pointer',
                 }}>📤 Compartir tarjeta</button>
@@ -1649,6 +1653,14 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
 
       {open && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {/* Nombre del entrenamiento */}
+          <div>
+            <label style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600, display: 'block', marginBottom: 4 }}>NOMBRE (opcional)</label>
+            <input className="input" placeholder="Ej: Pierna en el hotel, Cardio mañanero…" value={name}
+              onChange={e => setName(e.target.value)} maxLength={120}
+              style={{ fontSize: 13, padding: '8px 10px', fontWeight: 600 }} />
+          </div>
+
           {/* Date picker */}
           <div>
             <label style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600, display: 'block', marginBottom: 4 }}>FECHA</label>

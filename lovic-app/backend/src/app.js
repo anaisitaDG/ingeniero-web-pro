@@ -200,6 +200,7 @@ const db = require('./database/db');
         INDEX idx_user_date (user_id, session_date)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
     `);
+    await db.query(`ALTER TABLE free_workout_logs ADD COLUMN IF NOT EXISTS name VARCHAR(120)`).catch(() => {});
     await db.query(`
       CREATE TABLE IF NOT EXISTS meal_plan_days (
         id          VARCHAR(36) PRIMARY KEY,

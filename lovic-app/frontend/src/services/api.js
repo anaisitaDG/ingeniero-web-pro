@@ -140,7 +140,7 @@ export const api = {
     saveActivity:   (day_id, type, activity_name, duration_mins) => request('/workout/activity', { method: 'POST', body: JSON.stringify({ day_id, type, activity_name, duration_mins, date: new Date().toLocaleDateString('en-CA') }) }),
     deleteActivity: (day_id, type) => request('/workout/activity', { method: 'DELETE', body: JSON.stringify({ day_id, type, date: new Date().toLocaleDateString('en-CA') }) }),
     getActivity:    (dayId) => request(`/workout/activity/${dayId}`),
-    saveFree:       (exercises, note, date) => request('/workout/free', { method: 'POST', body: JSON.stringify({ exercises, note, date }) }),
+    saveFree:       (exercises, note, date, name) => request('/workout/free', { method: 'POST', body: JSON.stringify({ exercises, note, date, name }) }),
     getFree:        () => request('/workout/free'),
     addExtraExercise:  (day_id, name, sets, date) => request('/workout/extra-exercise', { method: 'POST', body: JSON.stringify({ day_id, name, sets, date: date || new Date().toLocaleDateString('en-CA') }) }),
     getExtraExercises: (dayId, date) => request(`/workout/extra-exercises/${dayId}?date=${date || new Date().toLocaleDateString('en-CA')}`),
