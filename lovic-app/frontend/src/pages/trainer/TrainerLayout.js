@@ -4,11 +4,58 @@ import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
 import Avatar from '../../components/Avatar';
 
+// Modal para que Lorena cree/cambie su contraseña (para entrar sin link y para el tablero)
+function TrainerPasswordModal({ onClose }) {
+  const [pw, setPw] = useState('');
+  const [pw2, setPw2] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState('');
+
+  async function save(e) {
+    e.preventDefault();
+    if (pw !== pw2) { setMsg('Las contraseñas no coinciden'); return; }
+    if (pw.length < 6) { setMsg('Mínimo 6 caracteres'); return; }
+    setSaving(true);
+    try {
+      const r = await api.auth.setPassword(pw);
+      if (r.error) throw new Error(r.error);
+      setMsg('✅ Contraseña guardada. Ya puedes entrar con tu correo y esta contraseña (también en el tablero).');
+      setPw(''); setPw2('');
+    } catch (err) { setMsg(err.message); }
+    finally { setSaving(false); }
+  }
+
+  return (
+    <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.6)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+      <div onClick={e => e.stopPropagation()} className="card" style={{ maxWidth: 380, width: '100%' }}>
+        <p style={{ fontWeight: 800, marginBottom: 6, fontSize: 16 }}>🔑 Tu contraseña</p>
+        <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 14 }}>
+          Crea una contraseña para entrar con tu correo sin el link del correo — y para abrir el tablero de marketing.
+        </p>
+        <form onSubmit={save}>
+          <input className="input" type="password" autoComplete="new-password" placeholder="Nueva contraseña" value={pw}
+            onChange={e => setPw(e.target.value)} style={{ marginBottom: 10 }} />
+          <input className="input" type="password" autoComplete="new-password" placeholder="Repite la contraseña" value={pw2}
+            onChange={e => setPw2(e.target.value)} style={{ marginBottom: 12 }} />
+          {msg && <p style={{ fontSize: 13, marginBottom: 10, color: msg.startsWith('✅') ? 'var(--green)' : 'var(--coral)' }}>{msg}</p>}
+          <div style={{ display: 'flex', gap: 10 }}>
+            <button className="btn-primary" type="submit" disabled={saving} style={{ flex: 1, justifyContent: 'center' }}>
+              {saving ? <span className="spinner" /> : 'Guardar'}
+            </button>
+            <button type="button" className="btn-ghost" onClick={onClose} style={{ flex: 1, justifyContent: 'center' }}>Cerrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 export default function TrainerLayout() {
   const { user, logout, setUser } = useAuth();
   const navigate = useNavigate();
   const fileRef = useRef(null);
   const [busy, setBusy] = useState(false);
+  const [showPw, setShowPw] = useState(false);
 
   async function pickAvatar(e) {
     const file = e.target.files?.[0];
@@ -64,9 +111,12 @@ export default function TrainerLayout() {
             <Avatar user={user} size={32} />
           </button>
           <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={pickAvatar} />
+          <button className="btn-ghost" onClick={() => setShowPw(true)} style={{ fontSize: 13 }} title="Crear o cambiar tu contraseña">🔑 Contraseña</button>
           <button className="btn-ghost" onClick={() => { logout(); navigate('/login'); }} style={{ fontSize: 13 }}>Salir</button>
         </div>
       </header>
+
+      {showPw && <TrainerPasswordModal onClose={() => setShowPw(false)} />}
 
       <main style={{ maxWidth: 900, margin: '0 auto', padding: '24px 20px' }}>
         <Outlet />
