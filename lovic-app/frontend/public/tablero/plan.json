@@ -1,9 +1,123 @@
 {
- "version": "2026-12-09",
+ "version": "2026-12-14a",
  "posts": [
   {
-   "id": "p20261210relerrordel",
-   "d": "2026-12-10",
+   "id": "p20261211cfoto1laque",
+   "d": "2026-12-12",
+   "time": "18:00",
+   "k": "c",
+   "t": "Foto 1: la que ven. Lo que no ven…",
+   "rid": null,
+   "vo": false,
+   "capok": true,
+   "d0": "2026-12-11"
+  },
+  {
+   "id": "p20261214hhistoriasd",
+   "d": "2026-12-14",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias de venta: el problema",
+   "rid": null,
+   "vo": false,
+   "hn": 5
+  },
+  {
+   "id": "p20261216rloquenoves",
+   "d": "2026-12-15",
+   "time": "12:00",
+   "k": "r",
+   "t": "Lo que no ves del posing",
+   "rid": "vloquenovesdelposin",
+   "vo": false,
+   "filmed": "Medellín, 3 dic",
+   "d0": "2026-12-16",
+   "noteaser": true,
+   "sharetxt": "Ayer me dijeron que sí, aquí está 👇"
+  },
+  {
+   "id": "p20261215cloquedesea",
+   "d": "2026-12-15",
+   "time": "18:00",
+   "k": "c",
+   "t": "Lo que desearía haber sabido al empezar a entrenar glúteo",
+   "rid": null,
+   "vo": false,
+   "capok": true,
+   "fotod": "2026-12-15",
+   "fotoone": [
+    "o13"
+   ]
+  },
+  {
+   "id": "p20261215hcuentaregre",
+   "d": "2026-12-15",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Martes: cuenta regresiva para el jueves",
+   "rid": null,
+   "vo": false,
+   "hn": 4
+  },
+  {
+   "id": "p20261216hhistoriasu",
+   "d": "2026-12-16",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: un día con Lorena",
+   "rid": null,
+   "vo": false,
+   "hn": 5
+  },
+  {
+   "id": "p20261220rpovlafotod",
+   "d": "2026-12-16",
+   "time": "18:00",
+   "k": "r",
+   "t": "POV: la foto del plato",
+   "rid": "vpovtucoachtepidela",
+   "vo": false,
+   "filmed": "Medellín, 3 dic",
+   "d0": "2026-12-20"
+  },
+  {
+   "id": "p20261217ccuposfunda",
+   "d": "2026-12-17",
+   "time": "18:00",
+   "k": "c",
+   "t": "Promo de Navidad: tu primer mes por $230.000",
+   "rid": null,
+   "vo": false,
+   "capok": true,
+   "fotod": "2026-12-15",
+   "fotoone": [
+    "o1",
+    "o2"
+   ]
+  },
+  {
+   "id": "p20261217hhistoriasa",
+   "d": "2026-12-17",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: lanzamiento de la promo de Navidad",
+   "rid": null,
+   "vo": false,
+   "hn": 6
+  },
+  {
+   "id": "p20261218hloqueteffre",
+   "d": "2026-12-18",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Viernes: lo que te frena",
+   "rid": null,
+   "vo": false,
+   "hn": 4
+  },
+  {
+   "id": "p20261218rhipthrust",
+   "d": "2026-12-18",
    "time": "18:00",
    "k": "r",
    "t": "El error del hip thrust",
@@ -31,110 +145,43 @@
      "say": "Guárdalo para tu próximo día de glúteo."
     }
    ],
-   "filmed": "Medellín, 3 dic"
+   "filmed": "Medellín, 3 dic",
+   "d0": "2026-12-10",
+   "vod": "2026-12-15"
   },
   {
-   "id": "p20261211cfoto1laque",
-   "d": "2026-12-12",
+   "id": "p20261219celcardioen",
+   "d": "2026-12-19",
    "time": "18:00",
    "k": "c",
-   "t": "Foto 1: la que ven. Lo que no ven…",
-   "rid": null,
-   "vo": false,
-   "capok": true,
-   "d0": "2026-12-11"
-  },
-  {
-   "id": "p20261214hhistoriasd",
-   "d": "2026-12-14",
-   "time": "18:00",
-   "k": "h",
-   "t": "Historias de venta: el problema",
-   "rid": null,
-   "vo": false,
-   "hn": 5
-  },
-  {
-   "id": "p20261214rpesomuerto",
-   "d": "2026-12-14",
-   "time": "18:00",
-   "k": "r",
-   "t": "Peso muerto rumano",
-   "rid": "vpesomuertorumanose",
-   "vo": true,
-   "vo_script": [
-    {
-     "when": "Gancho · sobre la toma A",
-     "say": "Si el peso muerto rumano lo sientes en la espalda, lo estás haciendo mal."
-    },
-    {
-     "when": "Toma A · la mal hecha",
-     "say": "Si bajas doblando la espalda, la carga se va a la lumbar."
-    },
-    {
-     "when": "Toma B · la bien hecha",
-     "say": "Lleva la cadera atrás, como si cerraras una puerta con la cola."
-    },
-    {
-     "when": "Toma C · el cierre",
-     "say": "Y baja hasta sentir el estiramiento atrás, no hasta el piso. Guárdalo."
-    }
-   ],
-   "filmed": "Medellín, 3 dic"
-  },
-  {
-   "id": "p20261215cloquedesea",
-   "d": "2026-12-15",
-   "time": "18:00",
-   "k": "c",
-   "t": "Lo que desearía haber sabido al empezar a entrenar glúteo",
+   "t": "¿El cardio en ayunas quema más grasa?",
    "rid": null,
    "vo": false,
    "capok": true
   },
   {
-   "id": "p20261216hhistoriasu",
-   "d": "2026-12-16",
+   "id": "p20261219hentrenoyreg",
+   "d": "2026-12-19",
    "time": "18:00",
    "k": "h",
-   "t": "Historias: un día con Lorena",
+   "t": "Historias: Sábado: entreno y regalo",
    "rid": null,
    "vo": false,
-   "hn": 5
+   "hn": 4
   },
   {
-   "id": "p20261216rloquenoves",
-   "d": "2026-12-16",
-   "time": "18:00",
-   "k": "r",
-   "t": "Lo que no ves del posing",
-   "rid": "vloquenovesdelposin",
-   "vo": false,
-   "filmed": "Medellín, 3 dic"
-  },
-  {
-   "id": "p20261217ccuposfunda",
-   "d": "2026-12-17",
-   "time": "18:00",
-   "k": "c",
-   "t": "Cupos fundadores",
-   "rid": null,
-   "vo": false,
-   "capok": true
-  },
-  {
-   "id": "p20261217hhistoriasa",
-   "d": "2026-12-17",
+   "id": "p20261220hhistoriasl",
+   "d": "2026-12-20",
    "time": "18:00",
    "k": "h",
-   "t": "Historias: anuncio de cupos fundadores",
+   "t": "Historias: la app",
    "rid": null,
    "vo": false,
    "hn": 5
   },
   {
    "id": "p20261212rsentadilla",
-   "d": "2026-12-18",
+   "d": "2026-12-20",
    "time": "18:00",
    "k": "r",
    "t": "Sentadilla búlgara: ¿pie cerca o lejos?",
@@ -159,37 +206,8 @@
     }
    ],
    "filmed": "Medellín, 3 dic",
-   "d0": "2026-12-12"
-  },
-  {
-   "id": "p20261219celcardioen",
-   "d": "2026-12-19",
-   "time": "18:00",
-   "k": "c",
-   "t": "¿El cardio en ayunas quema más grasa?",
-   "rid": null,
-   "vo": false,
-   "capok": true
-  },
-  {
-   "id": "p20261220hhistoriasl",
-   "d": "2026-12-20",
-   "time": "18:00",
-   "k": "h",
-   "t": "Historias: la app",
-   "rid": null,
-   "vo": false,
-   "hn": 5
-  },
-  {
-   "id": "p20261220rpovlafotod",
-   "d": "2026-12-20",
-   "time": "18:00",
-   "k": "r",
-   "t": "POV: la foto del plato",
-   "rid": "vpovtucoachtepidela",
-   "vo": false,
-   "filmed": "Medellín, 3 dic"
+   "d0": "2026-12-12",
+   "vod": "2026-12-15"
   },
   {
    "id": "p20261221hhistoriasn",
@@ -202,8 +220,150 @@
    "hn": 5
   },
   {
-   "id": "p20261221rabduccione",
+   "id": "p20261214rpesomuerto",
    "d": "2026-12-21",
+   "time": "18:00",
+   "k": "r",
+   "t": "Peso muerto rumano",
+   "rid": "vpesomuertorumanose",
+   "vo": true,
+   "vo_script": [
+    {
+     "when": "Gancho · sobre la toma A",
+     "say": "Si el peso muerto rumano lo sientes en la espalda, lo estás haciendo mal."
+    },
+    {
+     "when": "Toma A · la mal hecha",
+     "say": "Si bajas doblando la espalda, la carga se va a la lumbar."
+    },
+    {
+     "when": "Toma B · la bien hecha",
+     "say": "Lleva la cadera atrás, como si cerraras una puerta con la cola."
+    },
+    {
+     "when": "Toma C · el cierre",
+     "say": "Y baja hasta sentir el estiramiento atrás, no hasta el piso. Guárdalo."
+    }
+   ],
+   "filmed": "Medellín, 3 dic",
+   "d0": "2026-12-14",
+   "vod": "2026-12-15"
+  },
+  {
+   "id": "p20261222carranquevi",
+   "d": "2026-12-22",
+   "time": "18:00",
+   "k": "c",
+   "t": "Regala entrenamiento: 1 o 3 meses",
+   "rid": null,
+   "vo": false,
+   "capok": true,
+   "fotod": "2026-12-15",
+   "fotoone": [
+    "o3"
+   ]
+  },
+  {
+   "id": "p20261222hregalaentre",
+   "d": "2026-12-22",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Martes: regala entrenamiento",
+   "rid": null,
+   "vo": false,
+   "hn": 5
+  },
+  {
+   "id": "p20261223hultimallam",
+   "d": "2026-12-23",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: última llamada para regalar",
+   "rid": null,
+   "vo": false,
+   "hn": 3
+  },
+  {
+   "id": "p20261223rnavidadsin",
+   "d": "2026-12-23",
+   "time": "18:00",
+   "k": "r",
+   "t": "Navidad sin dejar la natilla",
+   "rid": "vcmocomeunaatletaen",
+   "vo": false
+  },
+  {
+   "id": "p20261224hnochebuena",
+   "d": "2026-12-24",
+   "time": "18:00",
+   "k": "h",
+   "t": "Nochebuena: solo cercanía",
+   "rid": null,
+   "vo": false,
+   "hn": 3
+  },
+  {
+   "id": "p20261225hnavidadsolo",
+   "d": "2026-12-25",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Navidad: solo cercanía",
+   "rid": null,
+   "vo": false,
+   "hn": 3
+  },
+  {
+   "id": "p20261226hvolversincu",
+   "d": "2026-12-26",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Sábado: volver sin culpa",
+   "rid": null,
+   "vo": false,
+   "hn": 4
+  },
+  {
+   "id": "p20261226rrespuestaa",
+   "d": "2026-12-26",
+   "time": "18:00",
+   "k": "r",
+   "t": "Respuesta a una pregunta",
+   "rid": "vrespuestaaunapregu",
+   "vo": false
+  },
+  {
+   "id": "p20261227ctuplanpara",
+   "d": "2026-12-27",
+   "time": "18:00",
+   "k": "c",
+   "t": "Tu plan para enero",
+   "rid": null,
+   "vo": false,
+   "capok": true
+  },
+  {
+   "id": "p20261227htuplanparae",
+   "d": "2026-12-27",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Domingo: tu plan para enero",
+   "rid": null,
+   "vo": false,
+   "hn": 3
+  },
+  {
+   "id": "p20261228hhistoriasp",
+   "d": "2026-12-28",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: preventa de enero + el mes a $230.000",
+   "rid": null,
+   "vo": false,
+   "hn": 5
+  },
+  {
+   "id": "p20261221rabduccione",
+   "d": "2026-12-28",
    "time": "18:00",
    "k": "r",
    "t": "Abducción en máquina",
@@ -227,65 +387,19 @@
      "say": "Prueba las dos y dime cuál sientes más."
     }
    ],
-   "filmed": "Medellín, 3 dic"
+   "filmed": "Medellín, 3 dic",
+   "d0": "2026-12-21",
+   "vod": "2026-12-15"
   },
   {
-   "id": "p20261222carranquevi",
-   "d": "2026-12-22",
-   "time": "18:00",
-   "k": "c",
-   "t": "Arranque VIP",
-   "rid": null,
-   "vo": false,
-   "capok": true
-  },
-  {
-   "id": "p20261223rnavidadsin",
-   "d": "2026-12-23",
-   "time": "18:00",
-   "k": "r",
-   "t": "Navidad sin dejar la natilla",
-   "rid": "vcmocomeunaatletaen",
-   "vo": false
-  },
-  {
-   "id": "p20261224hnochebuena",
-   "d": "2026-12-24",
+   "id": "p20261229hasientrenan",
+   "d": "2026-12-29",
    "time": "18:00",
    "k": "h",
-   "t": "Nochebuena: solo cercanía",
+   "t": "Historias: Martes: así entrenan conmigo",
    "rid": null,
    "vo": false,
-   "hn": 3
-  },
-  {
-   "id": "p20261226rrespuestaa",
-   "d": "2026-12-26",
-   "time": "18:00",
-   "k": "r",
-   "t": "Respuesta a una pregunta",
-   "rid": "vrespuestaaunapregu",
-   "vo": false
-  },
-  {
-   "id": "p20261227ctuplanpara",
-   "d": "2026-12-27",
-   "time": "18:00",
-   "k": "c",
-   "t": "Tu plan para enero",
-   "rid": null,
-   "vo": false,
-   "capok": true
-  },
-  {
-   "id": "p20261228hhistoriasp",
-   "d": "2026-12-28",
-   "time": "18:00",
-   "k": "h",
-   "t": "Historias: preventa de enero",
-   "rid": null,
-   "vo": false,
-   "hn": 5
+   "hn": 4
   },
   {
    "id": "p20261229rmismascalo",
@@ -305,6 +419,26 @@
    "rid": null,
    "vo": false,
    "capok": true
+  },
+  {
+   "id": "p20261230hmi2026compe",
+   "d": "2026-12-30",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Miércoles: mi 2026",
+   "rid": null,
+   "vo": false,
+   "hn": 4
+  },
+  {
+   "id": "p20261231hultimodia2",
+   "d": "2026-12-31",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: último día del mes a $230.000",
+   "rid": null,
+   "vo": false,
+   "hn": 3
   },
   {
    "id": "p20261218rpreentreno",
@@ -468,7 +602,7 @@
     "Textos y diseño de las historias",
     "IA",
     -1,
-    "Están en Guía → Historias de venta"
+    "Están en la pestaña Historias, en el día: cada una con lo que dice Lorena en el recuadro 🗣️"
    ],
    [
     "pub",
@@ -613,16 +747,10 @@
   {
    "date": "2026-12-13",
    "di": 4,
-   "title": "Descanso",
+   "title": "Domingo libre",
    "items": [
     {
      "n": 1,
-     "time": "12:30",
-     "label": "Domingo de descanso y meal prep 🍱",
-     "poll": false
-    },
-    {
-     "n": 2,
      "time": "20:00",
      "label": "Encuesta: ¿Qué te enseño esta semana?",
      "poll": true
