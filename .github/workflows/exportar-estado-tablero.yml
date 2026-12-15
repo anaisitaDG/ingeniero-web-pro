@@ -1,7 +1,7 @@
 # Exporta el ESTADO del tablero de marketing a un archivo del repo, para que el
 # asistente de marketing (que solo alcanza GitHub, no el servidor) lo pueda leer.
 #
-# Qué hace: 3 veces al día le pide al servidor una copia de SOLO el estado del
+# Qué hace: cada 30 minutos le pide al servidor una copia de SOLO el estado del
 # tablero (sem/posts/tareas/cfg — nunca datos de clientas) con un token, y guarda
 # marketing-export/tablero-estado.json en el repo.
 # Qué NO hace: no toca la app, no corre deploy.sh, no publica nada al público
@@ -14,8 +14,11 @@ name: Exportar estado del tablero
 
 on:
   schedule:
-    # 3x al día en UTC ≈ 6am, 2pm y 10pm hora Colombia
-    - cron: '17 3,11,19 * * *'
+    # Cada 30 minutos (minutos 7 y 37, para no caer en la hora en punto, que es
+    # cuando GitHub más retrasa o salta los cron). Con 3 al día, GitHub saltó
+    # 2 de las 3 corridas del 14 de diciembre y el asistente quedó viendo el
+    # estado de la madrugada. Cada corrida solo guarda si algo cambió.
+    - cron: '7,37 * * * *'
   workflow_dispatch: {}
 
 permissions:
