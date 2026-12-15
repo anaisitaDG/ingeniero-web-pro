@@ -1566,6 +1566,7 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
   function removeExercise(i) { setExercises(prev => prev.filter((_, j) => j !== i)); }
 
   async function save() {
+    if (!name.trim()) { alert('Ponle un nombre a tu entrenamiento (ej: Pierna en el hotel)'); return; }
     const valid = exercises.filter(e => e.name.trim());
     if (valid.length === 0) return;
     setSaving(true);
@@ -1655,7 +1656,7 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {/* Nombre del entrenamiento */}
           <div>
-            <label style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600, display: 'block', marginBottom: 4 }}>NOMBRE (opcional)</label>
+            <label style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600, display: 'block', marginBottom: 4 }}>NOMBRE DEL ENTRENAMIENTO</label>
             <input className="input" placeholder="Ej: Pierna en el hotel, Cardio mañanero…" value={name}
               onChange={e => setName(e.target.value)} maxLength={120}
               style={{ fontSize: 13, padding: '8px 10px', fontWeight: 600 }} />
@@ -1749,8 +1750,8 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
           <input className="input" placeholder="Nota opcional (ej: Hotel en Madrid)" value={note}
             onChange={e => setNote(e.target.value)} style={{ fontSize: 13, padding: '9px 12px' }} />
 
-          <button className="btn-primary" onClick={save} disabled={saving}
-            style={{ width: '100%', justifyContent: 'center' }}>
+          <button className="btn-primary" onClick={save} disabled={saving || !name.trim()}
+            style={{ width: '100%', justifyContent: 'center', opacity: (saving || !name.trim()) ? 0.6 : 1 }}>
             {saving ? <><span className="spinner" /> Guardando…</> : '✓ Guardar entrenamiento'}
           </button>
         </div>
