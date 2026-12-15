@@ -24,8 +24,8 @@
   },
   {
    "id": "p20261216rloquenoves",
-   "d": "2026-12-14",
-   "time": "18:00",
+   "d": "2026-12-15",
+   "time": "12:00",
    "k": "r",
    "t": "Lo que no ves del posing",
    "rid": "vloquenovesdelposin",
@@ -41,7 +41,11 @@
    "t": "Lo que desearía haber sabido al empezar a entrenar glúteo",
    "rid": null,
    "vo": false,
-   "capok": true
+   "capok": true,
+   "fotod": "2026-12-15",
+   "fotoone": [
+    "o13"
+   ]
   },
   {
    "id": "p20261215hcuentaregre",
