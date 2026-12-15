@@ -1533,6 +1533,16 @@ function emptyExercise() {
   return { name: '', type: 'strength', sets: '', reps: '', weight_kg: '', duration_secs: '', duration_mins: '' };
 }
 
+// Calcula kcal aprox de una sesión libre (misma fórmula que al guardar),
+// ajustada al peso corporal real. Se usa al guardar y al re-compartir del historial.
+function freeKcal(exs, bodyWeight = 65) {
+  return (exs || []).reduce((sum, e) => {
+    if (e.type === 'cardio') return sum + (e.duration_mins || 0) * 7 * (bodyWeight / 65);
+    const effReps = (e.sets || (e.type === 'time' ? 1 : 3)) * ((e.reps || 0) + (e.duration_secs || 0) / 3 || (e.type === 'time' ? 0 : 10));
+    return sum + effReps * (bodyWeight * 0.01 + (e.weight_kg || 0) * 0.004);
+  }, 0);
+}
+
 function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
   const [open, setOpen] = useState(false);
   const [exercises, setExercises] = useState([emptyExercise()]);
@@ -1627,6 +1637,10 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
                     </p>
                   ))}
                 </div>
+                <button onClick={() => onCompleted(Math.round(freeKcal(exs, bodyWeight)), String(s.session_date).slice(0, 10))} style={{
+                  marginTop: 10, width: '100%', background: 'var(--coral-light)', border: 'none', borderRadius: 10,
+                  padding: '9px', fontSize: 13, fontWeight: 700, color: 'var(--coral)', cursor: 'pointer',
+                }}>📤 Compartir tarjeta</button>
               </div>
             );
           })}
