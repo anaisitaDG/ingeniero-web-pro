@@ -515,4 +515,80 @@ router.get('/share/:dayId', async (req, res) => {
   } catch (e) { res.serverError(e); }
 });
 
+// GET /workout/share-free/:id — tarjeta de marca (diseño nuevo, con rotación/navidad/
+// cumpleaños) para un ENTRENAMIENTO LIBRE. Mismo contrato que /share/:dayId.
+router.get('/share-free/:id', async (req, res) => {
+  try {
+    const uid = req.user.id;
+    const [[sess]] = await db.query(
+      'SELECT id, name, session_date, exercises FROM free_workout_logs WHERE id=? AND user_id=?',
+      [req.params.id, uid]);
+    if (!sess) return res.status(404).json({ error: 'Sesión no encontrada' });
+
+    let exs = [];
+    try { exs = typeof sess.exercises === 'string' ? JSON.parse(sess.exercises) : (sess.exercises || []); } catch { exs = []; }
+    const date = String(sess.session_date).slice(0, 10);
+
+    const exercisesDone = exs.length;
+    const sets = exs.reduce((s, e) => s + (Number(e.sets) || (e.type === 'cardio' ? 1 : 0)), 0) || exercisesDone;
+    // kcal aprox (el front lo sobre-escribe con el peso real; esto es respaldo a 65 kg)
+    const kcalRaw = exs.reduce((sum, e) => {
+      if (e.type === 'cardio') return sum + (Number(e.duration_mins) || 0) * 7;
+      const effReps = (Number(e.sets) || (e.type === 'time' ? 1 : 3)) * ((Number(e.reps) || 0) + (Number(e.duration_secs) || 0) / 3 || (e.type === 'time' ? 0 : 10));
+      return sum + effReps * (0.65 + (Number(e.weight_kg) || 0) * 0.004);
+    }, 0);
+    const kcal = Math.max(5, Math.round(kcalRaw / 5) * 5);
+
+    // Racha (misma lógica que /share)
+    const [[quest]] = await db.query('SELECT training_days_week FROM questionnaire_data WHERE user_id=?', [uid]);
+    const [logDays] = await db.query(
+      `SELECT DISTINCT DATE_FORMAT(logged_date,'%Y-%m-%d') d FROM workout_logs WHERE user_id=? AND logged_date<=? ORDER BY d DESC LIMIT 730`, [uid, date]);
+    const [trackDays] = await db.query(
+      `SELECT DATE_FORMAT(tracked_date,'%Y-%m-%d') d FROM daily_tracking WHERE user_id=? AND (workout_done=1 OR diet_followed=1) AND tracked_date<=? ORDER BY d DESC LIMIT 730`, [uid, date]);
+    const active = new Set([...logDays.map(r => r.d), ...trackDays.map(r => r.d)]);
+    const perWeek = Math.min(Math.max(parseInt(quest?.training_days_week) || 5, 1), 6);
+    const maxRest = Math.max(7 - perWeek, 3);
+    let streak = 0, rest = 0, first = true, t = new Date(date).getTime();
+    while (true) {
+      const ds = new Date(t).toISOString().slice(0, 10);
+      if (active.has(ds)) { streak++; rest = 0; }
+      else if (first) { /* hoy aún cuenta */ }
+      else { rest++; if (rest > maxRest) break; }
+      first = false; t -= 86400000;
+      if (streak > 730) break;
+    }
+
+    const when = new Date(date + 'T12:00:00Z').toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+    const phrase = streak >= 7 ? `${streak} días imparable.` : pick(SHARE_PHRASES);
+
+    // Cumpleaños > Navidad > rotación (igual que /share)
+    const [[u]] = await db.query('SELECT name, COALESCE(share_card_count,0) AS n FROM users WHERE id=?', [uid]);
+    const [[bdRow]] = await db.query(
+      `SELECT MONTH(birth_date)=MONTH(DATE_SUB(UTC_TIMESTAMP(), INTERVAL 5 HOUR))
+          AND DAY(birth_date)  =DAY(DATE_SUB(UTC_TIMESTAMP(), INTERVAL 5 HOUR)) AS isbday
+       FROM questionnaire_data WHERE user_id=? AND birth_date IS NOT NULL`, [uid]);
+    const isBirthday = req.query.test === 'bday' || !!(bdRow && Number(bdRow.isbday) === 1);
+    const colNow = new Date(Date.now() - 5 * 3600 * 1000);
+    const isChristmas = req.query.test === 'xmas' ||
+      (colNow.getUTCMonth() === 11 && colNow.getUTCDate() >= 17 && colNow.getUTCDate() <= 31);
+
+    let design;
+    if (isBirthday) design = 'birthday';
+    else if (isChristmas) design = 'christmas';
+    else {
+      design = SHARE_DESIGNS[(u.n || 0) % SHARE_DESIGNS.length];
+      await db.query('UPDATE users SET share_card_count = COALESCE(share_card_count,0)+1 WHERE id=?', [uid]);
+    }
+    const firstName = String(u?.name || '').trim().split(/\s+/)[0] || 'Crack';
+
+    res.json({
+      routine: sess.name || 'Entrenamiento libre',
+      zone: null, zoneEmoji: null, when,
+      exercises: exercisesDone, sets, kcal,
+      streak, records: [], phrase, design,
+      birthday: isBirthday, christmas: isChristmas, firstName,
+    });
+  } catch (e) { res.serverError(e); }
+});
+
 module.exports = router;

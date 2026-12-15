@@ -105,6 +105,7 @@ export default function MyPlan() {
       {celebration && (
         <CelebrationModal
           dayId={celebration.dayId}
+          freeId={celebration.freeId}
           dayName={celebration.dayName}
           kcal={celebration.kcal}
           streak={celebration.streak}
@@ -140,12 +141,12 @@ export default function MyPlan() {
           <div style={{ marginTop: 20, borderTop: '2px dashed var(--border)', paddingTop: 20 }}>
             <p style={{ fontWeight: 700, fontSize: 15, marginBottom: 4 }}>🆓 ¿Entrenaste algo diferente hoy?</p>
             <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 14 }}>Registra aquí cualquier actividad fuera de tu rutina asignada.</p>
-            <FreeWorkout weightFactor={weightFactor} bodyWeight={bodyWeight} onCompleted={(kcal, date, name) => {
+            <FreeWorkout weightFactor={weightFactor} bodyWeight={bodyWeight} onCompleted={(kcal, date, name, freeId) => {
               const dayName = (name && name.trim()) ? name.trim() : 'Entrenamiento libre';
               api.dashboard.get().then(d => {
-                setCelebration({ dayName, kcal, streak: d.streak || streak, date });
+                setCelebration({ dayName, kcal, streak: d.streak || streak, date, freeId });
                 setStreak(d.streak || streak);
-              }).catch(() => setCelebration({ dayName, kcal, streak, date }));
+              }).catch(() => setCelebration({ dayName, kcal, streak, date, freeId }));
             }} />
           </div>
         </>
@@ -1579,7 +1580,7 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
         return base;
       });
       const sessionName = name.trim();
-      await api.workout.saveFree(payload, note || null, date, sessionName || null);
+      const saved = await api.workout.saveFree(payload, note || null, date, sessionName || null);
       // refresh history
       const r = await api.workout.getFree(); setSessions(r.sessions || []);
       // calc kcal approx (ajustado al peso corporal)
@@ -1591,7 +1592,7 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
         return sum + effReps * (bodyWeight * 0.01 + (e.weight_kg || 0) * 0.004);
       }, 0);
       setExercises([emptyExercise()]); setNote(''); setName(''); setOpen(false);
-      onCompleted(Math.round(kcal), date, sessionName);
+      onCompleted(Math.round(kcal), date, sessionName, saved?.id);
     } catch (e) { alert(e.message); }
     finally { setSaving(false); }
   }
@@ -1642,7 +1643,7 @@ function FreeWorkout({ onCompleted, weightFactor = 1, bodyWeight = 65 }) {
                     </p>
                   ))}
                 </div>
-                <button onClick={() => onCompleted(Math.round(freeKcal(exs, bodyWeight)), String(s.session_date).slice(0, 10), s.name || '')} style={{
+                <button onClick={() => onCompleted(Math.round(freeKcal(exs, bodyWeight)), String(s.session_date).slice(0, 10), s.name || '', s.id)} style={{
                   marginTop: 10, width: '100%', background: 'var(--coral-light)', border: 'none', borderRadius: 10,
                   padding: '9px', fontSize: 13, fontWeight: 700, color: 'var(--coral)', cursor: 'pointer',
                 }}>📤 Compartir tarjeta</button>
@@ -1932,7 +1933,7 @@ function LovicShareCard({ data }) {
   );
 }
 
-function CelebrationModal({ dayId, dayName, kcal, streak, completedDate, completedDays, onClose }) {
+function CelebrationModal({ dayId, freeId, dayName, kcal, streak, completedDate, completedDays, onClose }) {
   const shareRef = useRef(null);
   const [share, setShare] = useState(null); // datos de la tarjeta de marca (3 diseños)
   const [preview, setPreview] = useState(null); // vista previa de diseño (debug)
@@ -1965,9 +1966,13 @@ function CelebrationModal({ dayId, dayName, kcal, streak, completedDate, complet
   });
 
   useEffect(() => {
-    if (!dayId) return;
-    api.workout.shareCard(dayId, refDateStr).then(setShare).catch(() => {});
-  }, [dayId, refDateStr]);
+    if (dayId) {
+      api.workout.shareCard(dayId, refDateStr).then(setShare).catch(() => {});
+    } else if (freeId) {
+      // Entrenamiento libre: misma tarjeta nueva (rotación/navidad/cumpleaños)
+      api.workout.shareFree(freeId).then(setShare).catch(() => {});
+    }
+  }, [dayId, freeId, refDateStr]);
 
   async function handleShare() {
     try {
