@@ -1,5 +1,5 @@
 {
- "version": "2026-12-19b",
+ "version": "2026-12-19c",
  "posts": [
   {
    "id": "p20261211cfoto1laque",
@@ -232,10 +232,11 @@
    "d": "2026-12-27",
    "time": "18:00",
    "k": "c",
-   "t": "Tu plan para enero",
+   "t": "Últimos días: no esperes a enero",
    "rid": null,
    "vo": false,
-   "capok": true
+   "capok": true,
+   "designok": true
   },
   {
    "id": "p20261227htuplanparae",
