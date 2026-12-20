@@ -1,5 +1,5 @@
 {
- "version": "2026-12-19c",
+ "version": "2026-12-20a",
  "posts": [
   {
    "id": "p20261211cfoto1laque",
@@ -81,17 +81,6 @@
    "hn": 4
   },
   {
-   "id": "p20261219celcardioen",
-   "d": "2026-12-19",
-   "time": "18:00",
-   "k": "c",
-   "t": "¿El cardio en ayunas quema más grasa?",
-   "rid": null,
-   "vo": false,
-   "capok": true,
-   "designok": true
-  },
-  {
    "id": "p20261219hentrenoyreg",
    "d": "2026-12-19",
    "time": "18:00",
@@ -130,6 +119,19 @@
    "vo": false,
    "hn": 6,
    "d0": "2026-12-17",
+   "moved": true
+  },
+  {
+   "id": "p20261219celcardioen",
+   "d": "2026-12-21",
+   "time": "18:00",
+   "k": "c",
+   "t": "¿El cardio en ayunas quema más grasa?",
+   "rid": null,
+   "vo": false,
+   "capok": true,
+   "designok": true,
+   "d0": "2026-12-19",
    "moved": true
   },
   {
