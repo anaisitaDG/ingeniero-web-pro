@@ -4,7 +4,7 @@ const path    = require('path');
 const multer  = require('multer');
 const db      = require('../database/db');
 const { requireAuth } = require('../middleware/auth');
-const { VAPID_PUBLIC } = require('../config/vapid');
+const { VAPID_PUBLIC, webpush } = require('../config/vapid');
 
 router.use(requireAuth);
 
@@ -76,14 +76,14 @@ router.post('/push-subscribe', async (req, res) => {
     [uid, subscription.endpoint, JSON.stringify(subscription)]
   );
 
-  // Notificación de bienvenida inmediata: confirma que las push funcionan de punta a punta
+  // Notificación de bienvenida SOLO a este dispositivo (el que se acaba de activar),
+  // no a todas las suscripciones: así no se cuela en el tablero (canal marketing).
   try {
-    const { sendToUser } = require('../notifications');
-    await sendToUser(uid, {
+    await webpush.sendNotification(subscription, JSON.stringify({
       title: '🔥 ¡Notificaciones activadas!',
       body: 'Vic ya puede recordarte agua, entrenos y motivación. ¡Vamos con todo! 💪',
       url: '/',
-    });
+    }));
   } catch (e) { console.error('[push welcome]', e.message); }
 
   res.json({ ok: true });
