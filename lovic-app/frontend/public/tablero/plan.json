@@ -1,5 +1,5 @@
 {
- "version": "2026-12-14a",
+ "version": "2026-12-20b",
  "posts": [
   {
    "id": "p20261211cfoto1laque",
@@ -23,6 +23,31 @@
    "hn": 5
   },
   {
+   "id": "p20261215cloquedesea",
+   "d": "2026-12-15",
+   "time": "18:00",
+   "k": "c",
+   "t": "Lo que desearía haber sabido al empezar a entrenar glúteo",
+   "rid": null,
+   "vo": false,
+   "capok": true,
+   "fotod": "2026-12-15",
+   "fotoone": [
+    "o13"
+   ],
+   "designok": true
+  },
+  {
+   "id": "p20261215hcuentaregre",
+   "d": "2026-12-15",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: Martes: cuenta regresiva para el jueves",
+   "rid": null,
+   "vo": false,
+   "hn": 4
+  },
+  {
    "id": "p20261216rloquenoves",
    "d": "2026-12-15",
    "time": "12:00",
@@ -36,30 +61,6 @@
    "sharetxt": "Ayer me dijeron que sí, aquí está 👇"
   },
   {
-   "id": "p20261215cloquedesea",
-   "d": "2026-12-15",
-   "time": "18:00",
-   "k": "c",
-   "t": "Lo que desearía haber sabido al empezar a entrenar glúteo",
-   "rid": null,
-   "vo": false,
-   "capok": true,
-   "fotod": "2026-12-15",
-   "fotoone": [
-    "o13"
-   ]
-  },
-  {
-   "id": "p20261215hcuentaregre",
-   "d": "2026-12-15",
-   "time": "18:00",
-   "k": "h",
-   "t": "Historias: Martes: cuenta regresiva para el jueves",
-   "rid": null,
-   "vo": false,
-   "hn": 4
-  },
-  {
    "id": "p20261216hhistoriasu",
    "d": "2026-12-16",
    "time": "18:00",
@@ -68,42 +69,6 @@
    "rid": null,
    "vo": false,
    "hn": 5
-  },
-  {
-   "id": "p20261220rpovlafotod",
-   "d": "2026-12-16",
-   "time": "18:00",
-   "k": "r",
-   "t": "POV: la foto del plato",
-   "rid": "vpovtucoachtepidela",
-   "vo": false,
-   "filmed": "Medellín, 3 dic",
-   "d0": "2026-12-20"
-  },
-  {
-   "id": "p20261217ccuposfunda",
-   "d": "2026-12-17",
-   "time": "18:00",
-   "k": "c",
-   "t": "Promo de Navidad: tu primer mes por $230.000",
-   "rid": null,
-   "vo": false,
-   "capok": true,
-   "fotod": "2026-12-15",
-   "fotoone": [
-    "o1",
-    "o2"
-   ]
-  },
-  {
-   "id": "p20261217hhistoriasa",
-   "d": "2026-12-17",
-   "time": "18:00",
-   "k": "h",
-   "t": "Historias: lanzamiento de la promo de Navidad",
-   "rid": null,
-   "vo": false,
-   "hn": 6
   },
   {
    "id": "p20261218hloqueteffre",
@@ -116,50 +81,6 @@
    "hn": 4
   },
   {
-   "id": "p20261218rhipthrust",
-   "d": "2026-12-18",
-   "time": "18:00",
-   "k": "r",
-   "t": "El error del hip thrust",
-   "rid": "vhipthrustsepublica",
-   "vo": true,
-   "vo_script": [
-    {
-     "when": "Gancho · sobre la toma A, en los primeros 2 segundos",
-     "say": "Este es el error que hace que tu hip thrust no te crezca el glúteo."
-    },
-    {
-     "when": "Toma A · la mal hecha",
-     "say": "Si arriba miras al techo y arqueas la espalda, la carga se va a la lumbar."
-    },
-    {
-     "when": "Toma B · la bien hecha",
-     "say": "Barbilla al pecho, costillas abajo, y aprieta arriba sin arquear."
-    },
-    {
-     "when": "Toma C · las espinillas",
-     "say": "Y fíjate que arriba tus espinillas queden rectas."
-    },
-    {
-     "when": "Toma D · el cierre",
-     "say": "Guárdalo para tu próximo día de glúteo."
-    }
-   ],
-   "filmed": "Medellín, 3 dic",
-   "d0": "2026-12-10",
-   "vod": "2026-12-15"
-  },
-  {
-   "id": "p20261219celcardioen",
-   "d": "2026-12-19",
-   "time": "18:00",
-   "k": "c",
-   "t": "¿El cardio en ayunas quema más grasa?",
-   "rid": null,
-   "vo": false,
-   "capok": true
-  },
-  {
    "id": "p20261219hentrenoyreg",
    "d": "2026-12-19",
    "time": "18:00",
@@ -170,98 +91,75 @@
    "hn": 4
   },
   {
+   "id": "p20261217ccuposfunda",
+   "d": "2026-12-20",
+   "time": "18:00",
+   "k": "c",
+   "t": "Promo de Navidad: tu primer mes por $230.000",
+   "rid": null,
+   "vo": false,
+   "capok": true,
+   "fotod": "2026-12-15",
+   "fotoone": [
+    "o13",
+    "o1",
+    "o2"
+   ],
+   "d0": "2026-12-17",
+   "moved": true,
+   "designok": true
+  },
+  {
+   "id": "p20261217hhistoriasa",
+   "d": "2026-12-20",
+   "time": "18:00",
+   "k": "h",
+   "t": "Historias: lanzamiento de la promo de Navidad",
+   "rid": null,
+   "vo": false,
+   "hn": 6,
+   "d0": "2026-12-17",
+   "moved": true
+  },
+  {
+   "id": "p20261219celcardioen",
+   "d": "2026-12-21",
+   "time": "18:00",
+   "k": "c",
+   "t": "¿El cardio en ayunas quema más grasa?",
+   "rid": null,
+   "vo": false,
+   "capok": true,
+   "designok": true,
+   "d0": "2026-12-19",
+   "moved": true
+  },
+  {
    "id": "p20261220hhistoriasl",
-   "d": "2026-12-20",
-   "time": "18:00",
-   "k": "h",
-   "t": "Historias: la app",
-   "rid": null,
-   "vo": false,
-   "hn": 5
-  },
-  {
-   "id": "p20261212rsentadilla",
-   "d": "2026-12-20",
-   "time": "18:00",
-   "k": "r",
-   "t": "Sentadilla búlgara: ¿pie cerca o lejos?",
-   "rid": "vsentadillablgarase",
-   "vo": true,
-   "vo_script": [
-    {
-     "when": "Gancho · sobre la toma A",
-     "say": "¿La búlgara te llega al cuádriceps y no al glúteo? Mira tu pie."
-    },
-    {
-     "when": "Toma A · pie cerca",
-     "say": "Con el pie cerca y el torso recto, trabajas más cuádriceps."
-    },
-    {
-     "when": "Toma B · pie lejos",
-     "say": "Si alejas el pie e inclinas un poco el torso, lo sientes más en el glúteo."
-    },
-    {
-     "when": "Toma C · el cierre",
-     "say": "Ninguna está mal: depende de lo que quieras trabajar. ¿Tú cuál haces?"
-    }
-   ],
-   "filmed": "Medellín, 3 dic",
-   "d0": "2026-12-12",
-   "vod": "2026-12-15"
-  },
-  {
-   "id": "p20261221hhistoriasn",
    "d": "2026-12-21",
    "time": "18:00",
    "k": "h",
-   "t": "Historias: Navidad sin culpa",
+   "t": "Historias: la app + adelanto de la natilla",
    "rid": null,
    "vo": false,
-   "hn": 5
-  },
-  {
-   "id": "p20261214rpesomuerto",
-   "d": "2026-12-21",
-   "time": "18:00",
-   "k": "r",
-   "t": "Peso muerto rumano",
-   "rid": "vpesomuertorumanose",
-   "vo": true,
-   "vo_script": [
-    {
-     "when": "Gancho · sobre la toma A",
-     "say": "Si el peso muerto rumano lo sientes en la espalda, lo estás haciendo mal."
-    },
-    {
-     "when": "Toma A · la mal hecha",
-     "say": "Si bajas doblando la espalda, la carga se va a la lumbar."
-    },
-    {
-     "when": "Toma B · la bien hecha",
-     "say": "Lleva la cadera atrás, como si cerraras una puerta con la cola."
-    },
-    {
-     "when": "Toma C · el cierre",
-     "say": "Y baja hasta sentir el estiramiento atrás, no hasta el piso. Guárdalo."
-    }
-   ],
-   "filmed": "Medellín, 3 dic",
-   "d0": "2026-12-14",
-   "vod": "2026-12-15"
+   "hn": 6,
+   "d0": "2026-12-20",
+   "moved": true
   },
   {
    "id": "p20261222carranquevi",
    "d": "2026-12-22",
    "time": "18:00",
    "k": "c",
-   "t": "Regala entrenamiento: 1 o 3 meses",
+   "t": "¿No sabes qué regalar? Regala entrenamiento",
    "rid": null,
    "vo": false,
    "capok": true,
    "fotod": "2026-12-15",
    "fotoone": [
     "o3"
-   ]
+   ],
+   "designok": true
   },
   {
    "id": "p20261222hregalaentre",
@@ -336,10 +234,11 @@
    "d": "2026-12-27",
    "time": "18:00",
    "k": "c",
-   "t": "Tu plan para enero",
+   "t": "Últimos días: no esperes a enero",
    "rid": null,
    "vo": false,
-   "capok": true
+   "capok": true,
+   "designok": true
   },
   {
    "id": "p20261227htuplanparae",
@@ -441,6 +340,18 @@
    "hn": 3
   },
   {
+   "id": "p20261220rpovlafotod",
+   "d": "2026-12-31",
+   "time": "18:00",
+   "k": "r",
+   "t": "POV: la foto del plato",
+   "rid": "vpovtucoachtepidela",
+   "vo": false,
+   "filmed": "Medellín, 3 dic",
+   "d0": "2026-12-20",
+   "moved": true
+  },
+  {
    "id": "p20261218rpreentreno",
    "d": "2027-01-02",
    "time": "18:00",
@@ -449,6 +360,103 @@
    "rid": "vmipreentrenoen3min",
    "vo": false,
    "d0": "2026-12-18"
+  },
+  {
+   "id": "p20261218rhipthrust",
+   "d": "2027-01-03",
+   "time": "18:00",
+   "k": "r",
+   "t": "El error del hip thrust",
+   "rid": "vhipthrustsepublica",
+   "vo": true,
+   "vo_script": [
+    {
+     "when": "Gancho · sobre la toma A, en los primeros 2 segundos",
+     "say": "Este es el error que hace que tu hip thrust no te crezca el glúteo."
+    },
+    {
+     "when": "Toma A · la mal hecha",
+     "say": "Si arriba miras al techo y arqueas la espalda, la carga se va a la lumbar."
+    },
+    {
+     "when": "Toma B · la bien hecha",
+     "say": "Barbilla al pecho, costillas abajo, y aprieta arriba sin arquear."
+    },
+    {
+     "when": "Toma C · las espinillas",
+     "say": "Y fíjate que arriba tus espinillas queden rectas."
+    },
+    {
+     "when": "Toma D · el cierre",
+     "say": "Guárdalo para tu próximo día de glúteo."
+    }
+   ],
+   "filmed": "Medellín, 3 dic",
+   "d0": "2026-12-10",
+   "vod": "2026-12-15",
+   "moved": true
+  },
+  {
+   "id": "p20261212rsentadilla",
+   "d": "2027-01-05",
+   "time": "18:00",
+   "k": "r",
+   "t": "Sentadilla búlgara: ¿pie cerca o lejos?",
+   "rid": "vsentadillablgarase",
+   "vo": true,
+   "vo_script": [
+    {
+     "when": "Gancho · sobre la toma A",
+     "say": "¿La búlgara te llega al cuádriceps y no al glúteo? Mira tu pie."
+    },
+    {
+     "when": "Toma A · pie cerca",
+     "say": "Con el pie cerca y el torso recto, trabajas más cuádriceps."
+    },
+    {
+     "when": "Toma B · pie lejos",
+     "say": "Si alejas el pie e inclinas un poco el torso, lo sientes más en el glúteo."
+    },
+    {
+     "when": "Toma C · el cierre",
+     "say": "Ninguna está mal: depende de lo que quieras trabajar. ¿Tú cuál haces?"
+    }
+   ],
+   "filmed": "Medellín, 3 dic",
+   "d0": "2026-12-12",
+   "vod": "2026-12-15",
+   "moved": true
+  },
+  {
+   "id": "p20261214rpesomuerto",
+   "d": "2027-01-07",
+   "time": "18:00",
+   "k": "r",
+   "t": "Peso muerto rumano",
+   "rid": "vpesomuertorumanose",
+   "vo": true,
+   "vo_script": [
+    {
+     "when": "Gancho · sobre la toma A",
+     "say": "Si el peso muerto rumano lo sientes en la espalda, lo estás haciendo mal."
+    },
+    {
+     "when": "Toma A · la mal hecha",
+     "say": "Si bajas doblando la espalda, la carga se va a la lumbar."
+    },
+    {
+     "when": "Toma B · la bien hecha",
+     "say": "Lleva la cadera atrás, como si cerraras una puerta con la cola."
+    },
+    {
+     "when": "Toma C · el cierre",
+     "say": "Y baja hasta sentir el estiramiento atrás, no hasta el piso. Guárdalo."
+    }
+   ],
+   "filmed": "Medellín, 3 dic",
+   "d0": "2026-12-14",
+   "vod": "2026-12-15",
+   "moved": true
   }
  ],
  "steps": {
