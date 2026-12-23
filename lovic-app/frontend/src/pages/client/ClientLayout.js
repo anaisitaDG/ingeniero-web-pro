@@ -22,7 +22,7 @@ export default function ClientLayout() {
   }
 
   return (
-    <div style={styles.wrap}>
+    <div className="client-wrap" style={styles.wrap}>
       {/* Top header */}
       <header style={styles.header}>
         <div style={styles.headerInner}>
@@ -60,12 +60,12 @@ export default function ClientLayout() {
 }
 
 const styles = {
-  wrap:       { display: 'flex', flexDirection: 'column', minHeight: '100vh', maxWidth: 480, margin: '0 auto', position: 'relative' },
-  header:     { background: 'var(--card)', borderBottom: '1px solid var(--border)', position: 'sticky', top: 0, zIndex: 10 },
+  wrap:       { display: 'flex', flexDirection: 'column', maxWidth: 480, margin: '0 auto', position: 'relative', overflow: 'hidden' },
+  header:     { background: 'var(--card)', borderBottom: '1px solid var(--border)', flexShrink: 0, zIndex: 10 },
   headerInner:{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 20px' },
   logo:       { display: 'flex', alignItems: 'center', gap: 8 },
-  main:       { flex: 1, padding: '20px 20px 96px' },
-  nav:        { position: 'fixed', bottom: 0, left: 0, right: 0, margin: '0 auto', width: '100%', maxWidth: 480, background: 'var(--card)', borderTop: '1px solid var(--border)', display: 'flex', zIndex: 100, paddingBottom: 'env(safe-area-inset-bottom)' },
+  main:       { flex: 1, minHeight: 0, overflowY: 'auto', WebkitOverflowScrolling: 'touch', padding: '20px 20px 24px' },
+  nav:        { flexShrink: 0, background: 'var(--card)', borderTop: '1px solid var(--border)', display: 'flex', zIndex: 100, paddingBottom: 'env(safe-area-inset-bottom)' },
   navItem:    { flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3, padding: '10px 0 14px', color: 'var(--muted)', textDecoration: 'none' },
   navActive:  { color: 'var(--coral)' },
 };
