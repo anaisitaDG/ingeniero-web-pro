@@ -6,8 +6,8 @@ function colombiaToday() {
   return new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
-async function sendToUser(userId, payload) {
-  const [subs] = await db.query('SELECT subscription FROM push_subscriptions WHERE user_id=?', [userId]);
+async function sendToUser(userId, payload, channel = 'app') {
+  const [subs] = await db.query('SELECT subscription FROM push_subscriptions WHERE user_id=? AND channel=?', [userId, channel]);
   for (const row of subs) {
     try {
       await webpush.sendNotification(JSON.parse(row.subscription), JSON.stringify(payload));
@@ -28,7 +28,7 @@ function marketingEmails() {
 
 async function sendToAll(payload) {
   // Solo clientas: Lorena (entrenadora) y el equipo de marketing no reciben los mensajes de Vic
-  const [subs] = await db.query(`SELECT ps.user_id, ps.subscription FROM push_subscriptions ps JOIN users u ON u.id = ps.user_id AND u.role = 'client' WHERE LOWER(u.email) NOT IN (?)`, [marketingEmails()]);
+  const [subs] = await db.query(`SELECT ps.user_id, ps.subscription FROM push_subscriptions ps JOIN users u ON u.id = ps.user_id AND u.role = 'client' AND ps.channel = 'app'`);
   for (const row of subs) {
     try {
       await webpush.sendNotification(JSON.parse(row.subscription), JSON.stringify(payload));
@@ -98,10 +98,10 @@ function startCronJobs() {
     const [rows] = await db.query(
       `SELECT ps.user_id, ps.subscription
        FROM push_subscriptions ps
-       JOIN users u ON u.id = ps.user_id AND u.role = 'client'
+       JOIN users u ON u.id = ps.user_id AND u.role = 'client' AND ps.channel = 'app'
        LEFT JOIN daily_tracking dt ON dt.user_id = ps.user_id AND DATE(dt.tracked_date) = ?
-       WHERE COALESCE(dt.water_glasses, 0) < 3 AND LOWER(u.email) NOT IN (?)`,
-      [today, marketingEmails()]
+       WHERE COALESCE(dt.water_glasses, 0) < 3`,
+      [today]
     );
     const msg = pick(WATER_MSGS);
     for (const row of rows) {
@@ -127,7 +127,7 @@ function startCronJobs() {
       const [rows] = await db.query(
         `SELECT ps.user_id, ps.subscription, up.usual_hour, up.days, HOUR(NOW()) AS db_hour
          FROM push_subscriptions ps
-         JOIN users u ON u.id = ps.user_id AND u.role = 'client'
+         JOIN users u ON u.id = ps.user_id AND u.role = 'client' AND ps.channel = 'app'
          LEFT JOIN (
            SELECT user_id, AVG(fh) AS usual_hour, COUNT(*) AS days FROM (
              SELECT user_id, HOUR(MIN(created_at)) AS fh
@@ -183,7 +183,7 @@ function startCronJobs() {
                 COALESCE(t.today_meals, 0)   AS today_meals,
                 COALESCE(tp.typical_meals, 0) AS typical_meals
          FROM push_subscriptions ps
-         JOIN users u ON u.id = ps.user_id AND u.role = 'client'
+         JOIN users u ON u.id = ps.user_id AND u.role = 'client' AND ps.channel = 'app'
          LEFT JOIN (
            SELECT user_id, COUNT(DISTINCT meal_type) AS today_meals
            FROM food_logs WHERE logged_at = ? GROUP BY user_id
@@ -226,7 +226,7 @@ function startCronJobs() {
       const [rows] = await db.query(
         `SELECT ps.user_id, ps.subscription, up.usual_hour, up.days, HOUR(NOW()) AS db_hour
          FROM push_subscriptions ps
-         JOIN users u ON u.id = ps.user_id AND u.role = 'client'
+         JOIN users u ON u.id = ps.user_id AND u.role = 'client' AND ps.channel = 'app'
          LEFT JOIN (
            SELECT user_id, AVG(wh) AS usual_hour, COUNT(*) AS days FROM (
              SELECT user_id, HOUR(MIN(created_at)) AS wh
@@ -285,7 +285,7 @@ function startCronJobs() {
       const [rows] = await db.query(
         `SELECT ps.user_id, ps.subscription, up.hr, up.cnt, up.last
          FROM push_subscriptions ps
-         JOIN users u ON u.id = ps.user_id AND u.role = 'client'
+         JOIN users u ON u.id = ps.user_id AND u.role = 'client' AND ps.channel = 'app'
          JOIN (
            SELECT user_id,
                   ROUND(AVG(HOUR(logged_at - INTERVAL 5 HOUR))) AS hr,

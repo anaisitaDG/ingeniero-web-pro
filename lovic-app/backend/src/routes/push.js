@@ -19,9 +19,9 @@ router.post('/subscribe', auth, async (req, res) => {
   const sub = JSON.stringify(subscription);
 
   await db.query(
-    `INSERT INTO push_subscriptions (user_id, endpoint, subscription)
-     VALUES (?, ?, ?)
-     ON DUPLICATE KEY UPDATE subscription = VALUES(subscription)`,
+    `INSERT INTO push_subscriptions (user_id, endpoint, subscription, channel)
+     VALUES (?, ?, ?, 'marketing')
+     ON DUPLICATE KEY UPDATE subscription = VALUES(subscription), channel = 'marketing'`,
     [uid, endpoint, sub]
   );
   res.json({ ok: true });

@@ -239,6 +239,9 @@ const db = require('./database/db');
         PRIMARY KEY (user_id, endpoint(255))
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
     `);
+    // Canal de la suscripción: 'app' (entrenamiento) o 'marketing' (tablero).
+    // Así una misma persona recibe en la app solo lo de entreno y en el tablero solo lo de marketing.
+    await db.query(`ALTER TABLE push_subscriptions ADD COLUMN channel VARCHAR(16) NOT NULL DEFAULT 'app'`).catch(() => {});
     // Foto de perfil personalizada (si no hay, se usa el Gravatar del correo)
     await db.query(`ALTER TABLE users ADD COLUMN avatar_url VARCHAR(255) DEFAULT NULL`).catch(() => {});
     // Series con tipo (normal | isometria) y tiempo para isometrías

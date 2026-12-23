@@ -70,9 +70,9 @@ router.post('/push-subscribe', async (req, res) => {
   if (!subscription?.endpoint) return res.status(400).json({ error: 'subscription requerida' });
   const uid = req.user.id;
   await db.query(
-    `INSERT INTO push_subscriptions (user_id, endpoint, subscription)
-     VALUES (?, ?, ?)
-     ON DUPLICATE KEY UPDATE subscription = VALUES(subscription)`,
+    `INSERT INTO push_subscriptions (user_id, endpoint, subscription, channel)
+     VALUES (?, ?, ?, 'app')
+     ON DUPLICATE KEY UPDATE subscription = VALUES(subscription), channel = 'app'`,
     [uid, subscription.endpoint, JSON.stringify(subscription)]
   );
 
